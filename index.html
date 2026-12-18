@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BI &amp; Analytics Portfolio</title>
+<meta name="description" content="Eight data products built in Domo with SQL and JavaScript, each runnable in the browser with made-up demo data.">
+<style>
+  :root {
+    --navy: #17231c; --ink: #17231c; --red: #15803d; --accent: #15803d; --accent-dark: #166534; --amber: #84cc16;
+    --muted: #5f6f66; --line: #e2ece5; --bg: #f7faf8; --card: #fff; --chip: #e5f4ea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  .hero { padding: 56px 0 48px; max-width: 760px; }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; color: var(--ink); }
+  .lede { font-size: 17px; color: #3f4a44; margin: 0 0 24px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; background: var(--accent); color: #fff; }
+  .btn:hover { background: var(--accent-dark); }
+  .skills { padding: 28px 0 8px; }
+  .skills h2, .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--chip); color: var(--accent-dark); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+
+  .projects { padding: 28px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(20,50,35,.05); transition: box-shadow .15s, transform .15s; }
+  .card:hover { box-shadow: 0 14px 32px rgba(20,50,35,.12); transform: translateY(-2px); }
+  .shot { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #eaf2ec; border-bottom: 1px solid var(--line); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; color: var(--navy); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .tag { font-size: 11.5px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
+  .card p { margin: 0 0 16px; font-size: 14.5px; color: #3f4a44; flex: 1; }
+  .links { display: flex; gap: 10px; }
+  .links a { font-size: 14px; font-weight: 600; text-decoration: none; padding: 7px 14px; border-radius: 999px; }
+  .demo { background: var(--accent); color: #fff; }
+  .code { border: 1px solid var(--line); color: var(--navy); }
+  .links a:hover { filter: brightness(1.15); }
+
+  .how { margin: 34px 0 0; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 12px; padding: 22px 24px; }
+  .how h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+  .how p { margin: 0 0 8px; font-size: 14.5px; color: #3f4a44; }
+  .how p:last-child { margin: 0; }
+  code { background: var(--chip); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+
+  footer { padding: 34px 0 40px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+
+  @media (max-width: 860px) {
+    .hero { padding: 40px 0 36px; }
+    h1 { font-size: 36px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Data Analytics Portfolio</h1>
+      <p class="lede">Below are eight production data products I designed and built for a wholesale distributor, rebuilt here with <strong>made-up data</strong> so you can click through every one.</p>
+      <a class="btn" href="#projects">See the projects</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="skills">
+    <h2>What these projects show</h2>
+    <div class="chips">
+      <span class="chip">SQL</span><span class="chip">ETL</span><span class="chip">KPI design</span><span class="chip">Data modeling</span>
+      <span class="chip">Query performance</span><span class="chip">Forecast &amp; budget analysis</span>
+      <span class="chip">JavaScript</span><span class="chip">D3 &amp; Leaflet maps</span><span class="chip">Domo</span>
+      <span class="chip">Excel automation</span><span class="chip">Dashboard UX</span>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="pos-reports/Landing/"><img src="assets/screenshots/pos-reports.png" alt="POS Sales Trend report with KPI cards and a daily sales chart" loading="lazy"></a>
+        <div class="body">
+          <h3>POS Reports</h3>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">D3</span><span class="tag">Data visualization</span></div>
+          <p>Fifteen reports that turn member retailers' point-of-sale data into store sales, item pricing, sales gap and regional trend views, with this-year vs. last-year comparisons throughout. The gap analysis pairs every member with every item in SQL so missing sales show up as zeros, and a region map layers in live weather alerts.</p>
+          <div class="links"><a class="demo" href="pos-reports/Landing/">Live demo</a><a class="code" data-repo="pos-reports/sql" href="#">SQL</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="etl-showcase/"><img src="assets/screenshots/etl-showcase.png" alt="Dataflow diagram of a Magic ETL pipeline that splits point-of-sale data into 10 time windows" loading="lazy"></a>
+        <div class="body">
+          <h3>ETL Showcase</h3>
+          <div class="tags"><span class="tag">ETL</span><span class="tag">Domo Magic ETL</span><span class="tag">Data modeling</span></div>
+          <p>Three data pipelines I built and a fourth I extended, which turn raw point-of-sale transactions into report-ready benchmark datasets. Each one precalculates 10 time windows and joins network-wide totals beside every retailer's figures, so reports switch periods instantly and every report uses the same definitions.</p>
+          <div class="links"><a class="demo" href="etl-showcase/">View pipelines</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="daily-sales-report/"><img src="assets/screenshots/daily-sales.png" alt="Daily Sales Report showing month and year-to-date sales pace against budget" loading="lazy"></a>
+        <div class="body">
+          <h3>Daily Sales Report</h3>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">KPI design</span></div>
+          <p>A one-page daily briefing that shows leadership where month-to-date and year-to-date sales stand against budget, paced by business day. The aggregation runs in SQL before anything reaches the browser, so it loads quickly while combining sales, fill rate, inventory and past-due orders from four datasets.</p>
+          <div class="links"><a class="demo" href="daily-sales-report/">Live demo</a><a class="code" data-repo="daily-sales-report/sql" href="#">SQL</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="item-explorer-tool/"><img src="assets/screenshots/item-explorer.png" alt="Item Explorer map ranking stores that sold an item by distance from a caller" loading="lazy"></a>
+        <div class="body">
+          <h3>Item Explorer Tool</h3>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">Geospatial</span><span class="tag">Leaflet</span></div>
+          <p>A lookup tool for staff taking customer calls: enter an item number and the caller's ZIP code, and it ranks the stores that recently sold that item by distance. It summarizes a large transactions table in SQL and maps the results, so staff can answer while the caller is still on the line.</p>
+          <div class="links"><a class="demo" href="item-explorer-tool/">Live demo</a><a class="code" data-repo="item-explorer-tool/sql" href="#">SQL</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="toy-tracking-report/"><img src="assets/screenshots/toy-tracking.png" alt="Toy Tracking Report with order KPIs and a filterable order table" loading="lazy"></a>
+        <div class="body">
+          <h3>Toy Tracking Report</h3>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Data modeling</span></div>
+          <p>Tracks seasonal toy orders by member and vendor part number, in a filterable table and on a US state map. It reads the dataset's columns when it loads, so it adapts when columns are renamed or added instead of breaking.</p>
+          <div class="links"><a class="demo" href="toy-tracking-report/">Live demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="commercialization-analytics-hub/"><img src="assets/screenshots/commercialization.png" alt="Commercialization Analytics Hub: a searchable catalog of report tiles" loading="lazy"></a>
+        <div class="body">
+          <h3>Commercialization Analytics Hub</h3>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">Domo</span><span class="tag">JavaScript</span></div>
+          <p>A searchable hub of sales, margin, forecast, budget and surplus reports, so the commercialization team can find everything in one place instead of hunting through separate dashboards. I wrote the SQL behind each report, turned the team's Beast Mode calculations into reusable queries, and added one-click Excel exports with charts.</p>
+          <div class="links"><a class="demo" href="commercialization-analytics-hub/">Live demo</a><a class="code" data-repo="commercialization-analytics-hub/sql" href="#">SQL</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="replenishment-reports/Landing/"><img src="assets/screenshots/replenishment.png" alt="Direct/Warehouse forecast accuracy report with quarterly trend cards" loading="lazy"></a>
+        <div class="body">
+          <h3>Replenishment Reports</h3>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">Forecasting</span><span class="tag">Caching</span></div>
+          <p>Thirteen supply-planning reports covering forecast vs. sales, forecast accuracy, fill rate, the purchase order ladder and new program launches. It also has an "Ask the data" feature that turns plain-English questions into SQL with rules (no AI service), and caches results in the browser so repeat views open instantly.</p>
+          <div class="links"><a class="demo" href="replenishment-reports/Landing/">Live demo</a><a class="code" data-repo="replenishment-reports/sql" href="#">SQL</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="vendor-tracking-report/"><img src="assets/screenshots/vendor-tracking.png" alt="Vendor Tracking Report table with shipment milestones" loading="lazy"></a>
+        <div class="body">
+          <h3>Vendor Tracking Report</h3>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">Performance</span></div>
+          <p>Order milestone and on-time tracking for one vendor's purchase orders across every member, with condensed and full views. Filtering, sorting and paging all run in the query layer rather than the browser, which keeps it fast across more than 400,000 rows.</p>
+          <div class="links"><a class="demo" href="vendor-tracking-report/">Live demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="warehouse-reporting-analytics/"><img src="assets/screenshots/warehouse.png" alt="Late Order Tracking pivot of past-due sales by member and ship date" loading="lazy"></a>
+        <div class="body">
+          <h3>Warehouse Reporting &amp; Analytics</h3>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">Operations analytics</span></div>
+          <p>One data product for warehouse operations: pick productivity, receiving, late and on-time orders, the inbound schedule and inventory adjustments. Year-over-year comparisons and per-employee views help supervisors plan labor, target coaching and catch late orders early.</p>
+          <div class="links"><a class="demo" href="warehouse-reporting-analytics/">Live demo</a><a class="code" data-repo="warehouse-reporting-analytics/sql" href="#">SQL</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>BI &amp; Analytics Portfolio</span>
+    <span><a data-repo href="#">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+  var REPO_URL = 'https://github.com/Nahp-Lreap/data_analytics_portfolio';
+  document.querySelectorAll('[data-repo]').forEach(function (a) {
+    var dir = a.getAttribute('data-repo');
+    a.href = dir ? REPO_URL + '/tree/main/' + dir : REPO_URL;
+  });
+</script>
+</body>
+</html>

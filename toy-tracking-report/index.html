@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toy Tracking Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+    </div>
+
+    <div class="app">
+      <div class="topbar">
+        <nav class="tabs" role="tablist" aria-label="Report views">
+          <button type="button" class="tab" role="tab" id="tab-table" aria-controls="panel-table" aria-selected="true">
+            <span class="toy toy-xs" style="--r:0;--c:2" aria-hidden="true"></span>
+            Order Details
+          </button>
+          <button type="button" class="tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1">
+            <span class="toy toy-xs" style="--r:3;--c:5" aria-hidden="true"></span>
+            Shipment Map
+          </button>
+        </nav>
+        <div class="updated" id="last-updated" hidden>
+          <span class="toy toy-xs" style="--r:0;--c:4" aria-hidden="true"></span>
+          <span class="updated-label">Data last updated</span>
+          <span class="updated-when" id="updated-when"></span>
+          <span class="updated-ago" id="updated-ago"></span>
+        </div>
+      </div>
+
+      <div class="sheet">
+      <header class="header">
+        <div class="brand">
+          <span class="toy toy-lg ring" style="--r:0;--c:0" aria-hidden="true"></span>
+          <div>
+            <h1>Toy Tracking Report</h1>
+            <p class="subtitle" id="subtitle">Loading toy orders…</p>
+          </div>
+        </div>
+        <div class="hero-kpis" id="hero-kpis" aria-label="Key figures for the current filters"></div>
+      </header>
+
+      <section class="filter-bar" aria-label="Filters">
+        <div class="filters" id="filters"></div>
+        <div class="bar-actions">
+          <button type="button" class="btn btn-secondary btn-lg" id="reset-all" disabled title="No filters applied">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" /><path d="M3 2.5v3h3" /></svg>
+            Reset filters
+            <span class="count-badge" id="reset-count" hidden></span>
+          </button>
+          <button type="button" class="btn btn-primary btn-lg" id="export-open" aria-haspopup="dialog" title="Download the table as a CSV file and choose the columns">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 13h10" /></svg>
+            Export
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-table" role="tabpanel" aria-labelledby="tab-table">
+        <div class="card table-card">
+          <div class="table-toolbar">
+            <div class="toolbar-left">
+              <h2>Order Details</h2>
+              <span class="pill" id="row-count">0 rows</span>
+            </div>
+            <div class="toolbar-right">
+              <label class="search">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+                <input type="search" id="quick-search" placeholder="Search every column…" aria-label="Search every column" />
+              </label>
+            </div>
+          </div>
+          <div class="table-wrap" id="table-wrap">
+            <table class="grid" id="grid">
+              <thead><tr id="grid-head"></tr></thead>
+              <tbody id="grid-body"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <label class="page-size">Rows per page
+              <select id="page-size">
+                <option>25</option><option selected>50</option><option>100</option><option>250</option>
+              </select>
+            </label>
+            <div class="pager-nav">
+              <button type="button" class="icon-btn" id="page-first" aria-label="First page"><svg viewBox="0 0 16 16"><path d="M4 3v10M12 3 7 8l5 5" /></svg></button>
+              <button type="button" class="icon-btn" id="page-prev" aria-label="Previous page"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" /></svg></button>
+              <span id="page-label">Page 1 of 1</span>
+              <button type="button" class="icon-btn" id="page-next" aria-label="Next page"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg></button>
+              <button type="button" class="icon-btn" id="page-last" aria-label="Last page"><svg viewBox="0 0 16 16"><path d="M12 3v10M4 3l5 5-5 5" /></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+        <div class="kpis" id="kpis"></div>
+
+        <div class="map-layout">
+          <div class="card map-card">
+            <div class="card-head">
+              <div>
+                <h2>Shipment Map</h2>
+                <p class="muted" id="map-sub">Where toy orders are headed, by destination state</p>
+              </div>
+              <div class="segmented" role="group" aria-label="Shade states by" id="metric-toggle"></div>
+            </div>
+            <div class="map" id="map" role="region" aria-label="US map of shipments by destination state. Scroll to zoom, drag to pan, click a state for details.">
+              <div class="zoom-controls">
+                <button type="button" class="icon-btn" id="zoom-in" aria-label="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" /></svg></button>
+                <button type="button" class="icon-btn" id="zoom-out" aria-label="Zoom out"><svg viewBox="0 0 16 16"><path d="M3 8h10" /></svg></button>
+                <button type="button" class="icon-btn" id="zoom-reset" aria-label="Reset view"><svg viewBox="0 0 16 16"><path d="M3 6V3h3M13 6V3h-3M3 10v3h3M13 10v3h-3" /></svg></button>
+              </div>
+              <div class="map-legend" id="map-legend"></div>
+              <div class="map-empty" id="map-empty" hidden></div>
+            </div>
+            <p class="caption" id="map-caption"></p>
+          </div>
+
+          <aside class="side">
+            <div class="card">
+              <div class="card-head compact"><h3>Shipment status</h3></div>
+              <div id="status-breakdown"></div>
+            </div>
+            <div class="card">
+              <div class="card-head compact">
+                <h3 id="side-title">Top destinations</h3>
+                <button type="button" class="btn btn-ghost btn-sm" id="side-back" hidden>Back to all states</button>
+              </div>
+              <div id="side-body"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      </div>
+
+      <div class="state-screen" id="loading">
+        <span class="toy toy-lg spin" style="--r:1;--c:1" aria-hidden="true"></span>
+        <p>Unpacking the toy box…</p>
+      </div>
+      <div class="state-screen" id="error" hidden>
+        <span class="toy toy-lg" style="--r:2;--c:1" aria-hidden="true"></span>
+        <p id="error-text">Something went wrong loading the data.</p>
+      </div>
+    </div>
+
+    <div class="tooltip" id="tooltip" hidden></div>
+
+    <dialog class="dialog" id="export-dialog" aria-labelledby="export-title">
+      <div class="dialog-head">
+        <span class="toy toy-md" style="--r:3;--c:0" aria-hidden="true"></span>
+        <div class="dialog-titles">
+          <h2 id="export-title">Export order details</h2>
+          <p class="muted" id="export-summary"></p>
+        </div>
+        <button type="button" class="icon-btn" id="export-close" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" /></svg></button>
+      </div>
+
+      <fieldset class="export-section">
+        <legend>1. Which rows?</legend>
+        <div class="choice-cards">
+          <label class="choice">
+            <input type="radio" name="export-rows" value="view" checked />
+            <span class="choice-body">
+              <span class="choice-title">What’s in the table now</span>
+              <span class="choice-sub" id="rows-view-sub"></span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="export-rows" value="all" />
+            <span class="choice-body">
+              <span class="choice-title">Entire dataset</span>
+              <span class="choice-sub" id="rows-all-sub"></span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="export-section">
+        <legend>2. Which columns? <span class="legend-note" id="cols-count"></span></legend>
+        <div class="cols-toolbar">
+          <label class="search">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+            <input type="search" id="cols-search" placeholder="Find a column…" aria-label="Find a column" />
+          </label>
+          <button type="button" class="btn btn-secondary btn-sm" id="cols-all">Select all</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="cols-none">Clear</button>
+        </div>
+        <div class="cols-list" id="cols-list" role="group" aria-label="Columns to export"></div>
+        <p class="hint">Your column choices are remembered for next time on this browser.</p>
+      </fieldset>
+
+      <div class="dialog-foot">
+        <span class="muted">CSV file · opens in Excel</span>
+        <div class="foot-btns">
+          <button type="button" class="btn btn-ghost btn-lg" id="export-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary btn-lg" id="export-go">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 13h10" /></svg>
+            <span id="export-go-label">Download CSV</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="https://unpkg.com/ryuu.js"></script>
+    <script src="demo/sql-wasm.js"></script>
+    <script src="demo/demo-schema.js"></script>
+    <script src="demo/domo-demo.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

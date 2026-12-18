@@ -1,0 +1,23 @@
+Copyright (c) 2026 the owner of this repository. All rights reserved.
+
+This repository is published as a portfolio. You may view the source code and
+run the demos in your browser for the purpose of evaluating the author's work.
+
+No other rights are granted. Without the author's prior written permission you
+may not copy, modify, merge, publish, distribute, sublicense or sell any part
+of this repository, in whole or in part.
+
+All names and figures in the demos are made up and do not describe any real
+company, customer, supplier or person.
+
+Third-party components keep their own licenses and are not covered by the
+notice above:
+
+  - sql.js (each app's demo/sql-wasm.js and demo/sql-wasm.wasm): MIT License
+  - D3 (pos-reports/Landing/RegionMap/assets/d3.min.js): ISC License
+  - TopoJSON Client (pos-reports/Landing/RegionMap/assets/topojson-client.min.js):
+    ISC License
+  - Inter, Sora and Caprasimo fonts (pos-reports/Landing/MarketingItemOnePager/
+    fonts/): SIL Open Font License 1.1, license texts next to the fonts
+  - Libraries loaded from public CDNs (Domo's ryuu.js, Leaflet and others) are
+    not part of this repository.
