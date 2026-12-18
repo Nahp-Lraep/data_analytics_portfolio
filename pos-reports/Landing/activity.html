@@ -1,0 +1,2568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Activity Log</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+    />
+    <script src="assets/fullscreen.js"></script>
+    <style>
+      :root {
+        --navy-900: #0b1f3f;
+        --navy-800: #12305e;
+        --navy-700: #1b4280;
+        --navy-100: #e6ecf5;
+        --navy-50: #f2f5fa;
+        --white: #ffffff;
+        --shadow-lg: 0 18px 40px -16px rgba(11, 31, 63, 0.35), 0 4px 10px -4px rgba(11, 31, 63, 0.12);
+        --red-600: #c13420;
+        --green-700: #1d7a46;
+        --paper: #f5f7fb;
+        --card: #ffffff;
+        --ink: #0b1f3f;
+        --ink-muted: #5a6b85;
+        --line: #dfe5ef;
+        --row-hover: #f2f5fa;
+        --radius: 14px;
+        --shadow-sm: 0 1px 2px rgba(11, 31, 63, 0.06), 0 1px 1px rgba(11, 31, 63, 0.04);
+        --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+        --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 14px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { margin: 0 auto; padding: 0 24px; }
+
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(420px, 24vw, 520px); gap: 24px; align-items: stretch; }
+      .main-col { display: flex; flex-direction: column; min-width: 0; }
+      .toprow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; padding-top: 20px; }
+      .toprow__stack { display: grid; gap: 12px; align-content: start; }
+      .toprow + .stats { padding-top: 12px; }
+      .main-col > .panel { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+      .main-col .tablebox { flex: 1 1 0; height: 0; min-height: 420px; max-height: none; }
+      .main-col .panel > .message { flex: none; }
+      .side { display: grid; gap: 12px; padding: 20px 0 40px; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-sm); }
+      .card h2 { margin: 0; font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+      .card__sub { margin: 2px 0 10px; font-size: 12px; color: var(--ink-muted); }
+      .card__foot { margin: 6px 0 0; font-size: 11.5px; color: var(--ink-muted); }
+      .card__empty { padding: 24px 0; font-size: 12.5px; color: var(--ink-muted); text-align: center; }
+
+      .live { display: flex; align-items: center; gap: 16px; }
+      .live__num { font-family: var(--font-display); font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+      .live__dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--green-700); box-shadow: 0 0 0 3px rgba(29, 122, 70, 0.18); vertical-align: 1px; }
+      .live__num.is-up { color: var(--green-700); }
+      .live__num.is-down { color: var(--red-600); }
+      .grow { margin-top: 10px; gap: 10px; flex-wrap: wrap; }
+      .grow__unit { font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+      .grow__pctnum { margin-left: auto; padding-left: 16px; border-left: 1px solid var(--line); }
+      .grow__pctnum.is-na { font-size: 13px; font-weight: 600; color: var(--ink-muted); font-family: var(--font-body); }
+      .live__who { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+      .live__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .scope-btn { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -6px -8px 0; padding: 0; border: 1px solid transparent; border-radius: 10px; background: none; cursor: pointer; transition: background 0.15s, border-color 0.15s, box-shadow 0.15s; }
+      .scope-btn:hover, .scope-btn:focus-visible { outline: none; background: var(--navy-50); border-color: var(--line); box-shadow: 0 4px 12px -8px rgba(11, 31, 63, 0.45); }
+      .scope-btn img { display: block; }
+      .scope-btn__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .scope { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(11, 31, 63, 0.45); }
+      .scope[hidden] { display: none; }
+      .scope__panel { display: flex; flex-direction: column; width: min(1100px, 100%); max-height: 88vh; border-radius: var(--radius); background: var(--bg, #f4f6fa); box-shadow: var(--shadow-lg); overflow: hidden; }
+      .scope__top { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--white); border-bottom: 1px solid var(--line); }
+      .scope__top h2 { margin: 0; font-family: var(--font-display); font-size: 17px; }
+      .scope__sub { margin: 2px 0 0; font-size: 12px; color: var(--ink-muted); }
+      .scope__x { margin-left: auto; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); font-size: 20px; line-height: 1; color: var(--ink); cursor: pointer; }
+      .scope__x:hover { border-color: var(--navy-800); }
+      .scope__body { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; padding: 16px 18px 20px; overflow: auto; }
+      .scope__body > .card__empty { grid-column: 1 / -1; }
+      .who-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow-sm); }
+      .who-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+      .who-card__name { font-weight: 700; }
+      .who-card__title { font-size: 12px; color: var(--ink-muted); }
+      .who-card__state { flex: none; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+      .who-card__state.is-on { color: var(--green-700); }
+      .who-card__where { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--navy-50); }
+      .who-card__where b { display: block; font-size: 14px; }
+      .who-card__where span { font-size: 12px; color: var(--ink-muted); }
+      .who-card__label { margin: 10px 0 3px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--navy-700); }
+      .who-card__filters { font-size: 12.5px; overflow-wrap: anywhere; }
+      .who-card__acts { margin: 0; padding: 0; list-style: none; font-size: 12.5px; }
+      .who-card__acts li { padding: 3px 0; border-top: 1px dashed var(--line); }
+      .who-card__acts li:first-child { border-top: 0; }
+      .who-card__acts time { float: right; margin-left: 8px; font-size: 11.5px; color: var(--ink-muted); }
+      .tv__row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px 70px; gap: 6px; align-items: baseline; padding: 4px 2px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+      .tv__row > span:not(:first-child) { text-align: right; white-space: nowrap; }
+      .tv__head { padding-top: 0; font-size: 11px; font-weight: 700; color: var(--ink-muted); border-bottom: 1px solid var(--line); }
+      .tv__group { margin-top: 6px; padding: 6px 6px; border-radius: 6px; background: var(--navy-50); font-weight: 700; }
+      .tv__group small { font-weight: 600; color: var(--ink-muted); }
+      .tv__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 8px; }
+      .tv__row[data-tip]:hover { background: var(--row-hover); border-radius: 6px; }
+      .tv__chg { color: var(--ink-muted); }
+      .tv__chg.is-up { color: var(--green-700); font-weight: 600; }
+      .tv__chg.is-down { color: var(--red-600); font-weight: 600; }
+
+      .chart svg { display: block; width: 100%; overflow: visible; }
+      .chart text { font-family: var(--font-body); font-size: 11px; fill: var(--ink-muted); }
+      .chart .grid-line { stroke: #edf0f5; stroke-width: 1; }
+      .chart .axis-line { stroke: #c9d3e3; stroke-width: 1; }
+      .chart .mark { fill: var(--navy-700); }
+      .chart .hit { fill: transparent; cursor: default; }
+      .chart .bin:hover .mark { fill: var(--navy-900); }
+      .chart .line { fill: none; stroke: var(--navy-700); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart .avg { stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+      .chart .cross { stroke: #9aa8bd; stroke-width: 1; }
+      .chart .dot { fill: var(--navy-700); stroke: var(--card); stroke-width: 2; }
+
+      .hbars { display: grid; gap: 6px; }
+      .hbar { display: grid; grid-template-columns: 150px minmax(0, 1fr) 28px; align-items: center; gap: 8px; font-size: 12px; }
+      .hbar__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .hbar__track { height: 14px; }
+      .hbar__fill { height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--navy-700); }
+      .hbar:hover .hbar__fill { background: var(--navy-900); }
+      .hbar__val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+      .tip {
+        position: fixed; z-index: 60; pointer-events: none; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--card); box-shadow: var(--shadow-lg); color: var(--ink); font-size: 12px; white-space: nowrap;
+      }
+      .tip b { font-weight: 700; }
+
+      .topbar { background: var(--navy-900); color: #fff; }
+      .topbar .wrap { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+      .topbar img { height: 34px; width: auto; display: block; }
+      .topbar__title { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0; }
+      .topbar__title span { color: #ff8a75; }
+      .topbar__end { margin-left: auto; display: flex; gap: 8px; }
+      .tbtn {
+        display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px;
+        border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 10px; background: transparent;
+        color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+      }
+      .tbtn:hover { background: rgba(255, 255, 255, 0.1); }
+      .tbtn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .tbtn--primary { border-color: #fff; background: #fff; color: var(--navy-900); }
+      .tbtn--primary:hover:not(:disabled) { border-color: #d9442e; background: #d9442e; color: #fff; }
+      .tbtn:disabled { opacity: 0.4; cursor: default; }
+      .tbtn .xp-chev { width: 14px; height: 14px; margin-left: 2px; stroke-width: 2.5; }
+      .xp { position: relative; display: flex; }
+      .xp.is-open .xp-chev { transform: rotate(180deg); }
+      .xp-panel {
+        position: absolute; top: calc(100% + 6px); right: 0; z-index: 80; width: 540px; max-width: calc(100vw - 24px);
+        border: 1px solid #dfe5ef; border-radius: 14px; background: #fff; color: #0b1f3f; text-align: left; font-size: 13px; line-height: 1.4;
+        box-shadow: 0 18px 40px -16px rgba(11, 31, 63, 0.45), 0 4px 10px -4px rgba(11, 31, 63, 0.15);
+      }
+      .xp-panel[hidden] { display: none; }
+      .xp-sec { padding: 12px 14px; border-bottom: 1px solid #dfe5ef; }
+      .xp-sec__head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+      .xp-sec__title { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5a6b85; }
+      .xp-count { font-size: 12px; color: #5a6b85; }
+      .xp-links { margin-left: auto; display: flex; gap: 4px; }
+      .xp-link { padding: 2px 8px; border: 1px solid #dfe5ef; border-radius: 999px; background: #fff; color: #12305e; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+      .xp-link:hover { border-color: #12305e; }
+      .xp-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; margin: 0 -6px; padding: 0 6px; }
+      .xp-col { display: flex; align-items: flex-start; gap: 9px; padding: 5px 6px; border-radius: 6px; cursor: pointer; }
+      .xp-col:hover { background: #f2f5fa; }
+      .xp-col input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: #0b1f3f; flex: none; cursor: pointer; }
+      .xp-col span { min-width: 0; overflow-wrap: anywhere; }
+      .xp-col small { display: block; font-size: 11.5px; color: #5a6b85; }
+      .xp-note { background: #f2f5fa; }
+      .xp-note__title { display: flex; align-items: center; gap: 7px; margin: 0 0 4px; font-size: 13.5px; font-weight: 700; }
+      .xp-note__title svg { width: 16px; height: 16px; fill: none; stroke: #c13420; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+      .xp-note p { margin: 0; color: #3b4b66; }
+      .xp-filters { margin: 8px 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+      .xp-filters li { padding: 6px 9px; border: 1px solid #dfe5ef; border-radius: 8px; background: #fff; overflow-wrap: anywhere; }
+      .xp-filters b { font-weight: 700; margin-right: 4px; }
+      .xp-note .xp-hint { margin-top: 6px; font-size: 12px; color: #5a6b85; }
+      .xp-formats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .xp-fmt { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 1px solid #dfe5ef; border-radius: 10px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+      .xp-fmt:hover { border-color: #12305e; }
+      .xp-fmt[aria-checked="true"] { border-color: #0b1f3f; box-shadow: 0 0 0 2px rgba(11, 31, 63, 0.18); }
+      .xp-fmt__icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; font-size: 9.5px; font-weight: 800; color: #fff; }
+      .xp-fmt__icon.is-xlsx { background: #1d7a46; }
+      .xp-fmt__icon.is-pdf { background: #c13420; }
+      .xp-fmt b { display: block; font-size: 13px; }
+      .xp-fmt small { display: block; font-size: 11.5px; color: #5a6b85; }
+      .xp-foot { display: flex; gap: 8px; padding: 12px 14px; }
+      .xp-btn { flex: 1; height: 38px; border: 1px solid #dfe5ef; border-radius: 10px; background: #fff; color: #0b1f3f; font: inherit; font-weight: 700; cursor: pointer; }
+      .xp-btn--go { flex: 2; border-color: #0b1f3f; background: #0b1f3f; color: #fff; }
+      .xp-btn--go:hover:not(:disabled) { border-color: #c13420; background: #c13420; }
+      .xp-btn:disabled { opacity: 0.45; cursor: default; }
+
+      .filterbar {
+        position: sticky; top: 0; z-index: 30; background: var(--white); border-bottom: 1px solid var(--line);
+        box-shadow: 0 6px 16px -12px rgba(11, 31, 63, 0.3);
+      }
+      .filterbar .wrap { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+      .filterbar__filters { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(170px, 260px)); gap: 10px; min-width: 0; }
+      .filterbar__end { display: flex; align-items: center; gap: 14px; flex: none; margin-left: auto; }
+      .status { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+
+      .dd {
+        position: relative; min-width: 0; padding: 8px 10px 10px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--white); transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .dd:hover, .dd.is-open { border-color: #b9c6dc; box-shadow: 0 4px 12px -8px rgba(11, 31, 63, 0.35); }
+      .dd.is-active { border-color: var(--navy-700); }
+      .dd__label {
+        display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; font-weight: 800;
+        letter-spacing: 0.05em; text-transform: uppercase; color: var(--navy-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .dd__label::before {
+        content: ""; flex: none; width: 3px; height: 12px; border-radius: 2px;
+        background: linear-gradient(180deg, #3b74d1, var(--navy-700));
+      }
+      .dd__button {
+        display: flex; align-items: center; gap: 8px; width: 100%; height: 38px; padding: 0 10px 0 12px;
+        border: 1px solid var(--line); border-radius: 9px; background: var(--white); color: var(--ink);
+        font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .dd__button:hover { border-color: var(--navy-700); }
+      .dd.is-open .dd__button, .dd__button:focus-visible { outline: none; border-color: var(--navy-800); box-shadow: 0 0 0 3px rgba(18, 48, 94, 0.15); }
+      .dd.is-active .dd__button { border-color: var(--navy-900); background: var(--navy-50); }
+      .dd__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .dd__value.is-placeholder { color: #8a98ae; }
+      .dd__badge {
+        flex: none; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--red-600); color: var(--white);
+        font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;
+      }
+      .dd__chev {
+        flex: none; width: 16px; height: 16px; fill: none; stroke: var(--ink-muted); stroke-width: 2;
+        stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s;
+      }
+      .dd.is-open .dd__chev { transform: rotate(180deg); }
+      .dd__panel {
+        position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; width: max(100%, 300px);
+        border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow-lg); overflow: hidden;
+      }
+      .dd__search {
+        display: block; width: calc(100% - 16px); height: 34px; margin: 8px; padding: 0 10px;
+        border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 13px;
+      }
+      .dd__search:focus { outline: none; border-color: var(--navy-800); }
+      .dd__actions {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px;
+        border-top: 1px solid var(--line); background: var(--navy-50);
+      }
+      .dd__pill {
+        height: 28px; padding: 0 12px; border: 1px solid #c9d3e3; border-radius: 999px; background: var(--white);
+        color: var(--navy-800); font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+      }
+      .dd__pill:hover:not(:disabled) { border-color: var(--navy-800); }
+      .dd__pill.is-primary { border-color: var(--navy-900); background: var(--navy-900); color: var(--white); font-weight: 700; }
+      .dd__pill.is-primary:hover:not(:disabled) { border-color: var(--red-600); background: var(--red-600); }
+      .dd__pill:disabled { opacity: 0.45; cursor: default; }
+      .dd__apply { margin-left: auto; }
+      .dd__footer { display: flex; padding: 8px; border-top: 1px solid var(--line); background: var(--white); }
+      .dd__hit { padding: 0 1px; border-radius: 3px; background: #fde7c2; color: inherit; }
+      .dd__list { max-height: 260px; margin: 0; padding: 4px; overflow-y: auto; border-top: 1px solid var(--line); list-style: none; }
+      .dd__list--plain { border-top: 0; }
+      .dd__option {
+        display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border: 0; border-radius: 7px;
+        background: none; color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+      }
+      .dd__option:hover, .dd__option:focus-visible { outline: none; background: var(--navy-50); }
+      .dd__check {
+        display: grid; place-items: center; flex: none; width: 16px; height: 16px;
+        border: 1.5px solid #b3bfd1; border-radius: 4px; background: var(--white);
+      }
+      .dd__check--radio { border-radius: 50%; }
+      .dd__option[aria-selected="true"] .dd__check { border-color: var(--navy-900); background: var(--navy-900); }
+      .dd__check svg {
+        width: 11px; height: 11px; fill: none; stroke: var(--white); stroke-width: 3;
+        stroke-linecap: round; stroke-linejoin: round; opacity: 0;
+      }
+      .dd__option[aria-selected="true"] .dd__check svg { opacity: 1; }
+      .dd__option-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .dd__note { padding: 10px 12px; font-size: 12px; color: var(--ink-muted); }
+
+      .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 20px 0 20px; }
+      .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-sm); }
+      .stat dt { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+      .stat dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+      .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+      .tab {
+        padding: 10px 14px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-muted);
+        font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer;
+      }
+      .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--red-600); }
+      .tab .count { margin-left: 6px; font-size: 12px; color: var(--ink-muted); font-weight: 500; }
+      .panel { padding: 16px 0 40px; }
+      .panel__lede { margin: 0 0 12px; color: var(--ink-muted); }
+
+      .tablebox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: auto; max-height: 70vh; box-shadow: var(--shadow-sm); }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+      th {
+        position: sticky; top: 0; z-index: 1; background: var(--navy-100); font-size: 12px; font-weight: 700;
+        white-space: nowrap; cursor: pointer; user-select: none;
+      }
+      th[aria-sort="ascending"]::after { content: " ▲"; font-size: 9px; }
+      th[aria-sort="descending"]::after { content: " ▼"; font-size: 9px; }
+      tbody tr:hover { background: var(--row-hover); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      td.nowrap { white-space: nowrap; }
+      .muted { color: var(--ink-muted); }
+      .who { font-weight: 600; white-space: nowrap; }
+      .who-title { color: #5a6b85; }
+      .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+      .chip { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; white-space: nowrap; background: #fff; }
+      .chip b { font-weight: 600; }
+      .fmt { display: inline-block; min-width: 46px; padding: 2px 8px; border-radius: 6px; color: #fff; font-size: 11px; font-weight: 700; text-align: center; }
+      .fmt--CSV { background: var(--navy-700); }
+      .fmt--Excel { background: var(--green-700); }
+      .fmt--Print { background: var(--red-600); }
+      .fmt--Screenshot { background: #6b3fa0; }
+      .caveat { margin: -4px 0 12px; padding: 8px 12px; border-left: 3px solid #6b3fa0; background: var(--card); font-size: 12.5px; color: var(--ink-muted); }
+      .filters { max-width: 420px; font-size: 12.5px; color: var(--ink-muted); overflow-wrap: anywhere; }
+      .more { margin-top: 8px; font-size: 12.5px; color: var(--ink-muted); }
+
+      .message { margin: 40px auto; max-width: 560px; padding: 20px 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+      .message h2 { margin: 0 0 6px; font-family: var(--font-display); font-size: 18px; }
+      .message p { margin: 0; color: var(--ink-muted); }
+
+      @media (max-width: 1150px) {
+        .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+        .main-col .tablebox { flex: none; height: auto; min-height: 0; max-height: 70vh; }
+        .side { padding-top: 0; }
+      }
+      @media (max-width: 860px) {
+        .wrap { padding: 0 16px; }
+        .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .toprow { grid-template-columns: minmax(0, 1fr); }
+        .filterbar .wrap { flex-wrap: wrap; }
+        .filterbar__filters { flex: 1 1 100%; grid-template-columns: 1fr; }
+        .filterbar__end { margin-left: 0; }
+        .topbar img { display: none; }
+        .xp { position: static; }
+        .topbar .wrap { position: relative; }
+        .xp-panel { left: 8px; right: 8px; width: auto; }
+        .xp-cols, .xp-formats { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <img src="assets/logo-full.png" alt="ABC" width="132" height="34" />
+        <h1 class="topbar__title">POS Reports <span>Activity Log</span></h1>
+        <div class="topbar__end">
+          <span class="xp" id="export-wrap">
+            <button type="button" class="tbtn tbtn--primary" id="export-btn" aria-haspopup="dialog" aria-expanded="false"
+              title="Download this page as an Excel workbook or a PDF report" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 20h14" /></svg>
+              Export
+              <svg class="xp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <div class="xp-panel" id="export-panel" role="dialog" aria-label="Export" hidden></div>
+          </span>
+          <button type="button" class="tbtn" id="refresh">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
+            Refresh
+          </button>
+          <a class="tbtn" id="home-btn" href="index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /></svg>
+            Home
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="filterbar" aria-label="Filters">
+      <div class="wrap">
+        <div class="filterbar__filters" id="filters"></div>
+        <div class="filterbar__end">
+          <p class="status" id="status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <main class="wrap layout">
+      <div class="main-col">
+      <div class="toprow">
+        <div class="toprow__stack">
+        <div class="card">
+          <h2 class="live__head"><span><span class="live__dot" aria-hidden="true"></span>Active now</span>
+            <button type="button" class="scope-btn" id="scope-btn" title="See what each active person is looking at" aria-haspopup="dialog">
+              <img src="assets/telescope.png" alt="" width="34" height="34" /><span class="scope-btn__sr">Look closer</span>
+            </button>
+          </h2>
+          <p class="card__sub">People using the app in the last 5 minutes. Checks again every minute.</p>
+          <div class="live"><span class="live__num" id="live-num">–</span><span class="muted" id="live-note"></span></div>
+          <div class="live__who" id="live-who"></div>
+        </div>
+        <div class="card">
+          <h2>Growth vs last week</h2>
+          <div class="live grow">
+            <span class="live__num" id="grow-num">–</span><span class="grow__unit" id="grow-unit"></span>
+            <span class="live__num grow__pctnum" id="grow-pct">–</span>
+          </div>
+          <p class="card__foot" id="grow-note"></p>
+        </div>
+        </div>
+        <div class="card chart">
+          <h2>People using the app each day</h2>
+          <p class="card__sub" id="ch-days-sub">Different people per day (Central time). The dashed line is the daily average.</p>
+          <div id="ch-days"></div>
+        </div>
+      </div>
+      <dl class="stats">
+        <div class="stat"><dt>People</dt><dd id="s-people">–</dd></div>
+        <div class="stat"><dt>App opens</dt><dd id="s-opens">–</dd></div>
+        <div class="stat"><dt>Report views</dt><dd id="s-views">–</dd></div>
+        <div class="stat"><dt>Time in reports</dt><dd id="s-time">–</dd></div>
+        <div class="stat"><dt>Exports &amp; prints</dt><dd id="s-exports">–</dd></div>
+        <div class="stat"><dt>Screenshots</dt><dd id="s-shots">–</dd></div>
+      </dl>
+
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button type="button" class="tab" role="tab" data-tab="sessions" aria-selected="true">Who opened it<span class="count" id="c-sessions"></span></button>
+        <button type="button" class="tab" role="tab" data-tab="time" aria-selected="false">Time by person &amp; report<span class="count" id="c-time"></span></button>
+        <button type="button" class="tab" role="tab" data-tab="reports" aria-selected="false">Report totals<span class="count" id="c-reports"></span></button>
+        <button type="button" class="tab" role="tab" data-tab="exports" aria-selected="false">Exports &amp; screenshots<span class="count" id="c-exports"></span></button>
+        <button type="button" class="tab" role="tab" data-tab="searches" aria-selected="false">Searches<span class="count" id="c-searches"></span></button>
+      </div>
+
+      <section class="panel" id="panel" role="tabpanel"></section>
+      </div>
+
+      <aside class="side" aria-label="Charts">
+        <div class="card">
+          <h2>Top viewers vs last week</h2>
+          <p class="card__sub">Time in reports, last 7 days vs the 7 days before. Ignores the filters. Hover a name for their title and views.</p>
+          <div id="tv-body"><div class="card__empty">Loading…</div></div>
+        </div>
+        <div class="card chart">
+          <h2>When people open the app</h2>
+          <p class="card__sub">App opens by hour of the day, Central time, 6 AM to 7 PM.</p>
+          <div id="ch-hours"></div>
+          <p class="card__foot" id="ch-hours-foot"></p>
+        </div>
+        <div class="card chart">
+          <h2>People per report</h2>
+          <p class="card__sub">How many different people opened each report.</p>
+          <div id="ch-reports"></div>
+        </div>
+      </aside>
+    </main>
+    <div class="tip" id="tip" hidden></div>
+
+    <div class="scope" id="scope" hidden>
+      <div class="scope__panel" role="dialog" aria-modal="true" aria-labelledby="scope-title">
+        <div class="scope__top">
+          <img src="assets/telescope.png" alt="" width="40" height="40" />
+          <div>
+            <h2 id="scope-title">Who's looking at what</h2>
+            <p class="scope__sub" id="scope-sub">Loading…</p>
+          </div>
+          <button type="button" class="scope__x" id="scope-x" aria-label="Close">×</button>
+        </div>
+        <div class="scope__body" id="scope-body"></div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.9/dist/domo.js"></script>
+    <script src="demo/sql-wasm.js"></script>
+    <script src="demo/demo-schema.js"></script>
+    <script src="demo/domo-demo.js"></script>
+    <script>
+      (function () {
+        var BASE = "/domo/datastores/v1/collections/ActivityLog/documents/";
+        var MAX_ROWS = 500;
+        var DAY = 24 * 60 * 60 * 1000;
+
+        var EXCLUDE_NAMES = ["App Owner"];
+
+        var data = { sessions: [], visits: [], exports: [], searches: [], questions: [] };
+        var pre = { sessions: [], visits: [], exports: [] };
+        var names = {};
+        var titles = {};
+        var tab = "sessions";
+        var sorts = {};
+
+        var $ = function (id) { return document.getElementById(id); };
+
+        $("home-btn").href = "index.html" + location.search;
+
+        function esc(v) {
+          return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+
+        function duration(ms) {
+          var s = Math.round((ms || 0) / 1000);
+          if (s < 60) return s + "s";
+          var m = Math.floor(s / 60);
+          if (m < 60) return m + "m " + String(s % 60).padStart(2, "0") + "s";
+          return Math.floor(m / 60) + "h " + String(m % 60).padStart(2, "0") + "m";
+        }
+
+        function when(ms) {
+          if (!ms) return "";
+          return new Date(ms).toLocaleString(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+        }
+
+        function cleanName(name) {
+          var s = String(name || "").replace(/\+/g, " ");
+          try {
+            s = decodeURIComponent(s);
+          } catch (e) {
+          }
+          return s.trim();
+        }
+
+        function nameKey(name) {
+          return cleanName(name).toLowerCase().replace(/\s+/g, " ");
+        }
+
+        function applyExclusions() {
+          var skip = {};
+          EXCLUDE_NAMES.forEach(function (n) { skip[nameKey(n)] = true; });
+          function keep(c) {
+            return !skip[nameKey(names[c.userId] || "")];
+          }
+          data.sessions = data.sessions.filter(keep);
+          data.visits = data.visits.filter(keep);
+          data.exports = data.exports.filter(keep);
+          data.searches = data.searches.filter(keep);
+          data.questions = data.questions.filter(keep);
+        }
+
+        function splitPre(from) {
+          pre = { sessions: [], visits: [], exports: [] };
+          if (!from) return;
+          ["searches", "questions"].forEach(function (k) {
+            data[k] = data[k].filter(function (c) { return c.at >= from; });
+          });
+          Object.keys(pre).forEach(function (k) {
+            pre[k] = data[k].filter(function (c) { return c.at < from; });
+            data[k] = data[k].filter(function (c) { return c.at >= from; });
+          });
+        }
+
+        function person(id) {
+          return names[id] || "User " + id;
+        }
+
+        function setStatus(text) {
+          $("status").textContent = text;
+        }
+
+        function showMessage(title, text) {
+          $("panel").innerHTML = '<div class="message"><h2>' + esc(title) + "</h2><p>" + esc(text) + "</p></div>";
+        }
+
+
+        function since() {
+          var v = sel.period;
+          if (v === "all") return 0;
+          var start = new Date();
+          start.setHours(0, 0, 0, 0);
+          return start.getTime() - (Number(v) - 1) * DAY;
+        }
+
+        function fetchDocs(from) {
+          if (!from) return domo.get(BASE);
+          return domo.post(BASE + "query", { "content.at": { $gte: from } }).catch(function () {
+            return domo.get(BASE).then(function (all) {
+              return (all || []).filter(function (d) { return d && d.content && d.content.at >= from; });
+            });
+          });
+        }
+
+        function load() {
+          if (!window.domo || !domo.env || !domo.env.userId) {
+            showMessage("Open this inside Domo", "The activity log is read from Domo, so it only works inside the POS Reports app.");
+            return;
+          }
+          setStatus("Loading…");
+          var from = since();
+          fetchDocs(from ? from - 6 * DAY : 0).then(function (docs) {
+            organize(docs || []);
+            return lookUpNames();
+          }).then(function () {
+            applyExclusions();
+            splitPre(from);
+            fillFilters();
+            render();
+            refreshLive();
+            refreshGrowth();
+            $("export-btn").disabled = false;
+            setStatus("Updated " + new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }));
+          }).catch(function (err) {
+            setStatus("");
+            showMessage("Couldn't read the activity log",
+              "Domo said: " + ((err && (err.message || err.statusText)) || "unknown error") +
+              ". If the log is new, publish the Landing app again so Domo creates the ActivityLog collection.");
+          });
+        }
+
+        function organize(docs) {
+          var visits = {}, sessions = {}, exports = [], searches = [], questions = [];
+          docs.forEach(function (d) {
+            var c = d && d.content;
+            if (!c || !c.userId) return;
+            if (c.userName) names[c.userId] = cleanName(c.userName);
+            if (c.type === "visit") {
+              var prev = visits[c.visitId];
+              if (!prev || (c.activeMs || 0) > (prev.activeMs || 0)) visits[c.visitId] = c;
+            } else if (c.type === "session") {
+              if (!sessions[c.sessionId] || c.at < sessions[c.sessionId].at) sessions[c.sessionId] = c;
+            } else if (c.type === "export") {
+              if (c.format === "Possible snip") return;
+              exports.push(c);
+            } else if (c.type === "search") {
+              if (c.term) searches.push(c);
+            }
+          });
+          data.searches = searches;
+          data.questions = questions;
+          data.visits = Object.keys(visits).map(function (k) { return visits[k]; });
+          data.exports = exports;
+          data.sessions = Object.keys(sessions).map(function (k) { return sessions[k]; });
+        }
+
+        function lookUpNames() {
+          var ids = {};
+          data.sessions.concat(data.visits, data.exports, data.searches, data.questions).forEach(function (c) {
+            if (!names[c.userId] || !(c.userId in titles)) ids[c.userId] = true;
+          });
+          return lookUpUsers(Object.keys(ids));
+        }
+
+        function lookUpUsers(ids) {
+          return Promise.all(ids.map(function (id) {
+            return domo.get("/domo/users/v1/" + encodeURIComponent(id) + "?includeDetails=true").then(function (u) {
+              if (!u) return;
+              if (!names[id] && (u.displayName || u.name)) names[id] = cleanName(u.displayName || u.name);
+              titles[id] = String((u.detail && u.detail.title) || u.title || "").trim();
+            }, function () {});
+          }));
+        }
+
+        var DREAM_TEAM = ["Team Member A", "Team Member B"];
+        var VIEWER_GROUPS = [
+          { key: "dream", label: "Dream Team" },
+          { key: "director", label: "Director", test: /director/i },
+          { key: "catmgr", label: "Category Manager", test: /category\s*manager/i },
+          { key: "manager", label: "Manager", test: /manager/i },
+          { key: "other", label: "Everyone else" }
+        ];
+        function viewerGroup(id) {
+          var n = nameKey(names[id] || "");
+          if (DREAM_TEAM.some(function (d) { return nameKey(d) === n; })) return VIEWER_GROUPS[0];
+          var t = jobTitle(id);
+          for (var i = 1; i < VIEWER_GROUPS.length - 1; i++) {
+            if (VIEWER_GROUPS[i].test.test(t)) return VIEWER_GROUPS[i];
+          }
+          return VIEWER_GROUPS[VIEWER_GROUPS.length - 1];
+        }
+
+        function jobTitle(id) {
+          return titles[id] || "";
+        }
+
+        var PERIODS = [
+          { value: "1", label: "Today" },
+          { value: "7", label: "Last 7 days" },
+          { value: "30", label: "Last 30 days" },
+          { value: "90", label: "Last 90 days" },
+          { value: "365", label: "Last 12 months" },
+          { value: "all", label: "Everything" }
+        ];
+        var FILTERS = [
+          { key: "period", label: "Time Frame" },
+          { key: "person", label: "Person", all: "Everyone" },
+          { key: "report", label: "Report", all: "All reports" }
+        ];
+        var CHEVRON = '<svg class="dd__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+        var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+        var sel = { period: "7", person: [], report: [] };
+        var options = { person: [], report: [] };
+        var openKey = null;
+        var draft = null;
+        var term = "";
+
+        function filterDef(key) {
+          return FILTERS.filter(function (f) { return f.key === key; })[0];
+        }
+
+        function optionLabel(key, value) {
+          var o = options[key].filter(function (x) { return x.value === value; })[0];
+          return o ? o.label : value;
+        }
+
+        function summary(key) {
+          if (key === "period") {
+            var p = PERIODS.filter(function (x) { return x.value === sel.period; })[0];
+            return { text: p ? p.label : "" };
+          }
+          var list = sel[key];
+          if (!list.length) return { text: filterDef(key).all, placeholder: true };
+          return { text: list.map(function (v) { return optionLabel(key, v); }).join(", "), count: list.length };
+        }
+
+        function sameChoice(a, b) {
+          if (!Array.isArray(a)) return a === b;
+          return a.slice().sort().join("\u0000") === b.slice().sort().join("\u0000");
+        }
+
+        function matches(key) {
+          var t = term.trim().toLowerCase();
+          return options[key].filter(function (o) { return !t || o.label.toLowerCase().indexOf(t) !== -1; });
+        }
+
+        function highlight(text) {
+          var t = term.trim();
+          var i = t ? text.toLowerCase().indexOf(t.toLowerCase()) : -1;
+          if (i < 0) return esc(text);
+          return esc(text.slice(0, i)) + '<mark class="dd__hit">' + esc(text.slice(i, i + t.length)) + "</mark>" + esc(text.slice(i + t.length));
+        }
+
+        function applyButton(key) {
+          var changed = !sameChoice(draft, sel[key]);
+          return '<button type="button" class="dd__pill is-primary dd__apply" data-role="apply"' + (changed ? "" : " disabled") + ">Apply</button>";
+        }
+
+        function listHtml(key) {
+          var found = matches(key);
+          if (!found.length) return '<li class="dd__note">' + (options[key].length ? "No matches." : "Nothing in this time frame.") + "</li>";
+          return found.map(function (o) {
+            var on = draft.indexOf(o.value) !== -1;
+            return '<li><button type="button" class="dd__option" role="option" data-role="option" data-value="' + esc(o.value) +
+              '" aria-selected="' + on + '"><span class="dd__check">' + CHECK + '</span><span class="dd__option-text">' +
+              highlight(o.label) + "</span></button></li>";
+          }).join("");
+        }
+
+        function actionsHtml(key) {
+          var found = matches(key);
+          return '<button type="button" class="dd__pill" data-role="select-matches"' + (found.length ? "" : " disabled") + ">" +
+            (term.trim() ? "Select matches" : "Select all") + "</button>" +
+            '<button type="button" class="dd__pill" data-role="clear"' + (draft.length ? "" : " disabled") + ">Clear</button>" +
+            applyButton(key);
+        }
+
+        function panelHtml(key) {
+          if (key === "period") {
+            return '<div class="dd__panel"><ul class="dd__list dd__list--plain" role="listbox">' + PERIODS.map(function (p) {
+              return '<li><button type="button" class="dd__option" role="option" data-role="period-option" data-value="' + p.value +
+                '" aria-selected="' + (draft === p.value) + '"><span class="dd__check dd__check--radio">' + CHECK +
+                '</span><span class="dd__option-text">' + esc(p.label) + "</span></button></li>";
+            }).join("") + '</ul><div class="dd__footer">' + applyButton(key) + "</div></div>";
+          }
+          return '<div class="dd__panel">' +
+            '<input class="dd__search" type="search" data-role="search" placeholder="Search ' + esc(filterDef(key).label.toLowerCase()) +
+            '…" aria-label="Search ' + esc(filterDef(key).label) + '" value="' + esc(term) + '" />' +
+            '<div class="dd__actions" data-role="actions">' + actionsHtml(key) + "</div>" +
+            '<ul class="dd__list" role="listbox" aria-multiselectable="true" data-role="list">' + listHtml(key) + "</ul></div>";
+        }
+
+        function renderFilters() {
+          $("filters").innerHTML = FILTERS.map(function (f) {
+            var open = openKey === f.key;
+            var s = summary(f.key);
+            var active = f.key === "period" ? sel.period !== "all" : sel[f.key].length > 0;
+            return '<div class="dd' + (open ? " is-open" : "") + (active ? " is-active" : "") + '" data-key="' + f.key + '">' +
+              '<span class="dd__label" id="dd-label-' + f.key + '">' + esc(f.label) + "</span>" +
+              '<button type="button" class="dd__button" data-role="toggle" aria-haspopup="listbox" aria-expanded="' + open +
+              '" aria-labelledby="dd-label-' + f.key + " dd-value-" + f.key + '">' +
+              '<span class="dd__value' + (s.placeholder ? " is-placeholder" : "") + '" id="dd-value-' + f.key + '" title="' + esc(s.text) + '">' +
+              esc(s.text) + "</span>" +
+              (s.count > 1 ? '<span class="dd__badge">' + s.count + "</span>" : "") +
+              CHEVRON + "</button>" +
+              (open ? panelHtml(f.key) : "") +
+              "</div>";
+          }).join("");
+        }
+
+        function refreshPanel() {
+          var dd = document.querySelector('.dd[data-key="' + openKey + '"]');
+          if (!dd || openKey === "period") return renderFilters();
+          dd.querySelector('[data-role="list"]').innerHTML = listHtml(openKey);
+          dd.querySelector('[data-role="actions"]').innerHTML = actionsHtml(openKey);
+        }
+
+        function openPanel(key) {
+          openKey = key;
+          draft = key === "period" ? sel.period : sel[key].slice();
+          term = "";
+          renderFilters();
+          var search = document.querySelector('.dd[data-key="' + key + '"] .dd__search');
+          if (search) search.focus();
+        }
+
+        function closePanel() {
+          if (!openKey) return;
+          openKey = null;
+          draft = null;
+          term = "";
+          renderFilters();
+        }
+
+        function applyPanel() {
+          var key = openKey;
+          sel[key] = key === "period" ? draft : draft.slice();
+          closePanel();
+          if (key === "period") load();
+          else render();
+        }
+
+        function fillFilters() {
+          var users = {}, reports = {};
+          data.sessions.concat(data.visits, data.exports, data.searches, data.questions).forEach(function (c) {
+            users[c.userId] = person(c.userId);
+            if (c.reportTitle) reports[c.reportTitle] = true;
+          });
+          options.person = Object.keys(users).map(function (id) {
+            return { value: id, label: users[id] };
+          }).sort(function (a, b) { return a.label.localeCompare(b.label); });
+          options.report = Object.keys(reports).sort().map(function (r) {
+            return { value: r, label: r };
+          });
+          sel.person = sel.person.filter(function (v) { return !!users[v]; });
+          sel.report = sel.report.filter(function (v) { return !!reports[v]; });
+          renderFilters();
+        }
+
+        $("filters").addEventListener("click", function (e) {
+          var el = e.target.closest("[data-role]");
+          if (!el) return;
+          var role = el.getAttribute("data-role");
+          var key = el.closest(".dd").getAttribute("data-key");
+          if (role === "toggle") {
+            if (openKey === key) closePanel();
+            else openPanel(key);
+          } else if (role === "period-option") {
+            draft = el.getAttribute("data-value");
+            renderFilters();
+          } else if (role === "option") {
+            var v = el.getAttribute("data-value");
+            var at = draft.indexOf(v);
+            if (at === -1) draft.push(v);
+            else draft.splice(at, 1);
+            refreshPanel();
+          } else if (role === "select-matches") {
+            matches(key).forEach(function (o) {
+              if (draft.indexOf(o.value) === -1) draft.push(o.value);
+            });
+            refreshPanel();
+          } else if (role === "clear") {
+            draft = [];
+            refreshPanel();
+          } else if (role === "apply") {
+            applyPanel();
+          }
+        });
+
+        $("filters").addEventListener("input", function (e) {
+          if (!e.target.matches('[data-role="search"]')) return;
+          term = e.target.value;
+          refreshPanel();
+        });
+
+        document.addEventListener("click", function (e) {
+          if (openKey && document.contains(e.target) && !e.target.closest(".dd")) closePanel();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (openKey && e.key === "Escape") closePanel();
+        });
+
+        renderFilters();
+
+
+        function filtered() {
+          var users = {}, reps = {};
+          sel.person.forEach(function (v) { users[v] = true; });
+          sel.report.forEach(function (v) { reps[v] = true; });
+          var anyUser = !sel.person.length, anyRep = !sel.report.length;
+          function keep(c) {
+            return (anyUser || users[c.userId]) && (anyRep || reps[c.reportTitle]);
+          }
+          var visits = data.visits.filter(keep);
+          var exports = data.exports.filter(keep);
+          var touched = {};
+          visits.concat(exports).forEach(function (c) { touched[c.sessionId] = true; });
+          var sessions = {};
+          data.sessions.forEach(function (s) {
+            if ((anyUser || users[s.userId]) && (anyRep || touched[s.sessionId])) sessions[s.sessionId] = s;
+          });
+          visits.concat(exports).forEach(function (c) {
+            if (!sessions[c.sessionId]) sessions[c.sessionId] = { sessionId: c.sessionId, userId: c.userId, at: c.at, partial: true };
+            else if (sessions[c.sessionId].partial && c.at < sessions[c.sessionId].at) sessions[c.sessionId].at = c.at;
+          });
+          var preVisits = pre.visits.filter(keep), preExports = pre.exports.filter(keep), preTouched = {};
+          preVisits.concat(preExports).forEach(function (c) { preTouched[c.sessionId] = true; });
+          var preSessions = pre.sessions.filter(function (s) {
+            return (anyUser || users[s.userId]) && (anyRep || preTouched[s.sessionId]);
+          });
+          return {
+            sessions: Object.keys(sessions).map(function (k) { return sessions[k]; }), visits: visits, exports: exports,
+            searches: data.searches.filter(keep), questions: data.questions.filter(keep),
+            pre: { sessions: preSessions, visits: preVisits, exports: preExports }
+          };
+        }
+
+        function isShot(x) {
+          return x.format === "Screenshot";
+        }
+
+        function countExport(row, x) {
+          if (isShot(x)) row.shots++;
+          else row.exports++;
+        }
+
+        function sessionRows(f) {
+          var bySession = {};
+          f.sessions.forEach(function (s) {
+            bySession[s.sessionId] = { userId: s.userId, at: s.at, entry: s.entry, partial: !!s.partial, reports: {}, order: [], time: 0, exports: 0, shots: 0, last: s.at };
+          });
+          f.visits.forEach(function (v) {
+            var row = bySession[v.sessionId];
+            if (!row) return;
+            if (!row.reports[v.reportTitle]) {
+              row.reports[v.reportTitle] = 0;
+              row.order.push(v.reportTitle);
+            }
+            row.reports[v.reportTitle] += v.activeMs || 0;
+            row.time += v.activeMs || 0;
+            row.last = Math.max(row.last, v.last || v.at);
+          });
+          f.exports.forEach(function (x) {
+            if (bySession[x.sessionId]) countExport(bySession[x.sessionId], x);
+          });
+          return Object.keys(bySession).map(function (k) { return bySession[k]; });
+        }
+
+        function personReportRows(f) {
+          var map = {};
+          f.visits.forEach(function (v) {
+            var key = v.userId + "|" + v.reportTitle;
+            var row = map[key] || (map[key] = { userId: v.userId, report: v.reportTitle, views: 0, time: 0, last: 0, exports: 0, shots: 0 });
+            row.views++;
+            row.time += v.activeMs || 0;
+            row.last = Math.max(row.last, v.at);
+          });
+          f.exports.forEach(function (x) {
+            var key = x.userId + "|" + x.reportTitle;
+            var row = map[key] || (map[key] = { userId: x.userId, report: x.reportTitle, views: 0, time: 0, last: 0, exports: 0, shots: 0 });
+            countExport(row, x);
+            row.last = Math.max(row.last, x.at);
+          });
+          return Object.keys(map).map(function (k) { return map[k]; });
+        }
+
+        function reportRows(f) {
+          var map = {};
+          function row(title) {
+            return map[title] || (map[title] = { report: title, views: 0, people: {}, time: 0, exports: 0, shots: 0, last: 0 });
+          }
+          f.visits.forEach(function (v) {
+            var r = row(v.reportTitle);
+            r.views++;
+            r.people[v.userId] = true;
+            r.time += v.activeMs || 0;
+            r.last = Math.max(r.last, v.at);
+          });
+          f.exports.forEach(function (x) {
+            var r = row(x.reportTitle);
+            countExport(r, x);
+            r.people[x.userId] = true;
+            r.last = Math.max(r.last, x.at);
+          });
+          return Object.keys(map).map(function (k) {
+            var r = map[k];
+            r.peopleCount = Object.keys(r.people).length;
+            return r;
+          });
+        }
+
+
+        var TABLES = {
+          sessions: {
+            lede: "Each row is one time someone opened the app (one browser tab; a new row after 10 minutes of no use), with the reports they looked at and the time on each.",
+            sort: { col: 2, dir: -1 },
+            rows: sessionRows,
+            cols: [
+              { label: "Person", sort: function (r) { return person(r.userId); }, html: function (r) { return '<span class="who">' + esc(person(r.userId)) + "</span>"; } },
+              { label: "Title", sort: function (r) { return jobTitle(r.userId); }, html: function (r) { return '<span class="who-title">' + esc(jobTitle(r.userId)) + "</span>"; } },
+              { label: "Opened", sort: function (r) { return r.at; }, cls: "nowrap", html: function (r) {
+                return esc(when(r.at)) + (r.partial ? ' <span class="muted" title="The app was opened before the period you picked">(earlier)</span>' : "");
+              } },
+              { label: "Reports viewed (time on each)", sort: function (r) { return r.order.length; }, html: function (r) {
+                if (!r.order.length) return '<span class="muted">Home page only</span>';
+                return '<div class="chips">' + r.order.map(function (t) {
+                  return '<span class="chip"><b>' + esc(t) + "</b> · " + esc(duration(r.reports[t])) + "</span>";
+                }).join("") + "</div>";
+              } },
+              { label: "Time in reports", num: true, sort: function (r) { return r.time; }, html: function (r) { return esc(duration(r.time)); } },
+              { label: "Last active", sort: function (r) { return r.last; }, cls: "nowrap", html: function (r) { return esc(when(r.last)); } },
+              { label: "Exports", num: true, sort: function (r) { return r.exports; }, html: function (r) { return r.exports || ""; } },
+              { label: "Screenshots", num: true, sort: function (r) { return r.shots; }, html: function (r) { return r.shots || ""; } }
+            ]
+          },
+          time: {
+            lede: "Total time each person spent on each report. Time counts only while the report is on screen and in use (it pauses after 5 minutes with no clicks, typing or scrolling).",
+            sort: { col: 4, dir: -1 },
+            rows: personReportRows,
+            cols: [
+              { label: "Person", sort: function (r) { return person(r.userId); }, html: function (r) { return '<span class="who">' + esc(person(r.userId)) + "</span>"; } },
+              { label: "Title", sort: function (r) { return jobTitle(r.userId); }, html: function (r) { return '<span class="who-title">' + esc(jobTitle(r.userId)) + "</span>"; } },
+              { label: "Report", sort: function (r) { return r.report; }, html: function (r) { return esc(r.report); } },
+              { label: "Views", num: true, sort: function (r) { return r.views; }, html: function (r) { return r.views; } },
+              { label: "Total time", num: true, sort: function (r) { return r.time; }, html: function (r) { return esc(duration(r.time)); } },
+              { label: "Avg per view", num: true, sort: function (r) { return r.views ? r.time / r.views : 0; }, html: function (r) { return r.views ? esc(duration(r.time / r.views)) : ""; } },
+              { label: "Exports", num: true, sort: function (r) { return r.exports; }, html: function (r) { return r.exports || ""; } },
+              { label: "Screenshots", num: true, sort: function (r) { return r.shots; }, html: function (r) { return r.shots || ""; } },
+              { label: "Last used", sort: function (r) { return r.last; }, cls: "nowrap", html: function (r) { return esc(when(r.last)); } }
+            ]
+          },
+          reports: {
+            lede: "Each report's use across everyone in the period.",
+            sort: { col: 1, dir: -1 },
+            rows: reportRows,
+            cols: [
+              { label: "Report", sort: function (r) { return r.report; }, html: function (r) { return "<b>" + esc(r.report) + "</b>"; } },
+              { label: "Views", num: true, sort: function (r) { return r.views; }, html: function (r) { return r.views; } },
+              { label: "People", num: true, sort: function (r) { return r.peopleCount; }, html: function (r) { return r.peopleCount; } },
+              { label: "Total time", num: true, sort: function (r) { return r.time; }, html: function (r) { return esc(duration(r.time)); } },
+              { label: "Avg per view", num: true, sort: function (r) { return r.views ? r.time / r.views : 0; }, html: function (r) { return r.views ? esc(duration(r.time / r.views)) : ""; } },
+              { label: "Exports", num: true, sort: function (r) { return r.exports; }, html: function (r) { return r.exports || ""; } },
+              { label: "Screenshots", num: true, sort: function (r) { return r.shots; }, html: function (r) { return r.shots || ""; } },
+              { label: "Last used", sort: function (r) { return r.last; }, cls: "nowrap", html: function (r) { return esc(when(r.last)); } }
+            ]
+          },
+          exports: {
+            lede: "Every CSV, Excel file, print and detected screenshot, with the filters that were on the page at the time.",
+            caveat: "Screenshots are only partly detectable. Logged: the Print Screen key, and Win+Shift+S (Snipping Tool, marked \"likely\"), " +
+              "when pressed while the app has focus. Not visible to the app: phone cameras, phone screenshots, Snipping Tool opened from the Start menu, " +
+              "Mac screenshots and other screenshot apps. No entry does not mean no screenshot was taken.",
+            sort: { col: 0, dir: -1 },
+            rows: function (f) { return f.exports; },
+            cols: [
+              { label: "When", sort: function (r) { return r.at; }, cls: "nowrap", html: function (r) { return esc(when(r.at)); } },
+              { label: "Person", sort: function (r) { return person(r.userId); }, html: function (r) { return '<span class="who">' + esc(person(r.userId)) + "</span>"; } },
+              { label: "Title", sort: function (r) { return jobTitle(r.userId); }, html: function (r) { return '<span class="who-title">' + esc(jobTitle(r.userId)) + "</span>"; } },
+              { label: "Report", sort: function (r) { return r.reportTitle; }, html: function (r) { return esc(r.reportTitle); } },
+              { label: "Type", sort: function (r) { return r.format; }, html: function (r) {
+                var f = /^(CSV|Excel|Print|Screenshot)$/.test(r.format) ? r.format : "CSV";
+                return '<span class="fmt fmt--' + f + '">' + esc(r.format) + "</span>";
+              } },
+              { label: "File / item / how", sort: function (r) { return r.file || ""; }, html: function (r) { return esc(r.file); } },
+              { label: "Rows", num: true, sort: function (r) { return r.rows || 0; }, html: function (r) { return r.rows == null ? "" : Number(r.rows).toLocaleString(); } },
+              { label: "Columns", num: true, sort: function (r) { return r.columns || 0; }, html: function (r) { return r.columns == null ? "" : r.columns; } },
+              { label: "Filters on the page", sort: function (r) { return r.filters || ""; }, html: function (r) {
+                return '<div class="filters">' + (r.filters ? esc(r.filters) : '<span class="muted">None</span>') + "</div>";
+              } }
+            ]
+          },
+          searches: {
+            lede: "What people typed into search boxes: filter lists, column filters, the User Guide, the Region Map and program search. " +
+              "A search is saved once they stop typing for 2 seconds, press Enter or leave the box.",
+            sort: { col: 0, dir: -1 },
+            rows: function (f) { return f.searches; },
+            cols: [
+              { label: "When", sort: function (r) { return r.at; }, cls: "nowrap", html: function (r) { return esc(when(r.at)); } },
+              { label: "Person", sort: function (r) { return person(r.userId); }, html: function (r) { return '<span class="who">' + esc(person(r.userId)) + "</span>"; } },
+              { label: "Title", sort: function (r) { return jobTitle(r.userId); }, html: function (r) { return '<span class="who-title">' + esc(jobTitle(r.userId)) + "</span>"; } },
+              { label: "Report", sort: function (r) { return r.reportTitle; }, html: function (r) { return esc(r.reportTitle); } },
+              { label: "Search box", sort: function (r) { return r.box || ""; }, html: function (r) { return esc(r.box); } },
+              { label: "Searched for", sort: function (r) { return String(r.term || "").toLowerCase(); }, html: function (r) { return "<b>" + esc(r.term) + "</b>"; } }
+            ]
+          }
+        };
+
+        function compare(a, b) {
+          if (typeof a === "number" && typeof b === "number") return a - b;
+          return String(a).localeCompare(String(b));
+        }
+
+        function render() {
+          var f = filtered();
+          var allTime = f.visits.reduce(function (s, v) { return s + (v.activeMs || 0); }, 0);
+          var people = {};
+          f.sessions.forEach(function (s) { people[s.userId] = true; });
+          $("s-people").textContent = Object.keys(people).length;
+          $("s-opens").textContent = f.sessions.filter(function (s) { return !s.partial; }).length;
+          $("s-views").textContent = f.visits.length;
+          $("s-time").textContent = duration(allTime);
+          var shots = f.exports.filter(isShot).length;
+          $("s-exports").textContent = f.exports.length - shots;
+          $("s-shots").textContent = shots;
+          renderCharts(f);
+
+          var counts = {};
+          Object.keys(TABLES).forEach(function (k) {
+            counts[k] = TABLES[k].rows(f);
+            $("c-" + k).textContent = counts[k].length;
+          });
+
+          var t = TABLES[tab];
+          var sort = sorts[tab] || t.sort;
+          var col = t.cols[sort.col];
+          var rows = counts[tab].slice().sort(function (a, b) {
+            return compare(col.sort(a), col.sort(b)) * sort.dir;
+          });
+          var lede = '<p class="panel__lede">' + esc(t.lede) + "</p>" + (t.caveat ? '<p class="caveat">' + esc(t.caveat) + "</p>" : "");
+          if (!rows.length) {
+            $("panel").innerHTML = lede +
+              '<div class="message"><h2>Nothing yet</h2><p>No activity matches these choices. Try a longer time frame or "Everyone".</p></div>';
+            return;
+          }
+          var head = t.cols.map(function (c, i) {
+            var aria = i === sort.col ? ' aria-sort="' + (sort.dir > 0 ? "ascending" : "descending") + '"' : "";
+            return '<th scope="col" data-col="' + i + '"' + aria + (c.num ? ' class="num"' : "") + ">" + esc(c.label) + "</th>";
+          }).join("");
+          var body = rows.slice(0, MAX_ROWS).map(function (r) {
+            return "<tr>" + t.cols.map(function (c) {
+              var cls = [c.num ? "num" : "", c.cls || ""].join(" ").trim();
+              return "<td" + (cls ? ' class="' + cls + '"' : "") + ">" + c.html(r) + "</td>";
+            }).join("") + "</tr>";
+          }).join("");
+          $("panel").innerHTML =
+            lede +
+            '<div class="tablebox"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+            (rows.length > MAX_ROWS ? '<p class="more">Showing the first ' + MAX_ROWS + " of " + rows.length + " rows. Pick a person, report or shorter period to narrow it.</p>" : "");
+        }
+
+
+        var TZ = "America/Chicago";
+        var LIVE_MS = 5 * 60 * 1000;
+        var FIRST_HOUR = 6, LAST_HOUR = 18;
+        var hourFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", hourCycle: "h23" });
+        var dayFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+        var lastF = null;
+
+        function centralHour(ms) {
+          var p = hourFmt.formatToParts(new Date(ms)).filter(function (x) { return x.type === "hour"; })[0];
+          return p ? Number(p.value) % 24 : 0;
+        }
+
+        function centralDay(ms) {
+          return dayFmt.format(new Date(ms));
+        }
+
+        function hourLabel(h) {
+          return (h % 12 || 12) + (h < 12 ? " AM" : " PM");
+        }
+
+        function dayLabel(key, long) {
+          var d = new Date(key + "T12:00:00");
+          return d.toLocaleDateString(undefined, long ? { weekday: "short", month: "short", day: "numeric" } : { month: "short", day: "numeric" });
+        }
+
+        function niceScale(max) {
+          if (max <= 0) return { top: 1, step: 1 };
+          var raw = max / 4;
+          var p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+          var n = raw / p;
+          var step = Math.max(1, (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p);
+          return { top: Math.ceil(max / step) * step, step: step };
+        }
+
+        function colPath(x, y, w, h) {
+          if (h <= 0) return "";
+          var r = Math.min(4, w / 2, h);
+          return "M" + x + "," + (y + h) + "V" + (y + r) + "Q" + x + "," + y + " " + (x + r) + "," + y +
+            "H" + (x + w - r) + "Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + "V" + (y + h) + "Z";
+        }
+
+        function yAxis(scale, W, H, M) {
+          var out = "";
+          for (var v = 0; v <= scale.top; v += scale.step) {
+            var y = M.t + (H - M.t - M.b) * (1 - v / scale.top);
+            out += '<line class="' + (v === 0 ? "axis-line" : "grid-line") + '" x1="' + M.l + '" x2="' + (W - M.r) + '" y1="' + y + '" y2="' + y + '"/>' +
+              '<text x="' + (M.l - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + "</text>";
+          }
+          return out;
+        }
+
+        function chartWidth(id) {
+          return Math.max(260, $(id).clientWidth || 380);
+        }
+
+        function drawHours(f) {
+          var bins = [], outside = 0;
+          for (var h = FIRST_HOUR; h <= LAST_HOUR; h++) bins.push(0);
+          f.sessions.forEach(function (s) {
+            if (s.partial) return;
+            var hr = centralHour(s.at);
+            if (hr < FIRST_HOUR || hr > LAST_HOUR) outside++;
+            else bins[hr - FIRST_HOUR]++;
+          });
+          var total = bins.reduce(function (a, b) { return a + b; }, 0);
+          $("ch-hours-foot").textContent = outside ? outside + " open" + (outside === 1 ? " was" : "s were") + " outside 6 AM to 7 PM and aren't shown." : "";
+          if (!total) {
+            $("ch-hours").innerHTML = '<div class="card__empty">No app opens in this time frame.</div>';
+            return;
+          }
+          var W = chartWidth("ch-hours"), H = 190, M = { t: 8, r: 4, b: 22, l: 30 };
+          var scale = niceScale(Math.max.apply(null, bins));
+          var slot = (W - M.l - M.r) / bins.length, bw = Math.max(4, slot - 2);
+          var ph = H - M.t - M.b;
+          var svg = yAxis(scale, W, H, M);
+          bins.forEach(function (n, i) {
+            var hr = FIRST_HOUR + i, x = M.l + i * slot + 1;
+            var bh = ph * n / scale.top;
+            var tip = "<b>" + hourLabel(hr) + " – " + hourLabel(hr + 1) + "</b><br>" + n + " app open" + (n === 1 ? "" : "s");
+            svg += '<g class="bin" data-tip="' + esc(tip) + '"><rect class="hit" x="' + (M.l + i * slot) + '" y="' + M.t + '" width="' + slot + '" height="' + ph + '"/>' +
+              '<path class="mark" d="' + colPath(x, M.t + ph - bh, bw, bh) + '"/></g>';
+            if (i % 2 === 0) svg += '<text x="' + (x + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + ((hr % 12) || 12) + (hr < 12 ? "a" : "p") + "</text>";
+          });
+          $("ch-hours").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" height="' + H + '" role="img" aria-label="App opens by hour, Central time">' + svg + "</svg>";
+        }
+
+        function drawReports(f) {
+          var rows = reportRows(f).filter(function (r) { return r.peopleCount > 0; })
+            .sort(function (a, b) { return b.peopleCount - a.peopleCount || a.report.localeCompare(b.report); });
+          if (!rows.length) {
+            $("ch-reports").innerHTML = '<div class="card__empty">No reports opened in this time frame.</div>';
+            return;
+          }
+          var max = rows[0].peopleCount;
+          $("ch-reports").innerHTML = '<div class="hbars">' + rows.map(function (r) {
+            var tip = "<b>" + esc(r.report) + "</b><br>" + r.peopleCount + " " + (r.peopleCount === 1 ? "person" : "people") + " · " + r.views + " view" + (r.views === 1 ? "" : "s");
+            return '<div class="hbar" data-tip="' + esc(tip) + '"><span class="hbar__label">' + esc(r.report) + "</span>" +
+              '<span class="hbar__track"><span class="hbar__fill" style="display:block;width:' + (100 * r.peopleCount / max) + '%"></span></span>' +
+              '<span class="hbar__val">' + r.peopleCount + "</span></div>";
+          }).join("") + "</div>";
+        }
+
+        var dayPoints = [];
+        function dailySeries(f) {
+          var byDay = {};
+          function add(c) {
+            var k = centralDay(c.at);
+            var d = byDay[k] || (byDay[k] = { people: {}, opens: 0 });
+            d.people[c.userId] = true;
+            if (c.type === "session" && !c.partial) d.opens++;
+          }
+          f.sessions.forEach(add);
+          f.visits.forEach(add);
+          f.exports.forEach(add);
+          var inFrame = Object.keys(byDay).sort();
+          if (!inFrame.length) return [];
+          var p = f.pre || { sessions: [], visits: [], exports: [] };
+          p.sessions.forEach(add);
+          p.visits.forEach(add);
+          p.exports.forEach(add);
+          var firstKey = Object.keys(byDay).sort()[0];
+          var start = sel.period === "all" ? inFrame[0] : centralDay(Math.max(since(), 1));
+          var today = centralDay(Date.now());
+          var days = [], seen = {};
+          for (var t = new Date(start + "T12:00:00").getTime(); ; t += DAY) {
+            var k = centralDay(t);
+            if (k > today) break;
+            if (!seen[k]) { seen[k] = true; days.push(k); }
+          }
+          function peopleOn(k) {
+            return byDay[k] ? Object.keys(byDay[k].people).length : 0;
+          }
+          return days.map(function (k) {
+            var d = byDay[k], sum = 0, n = 0;
+            var noon = new Date(k + "T12:00:00").getTime();
+            for (var back = 0; back < 7; back++) {
+              var wk = centralDay(noon - back * DAY);
+              if (wk < firstKey) break;
+              sum += peopleOn(wk);
+              n++;
+            }
+            return {
+              key: k, people: d ? Object.keys(d.people).length : 0, opens: d ? d.opens : 0,
+              avg: n ? sum / n : null, avgDays: n
+            };
+          });
+        }
+
+        function round1(v) {
+          return Math.round(v * 10) / 10;
+        }
+
+        function drawDays(f) {
+          dayPoints = dailySeries(f);
+          if (!dayPoints.length) {
+            $("ch-days").innerHTML = '<div class="card__empty">No use in this time frame.</div>';
+            return;
+          }
+          if (dayPoints.length < 2) {
+            dayPoints = [];
+            $("ch-days").innerHTML = '<div class="card__empty">Pick a time frame longer than today to see the trend.</div>';
+            return;
+          }
+          var W = chartWidth("ch-days"), H = 190, M = { t: 8, r: 8, b: 22, l: 30 };
+          var scale = niceScale(Math.max.apply(null, dayPoints.map(function (p) { return p.people; })));
+          var pw = W - M.l - M.r, ph = H - M.t - M.b;
+          var xAt = function (i) { return M.l + pw * i / (dayPoints.length - 1); };
+          var yAt = function (v) { return M.t + ph * (1 - v / scale.top); };
+          var svg = yAxis(scale, W, H, M);
+          var avgPath = "", started = false;
+          dayPoints.forEach(function (p, i) {
+            if (p.avg == null) return;
+            avgPath += (started ? "L" : "M") + xAt(i) + "," + yAt(p.avg);
+            started = true;
+          });
+          if (avgPath) svg += '<path class="avg" fill="none" d="' + avgPath + '"/>';
+          svg += '<path class="line" d="' + dayPoints.map(function (p, i) { return (i ? "L" : "M") + xAt(i) + "," + yAt(p.people); }).join("") + '"/>';
+          [0, Math.floor((dayPoints.length - 1) / 2), dayPoints.length - 1].forEach(function (i, n) {
+            svg += '<text x="' + xAt(i) + '" y="' + (H - 6) + '" text-anchor="' + ["start", "middle", "end"][n] + '">' + esc(dayLabel(dayPoints[i].key)) + "</text>";
+          });
+          svg += '<line class="cross" id="days-cross" y1="' + M.t + '" y2="' + (M.t + ph) + '" visibility="hidden"/>' +
+            '<circle class="dot" id="days-dot" r="5" visibility="hidden"/>' +
+            '<rect class="hit" id="days-hit" x="' + M.l + '" y="' + M.t + '" width="' + pw + '" height="' + ph + '"/>';
+          $("ch-days").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" height="' + H + '" role="img" aria-label="People using the app each day">' + svg + "</svg>";
+          var lastAvg = dayPoints[dayPoints.length - 1].avg;
+          $("ch-days-sub").textContent = "Different people per day (Central time). Dashed line: 7-day average" +
+            (lastAvg != null ? ", now " + round1(lastAvg) + " a day" : "") + ". Above it = a busier day than usual.";
+          var hit = $("days-hit");
+          hit.addEventListener("mousemove", function (e) {
+            var box = hit.getBoundingClientRect();
+            var i = Math.round((e.clientX - box.left) / box.width * (dayPoints.length - 1));
+            i = Math.max(0, Math.min(dayPoints.length - 1, i));
+            var p = dayPoints[i];
+            $("days-cross").setAttribute("x1", xAt(i));
+            $("days-cross").setAttribute("x2", xAt(i));
+            $("days-cross").setAttribute("visibility", "visible");
+            $("days-dot").setAttribute("cx", xAt(i));
+            $("days-dot").setAttribute("cy", yAt(p.people));
+            $("days-dot").setAttribute("visibility", "visible");
+            showTip("<b>" + esc(dayLabel(p.key, true)) + "</b><br>" + p.people + " " + (p.people === 1 ? "person" : "people") + " · " + p.opens + " app open" + (p.opens === 1 ? "" : "s") +
+              (p.avg != null ? "<br>7-day average: " + round1(p.avg) + " a day" + (p.avgDays < 7 ? " (" + p.avgDays + " day" + (p.avgDays === 1 ? "" : "s") + " of data so far)" : "") : ""), e);
+          });
+          hit.addEventListener("mouseleave", function () {
+            $("days-cross").setAttribute("visibility", "hidden");
+            $("days-dot").setAttribute("visibility", "hidden");
+            hideTip();
+          });
+        }
+
+        function renderCharts(f) {
+          lastF = f;
+          drawHours(f);
+          drawReports(f);
+          drawDays(f);
+        }
+
+        function showTip(html, e) {
+          var tip = $("tip");
+          tip.innerHTML = html;
+          tip.hidden = false;
+          var x = e.clientX + 14, y = e.clientY + 14;
+          if (x + tip.offsetWidth > window.innerWidth - 8) x = e.clientX - tip.offsetWidth - 14;
+          if (y + tip.offsetHeight > window.innerHeight - 8) y = e.clientY - tip.offsetHeight - 14;
+          tip.style.left = x + "px";
+          tip.style.top = y + "px";
+        }
+        function hideTip() {
+          $("tip").hidden = true;
+        }
+        [".side", ".toprow"].forEach(function (sel) {
+          var area = document.querySelector(sel);
+          area.addEventListener("mousemove", function (e) {
+            if (e.target.id === "days-hit") return;
+            var el = e.target.closest("[data-tip]");
+            if (el) showTip(el.getAttribute("data-tip"), e);
+            else hideTip();
+          });
+          area.addEventListener("mouseleave", hideTip);
+        });
+
+        var resizeTimer = 0;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () { if (lastF) renderCharts(lastF); }, 150);
+        });
+
+        function recentDocs(from) {
+          return Promise.all([
+            domo.post(BASE + "query", { "content.last": { $gte: from } }),
+            domo.post(BASE + "query", { "content.type": "session", "content.at": { $gte: from } })
+          ]).then(function (r) {
+            return (r[0] || []).concat(r[1] || []).map(function (d) { return d && d.content; }).filter(Boolean);
+          }, function () {
+            return data.sessions.concat(data.visits);
+          });
+        }
+
+        var liveCount = null;
+        function refreshLive() {
+          if (!window.domo || !domo.env || !domo.env.userId) return;
+          var from = Date.now() - LIVE_MS;
+          recentDocs(from).then(function (list) {
+            var skip = {};
+            EXCLUDE_NAMES.forEach(function (n) { skip[nameKey(n)] = true; });
+            var who = {};
+            list.forEach(function (c) {
+              if (!c.userId || Math.max(c.last || 0, c.at || 0) < from) return;
+              if (c.userName && !names[c.userId]) names[c.userId] = cleanName(c.userName);
+              if (skip[nameKey(names[c.userId] || "")]) return;
+              who[c.userId] = person(c.userId);
+            });
+            var people = Object.keys(who).map(function (id) { return who[id]; }).sort();
+            liveCount = people.length;
+            $("live-num").textContent = people.length;
+            $("live-note").textContent = (people.length === 1 ? "person" : "people") + " · checked " +
+              new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+            $("live-who").innerHTML = people.map(function (n) { return '<span class="chip">' + esc(n) + "</span>"; }).join("");
+          });
+        }
+        setInterval(refreshLive, 60 * 1000);
+
+
+        var SCOPE_ACTS_MS = 30 * 60 * 1000;
+        var scopeTimer = 0;
+
+        function ago(ms) {
+          var s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+          if (s < 60) return "just now";
+          var m = Math.round(s / 60);
+          return m < 60 ? m + " min ago" : Math.floor(m / 60) + " h " + (m % 60) + " min ago";
+        }
+
+        function clock(ms) {
+          return new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+        }
+
+        function actionText(c) {
+          if (c.type === "search") return "Searched <b>“" + esc(c.term) + "”</b> in " + esc(c.box || "a search box");
+          if (c.format === "Screenshot") return "Screenshot (" + esc(c.file || "detected") + ")";
+          return esc(c.format || "Export") + (c.file ? ": " + esc(c.file) : "");
+        }
+
+        function loadScope() {
+          var now = Date.now(), from = now - LIVE_MS;
+          return Promise.all([recentDocs(from), fetchDocs(now - SCOPE_ACTS_MS).then(function (docs) {
+            return (docs || []).map(function (d) { return d && d.content; }).filter(Boolean);
+          }, function () { return []; })]).then(function (r) {
+            var all = r[0].concat(r[1]);
+            var skip = {};
+            EXCLUDE_NAMES.forEach(function (n) { skip[nameKey(n)] = true; });
+            var people = {}, visitSeen = {};
+            all.forEach(function (c) {
+              if (!c || !c.userId) return;
+              if (c.userName && !names[c.userId]) names[c.userId] = cleanName(c.userName);
+              var p = people[c.userId] || (people[c.userId] = { userId: c.userId, seen: 0, visit: null, session: null, acts: [] });
+              if (c.type === "visit") {
+                var key = c.visitId;
+                var prev = visitSeen[key];
+                if (prev && (prev.last || prev.at) >= (c.last || c.at)) return;
+                visitSeen[key] = c;
+                if (!p.visit || (c.last || c.at) > (p.visit.last || p.visit.at)) p.visit = c;
+              } else if (c.type === "session") {
+                if (!p.session || c.at > p.session.at) p.session = c;
+              } else if (c.type === "search" || c.type === "export") {
+                if (!p.acts.some(function (a) { return a.at === c.at && a.type === c.type; })) p.acts.push(c);
+              }
+              p.seen = Math.max(p.seen, c.last || 0, c.at || 0);
+            });
+            var live = Object.keys(people).map(function (id) { return people[id]; }).filter(function (p) {
+              return p.seen >= from && !skip[nameKey(names[p.userId] || "")];
+            });
+            var needs = live.filter(function (p) { return !names[p.userId] || !(p.userId in titles); }).map(function (p) { return p.userId; });
+            return lookUpUsers(needs).then(function () { return live; });
+          });
+        }
+
+        function renderScope(live) {
+          $("scope-sub").textContent = live.length + " " + (live.length === 1 ? "person" : "people") +
+            " active in the last 5 minutes · updated " + clock(Date.now()) + " · refreshes every 30 seconds";
+          if (!live.length) {
+            $("scope-body").innerHTML = '<div class="card__empty">No one is using the app right now.</div>';
+            return;
+          }
+          live.sort(function (a, b) { return b.seen - a.seen || person(a.userId).localeCompare(person(b.userId)); });
+          $("scope-body").innerHTML = live.map(function (p) {
+            var on = Date.now() - p.seen < 90 * 1000;
+            var v = p.visit;
+            var home = !v || (p.session && p.session.at > (v.last || v.at));
+            var where = home
+              ? "<b>Home page</b><span>Opened the app at " + esc(clock(p.session ? p.session.at : p.seen)) + "</span>"
+              : "<b>" + esc(v.reportTitle) + "</b><span>Opened at " + esc(clock(v.at)) + " · " + esc(duration(v.activeMs)) + " in use</span>";
+            var filters = home ? "" :
+              '<p class="who-card__label">Filters on screen</p><div class="who-card__filters">' +
+              (v.filters == null ? '<span class="muted">Not sent yet: their page is from before this feature. It shows after they reload.</span>'
+                : v.filters ? esc(v.filters) : '<span class="muted">No filters</span>') + "</div>";
+            var acts = p.acts.sort(function (a, b) { return b.at - a.at; }).slice(0, 5);
+            var actsHtml = '<p class="who-card__label">Last 30 minutes</p>' + (acts.length
+              ? '<ul class="who-card__acts">' + acts.map(function (a) {
+                return "<li><time>" + esc(ago(a.at)) + "</time>" + actionText(a) +
+                  (a.reportTitle && (home || a.reportTitle !== v.reportTitle) ? ' <span class="muted">(' + esc(a.reportTitle) + ")</span>" : "") + "</li>";
+              }).join("") + "</ul>"
+              : '<div class="who-card__filters muted">No searches or exports.</div>');
+            return '<div class="who-card"><div class="who-card__head"><div><div class="who-card__name">' + esc(person(p.userId)) + "</div>" +
+              (jobTitle(p.userId) ? '<div class="who-card__title">' + esc(jobTitle(p.userId)) + "</div>" : "") + "</div>" +
+              '<span class="who-card__state' + (on ? " is-on" : "") + '">' + (on ? "● Active" : "Last seen " + esc(ago(p.seen))) + "</span></div>" +
+              '<div class="who-card__where">' + where + "</div>" + filters + actsHtml + "</div>";
+          }).join("");
+        }
+
+        function refreshScope() {
+          loadScope().then(renderScope, function () {
+            $("scope-sub").textContent = "Couldn't read the log just now. Trying again in 30 seconds.";
+          });
+        }
+
+        function openScope() {
+          if (!window.domo || !domo.env || !domo.env.userId) return;
+          $("scope").hidden = false;
+          $("scope-body").innerHTML = '<div class="card__empty">Looking…</div>';
+          refreshScope();
+          clearInterval(scopeTimer);
+          scopeTimer = setInterval(refreshScope, 30 * 1000);
+          $("scope-x").focus();
+        }
+
+        function closeScope() {
+          $("scope").hidden = true;
+          clearInterval(scopeTimer);
+          $("scope-btn").focus();
+        }
+
+        $("scope-btn").addEventListener("click", openScope);
+        $("scope-x").addEventListener("click", closeScope);
+        $("scope").addEventListener("click", function (e) {
+          if (e.target === $("scope")) closeScope();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !$("scope").hidden) closeScope();
+        });
+
+        var growth = null;
+        function refreshGrowth() {
+          if (!window.domo || !domo.env || !domo.env.userId) return;
+          var now = Date.now(), weekAgo = now - 7 * DAY, twoWeeksAgo = now - 14 * DAY;
+          fetchDocs(twoWeeksAgo).then(function (docs) {
+            var list = (docs || []).map(function (d) { return d && d.content; }).filter(function (c) { return c && c.userId; });
+            var missing = {};
+            list.forEach(function (c) {
+              if (c.userName && !names[c.userId]) names[c.userId] = cleanName(c.userName);
+              if (!names[c.userId] || !(c.userId in titles)) missing[c.userId] = true;
+            });
+            return lookUpUsers(Object.keys(missing)).then(function () { return list; });
+          }).then(function (list) {
+            var skip = {};
+            EXCLUDE_NAMES.forEach(function (n) { skip[nameKey(n)] = true; });
+            topViewers(list.filter(function (c) { return !skip[nameKey(names[c.userId] || "")]; }), now, weekAgo, twoWeeksAgo);
+            var thisWeek = {}, lastWeek = {};
+            list.forEach(function (c) {
+              if (skip[nameKey(names[c.userId] || "")]) return;
+              [c.at, c.last].forEach(function (t) {
+                if (!t || t > now) return;
+                if (t >= weekAgo) thisWeek[c.userId] = true;
+                else if (t >= twoWeeksAgo) lastWeek[c.userId] = true;
+              });
+            });
+            var cur = Object.keys(thisWeek).length, prev = Object.keys(lastWeek).length, diff = cur - prev;
+            var numEl = $("grow-num");
+            numEl.textContent = (diff > 0 ? "+" : diff < 0 ? "−" : "") + Math.abs(diff);
+            numEl.classList.toggle("is-up", diff > 0);
+            numEl.classList.toggle("is-down", diff < 0);
+            $("grow-unit").textContent = diff === 1 || diff === -1 ? "person" : "people";
+            var pctEl = $("grow-pct");
+            pctEl.classList.toggle("is-up", prev > 0 && diff > 0);
+            pctEl.classList.toggle("is-down", prev > 0 && diff < 0);
+            pctEl.classList.toggle("is-na", !prev);
+            pctEl.textContent = prev
+              ? (diff > 0 ? "+" : diff < 0 ? "−" : "") + Math.round(Math.abs(diff) / prev * 100) + "%"
+              : "% n/a: no one the week before";
+            var fresh = Object.keys(thisWeek).filter(function (id) { return !lastWeek[id]; }).length;
+            var gone = Object.keys(lastWeek).filter(function (id) { return !thisWeek[id]; }).length;
+            growth = { cur: cur, prev: prev, diff: diff, fresh: fresh, gone: gone };
+            $("grow-note").textContent = cur + " " + (cur === 1 ? "person" : "people") + " this week vs " + prev + " the week before. " +
+              fresh + " didn't use it the week before; " + gone + " from the week before haven't been back.";
+          }).catch(function () {
+            $("grow-note").textContent = "Couldn't read the last two weeks of activity.";
+            $("tv-body").innerHTML = '<div class="card__empty">Couldn\'t read the last two weeks of activity.</div>';
+          });
+        }
+
+        var viewers = null;
+        function topViewers(list, now, weekAgo, twoWeeksAgo) {
+          var visits = {};
+          list.forEach(function (c) {
+            if (c.type !== "visit") return;
+            var prev = visits[c.visitId];
+            if (!prev || (c.activeMs || 0) > (prev.activeMs || 0)) visits[c.visitId] = c;
+          });
+          var people = {};
+          Object.keys(visits).forEach(function (k) {
+            var v = visits[k], t = v.last || v.at;
+            if (!t || t > now || t < twoWeeksAgo) return;
+            var p = people[v.userId] || (people[v.userId] = { userId: v.userId, cur: 0, prev: 0, curViews: 0, prevViews: 0 });
+            if (t >= weekAgo) { p.cur += v.activeMs || 0; p.curViews++; }
+            else { p.prev += v.activeMs || 0; p.prevViews++; }
+          });
+          var rows = Object.keys(people).map(function (id) {
+            var p = people[id];
+            p.group = viewerGroup(id);
+            return p;
+          });
+          rows.sort(function (a, b) {
+            return VIEWER_GROUPS.indexOf(a.group) - VIEWER_GROUPS.indexOf(b.group) ||
+              b.cur - a.cur || b.prev - a.prev || person(a.userId).localeCompare(person(b.userId));
+          });
+          viewers = rows;
+          if (!rows.length) {
+            $("tv-body").innerHTML = '<div class="card__empty">No one has opened a report in the last two weeks.</div>';
+            return;
+          }
+          function change(cur, prev) {
+            if (!prev && cur) return '<span class="tv__chg is-up">New</span>';
+            var d = cur - prev;
+            if (Math.abs(d) < 60000) return '<span class="tv__chg">same</span>';
+            return '<span class="tv__chg ' + (d > 0 ? "is-up" : "is-down") + '">' + (d > 0 ? "▲ " : "▼ ") + esc(duration(Math.abs(d))) + "</span>";
+          }
+          var html = '<div class="tv__row tv__head"><span></span><span>This week</span><span>Last week</span><span>Change</span></div>';
+          VIEWER_GROUPS.forEach(function (g) {
+            var inGroup = rows.filter(function (r) { return r.group === g; });
+            if (!inGroup.length) return;
+            var cur = 0, prev = 0;
+            inGroup.forEach(function (r) { cur += r.cur; prev += r.prev; });
+            html += '<div class="tv__row tv__group"><span>' + esc(g.label) + ' <small>' + inGroup.length + "</small></span>" +
+              "<span>" + esc(duration(cur)) + "</span><span>" + esc(duration(prev)) + "</span>" + change(cur, prev) + "</div>";
+            inGroup.forEach(function (r) {
+              var tip = "<b>" + esc(person(r.userId)) + "</b>" + (jobTitle(r.userId) ? "<br>" + esc(jobTitle(r.userId)) : "") +
+                "<br>This week: " + r.curViews + " view" + (r.curViews === 1 ? "" : "s") +
+                "<br>Last week: " + r.prevViews + " view" + (r.prevViews === 1 ? "" : "s");
+              html += '<div class="tv__row" data-tip="' + esc(tip) + '"><span class="tv__name">' + esc(person(r.userId)) + "</span>" +
+                "<span>" + (r.cur ? esc(duration(r.cur)) : "–") + "</span><span>" + (r.prev ? esc(duration(r.prev)) : "–") + "</span>" +
+                change(r.cur, r.prev) + "</div>";
+            });
+          });
+          $("tv-body").innerHTML = html;
+        }
+
+
+        var XP_FORMAT_KEY = "posreports.activityExport.format";
+        var XP_SECTIONS_KEY = "posreports.activityExport.leftOut";
+        var PDF_MAX_ROWS = 1000;
+        var JSPDF_URL = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+
+        var XP_SECTIONS = [
+          { key: "summary", label: "Summary & highlights", hint: "Totals, growth vs last week, busiest day and hour" },
+          { key: "charts", label: "Charts", hint: "PDF: drawn charts. Excel: the numbers behind them" },
+          { key: "viewers", label: "Top viewers vs last week", hint: "Time per person by group, this week vs last" },
+          { key: "sessions", label: "Who opened it", hint: "One row each time someone opened the app" },
+          { key: "time", label: "Time by person & report", hint: "Views and time per person per report" },
+          { key: "reports", label: "Report totals", hint: "Each report's use across everyone" },
+          { key: "exports", label: "Exports & screenshots", hint: "Every file, print and screenshot" },
+          { key: "searches", label: "Searches", hint: "What people typed into search boxes" }
+        ];
+
+        function xpRead(key) {
+          try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function xpWrite(key, v) {
+          try { localStorage.setItem(key, v); } catch (e) {  }
+        }
+        function xpLeftOut() {
+          try {
+            var v = JSON.parse(xpRead(XP_SECTIONS_KEY) || "[]");
+            return Array.isArray(v) ? v : [];
+          } catch (e) { return []; }
+        }
+
+        var xpFormat = xpRead(XP_FORMAT_KEY) === "pdf" ? "pdf" : "xlsx";
+        var xpPanel = $("export-panel"), xpBtn = $("export-btn"), xpWrap = $("export-wrap");
+        var FUNNEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z" /></svg>';
+
+        function filterList() {
+          return FILTERS.map(function (fd) { return { label: fd.label, value: summary(fd.key).text }; });
+        }
+
+        function renderExportPanel() {
+          var leftOut = xpLeftOut();
+          xpPanel.innerHTML =
+            '<div class="xp-sec"><div class="xp-sec__head"><span class="xp-sec__title">What to include</span>' +
+            '<span class="xp-count" id="xp-count"></span><span class="xp-links">' +
+            '<button type="button" class="xp-link" data-xp="all">All</button><button type="button" class="xp-link" data-xp="none">None</button></span></div>' +
+            '<div class="xp-cols">' + XP_SECTIONS.map(function (s) {
+              return '<label class="xp-col"><input type="checkbox" data-sec="' + s.key + '"' + (leftOut.indexOf(s.key) === -1 ? " checked" : "") +
+                " /><span>" + esc(s.label) + "<small>" + esc(s.hint) + "</small></span></label>";
+            }).join("") + "</div></div>" +
+            '<div class="xp-sec xp-note"><p class="xp-note__title">' + FUNNEL + "Your filters carry over to the file</p>" +
+            "<p>The file will show what this page shows right now, using these choices:</p>" +
+            '<ul class="xp-filters">' + filterList().map(function (x) {
+              return "<li><b>" + esc(x.label) + ":</b>" + esc(x.value) + "</li>";
+            }).join("") + "</ul>" +
+            '<p class="xp-hint">Growth vs last week and Active now ignore the filters, as on the page. Tables include every row, not just the first 500.</p></div>' +
+            '<div class="xp-sec"><div class="xp-sec__head"><span class="xp-sec__title">File type</span></div>' +
+            '<div class="xp-formats" role="radiogroup" aria-label="File type">' +
+            '<button type="button" class="xp-fmt" role="radio" data-format="xlsx"><span class="xp-fmt__icon is-xlsx">XLS</span>' +
+            "<span><b>Excel</b><small>One tab per table, ready to sort and filter</small></span></button>" +
+            '<button type="button" class="xp-fmt" role="radio" data-format="pdf"><span class="xp-fmt__icon is-pdf">PDF</span>' +
+            "<span><b>PDF</b><small>Report with charts, to read, share or print</small></span></button>" +
+            "</div></div>" +
+            '<div class="xp-foot"><button type="button" class="xp-btn" data-xp="cancel">Cancel</button>' +
+            '<button type="button" class="xp-btn xp-btn--go" data-xp="go"></button></div>';
+          setXpFormat(xpFormat);
+          updateXpCount();
+        }
+
+        function xpBoxes() {
+          return [].slice.call(xpPanel.querySelectorAll("input[data-sec]"));
+        }
+
+        function updateXpCount() {
+          var boxes = xpBoxes();
+          var on = boxes.filter(function (b) { return b.checked; }).length;
+          $("xp-count").textContent = on + " of " + boxes.length;
+          var go = xpPanel.querySelector('[data-xp="go"]');
+          go.disabled = !on;
+          go.title = on ? "" : "Pick at least one part";
+        }
+
+        function setXpFormat(fmt) {
+          xpFormat = fmt;
+          [].forEach.call(xpPanel.querySelectorAll(".xp-fmt"), function (b) {
+            b.setAttribute("aria-checked", String(b.getAttribute("data-format") === fmt));
+          });
+          xpPanel.querySelector('[data-xp="go"]').textContent = fmt === "pdf" ? "Download PDF report" : "Download Excel file";
+        }
+
+        function openExport() {
+          if (openKey) closePanel();
+          renderExportPanel();
+          xpPanel.hidden = false;
+          xpWrap.classList.add("is-open");
+          xpBtn.setAttribute("aria-expanded", "true");
+          var go = xpPanel.querySelector('[data-xp="go"]');
+          if (!go.disabled) go.focus();
+        }
+
+        function closeExport(refocus) {
+          if (xpPanel.hidden) return;
+          xpPanel.hidden = true;
+          xpWrap.classList.remove("is-open");
+          xpBtn.setAttribute("aria-expanded", "false");
+          if (refocus) xpBtn.focus();
+        }
+
+        xpBtn.addEventListener("click", function () {
+          if (xpPanel.hidden) openExport();
+          else closeExport(false);
+        });
+        xpPanel.addEventListener("change", function (e) {
+          if (e.target.matches("input[data-sec]")) updateXpCount();
+        });
+        xpPanel.addEventListener("click", function (e) {
+          var fmt = e.target.closest(".xp-fmt");
+          if (fmt) return setXpFormat(fmt.getAttribute("data-format"));
+          var act = e.target.closest("[data-xp]");
+          if (!act) return;
+          var what = act.getAttribute("data-xp");
+          if (what === "all" || what === "none") {
+            xpBoxes().forEach(function (b) { b.checked = what === "all"; });
+            updateXpCount();
+          } else if (what === "cancel") closeExport(true);
+          else if (what === "go") runActivityExport();
+        });
+        document.addEventListener("click", function (e) {
+          if (!xpPanel.hidden && document.contains(e.target) && !xpWrap.contains(e.target)) closeExport(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (!xpPanel.hidden && e.key === "Escape") closeExport(true);
+        });
+
+        function runActivityExport() {
+          var boxes = xpBoxes();
+          var chosen = {}, leftOut = [];
+          boxes.forEach(function (b) {
+            if (b.checked) chosen[b.getAttribute("data-sec")] = true;
+            else leftOut.push(b.getAttribute("data-sec"));
+          });
+          if (leftOut.length === boxes.length) return;
+          xpWrite(XP_FORMAT_KEY, xpFormat);
+          xpWrite(XP_SECTIONS_KEY, JSON.stringify(leftOut));
+          closeExport(true);
+          var fmt = xpFormat, before = $("status").textContent;
+          var rep = buildReport(chosen);
+          var name = "Activity-Log_" + centralDay(Date.now()) + (fmt === "pdf" ? ".pdf" : ".xlsx");
+          setStatus(fmt === "pdf" ? "Building the PDF…" : "Building the Excel file…");
+          xpBtn.disabled = true;
+          var job = fmt === "pdf" ? buildPdf(rep) : buildXlsx(rep);
+          job.then(function (blob) {
+            saveBlob(blob, name);
+            setStatus("Downloaded " + name);
+          }, function (err) {
+            setStatus((fmt === "pdf" ? "The PDF" : "The Excel file") + " couldn't be built" +
+              (err && err.message ? " (" + err.message + ")" : "") + ". Check your connection and try again." + (before ? " " + before + "." : ""));
+          }).then(function () { xpBtn.disabled = false; });
+        }
+
+        function saveBlob(blob, name) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        }
+
+
+        var XP_COLS = {
+          viewers: [
+            { h: "Group", t: "s", w: 12, get: function (r) { return r.group.label; } },
+            { h: "Person", t: "s", w: 13, get: function (r) { return person(r.userId); } },
+            { h: "Title", t: "s", w: 15, get: function (r) { return jobTitle(r.userId); } },
+            { h: "This week", t: "dur", w: 8, get: function (r) { return r.cur; } },
+            { h: "Last week", t: "dur", w: 8, get: function (r) { return r.prev; } },
+            { h: "Change", t: "s", w: 8, get: function (r) {
+              if (!r.prev && r.cur) return "New";
+              var d = r.cur - r.prev;
+              return Math.abs(d) < 60000 ? "Same" : (d > 0 ? "+" : "-") + duration(Math.abs(d));
+            } },
+            { h: "Views this week", t: "int", w: 8, get: function (r) { return r.curViews; } },
+            { h: "Views last week", t: "int", w: 8, get: function (r) { return r.prevViews; } }
+          ],
+          sessions: [
+            { h: "Person", t: "s", w: 13, get: function (r) { return person(r.userId); } },
+            { h: "Title", t: "s", w: 13, get: function (r) { return jobTitle(r.userId); } },
+            { h: "Opened", t: "dt", w: 10, get: function (r) { return r.at; } },
+            { h: "Started earlier", t: "s", w: 9, get: function (r) { return r.partial ? "Yes" : ""; } },
+            { h: "Reports viewed (time on each)", t: "s", w: 36, wrap: true, get: function (r) {
+              return r.order.length ? r.order.map(function (x) { return x + " (" + duration(r.reports[x]) + ")"; }).join("; ") : "Home page only";
+            } },
+            { h: "Reports", t: "int", w: 7, get: function (r) { return r.order.length; } },
+            { h: "Time in reports", t: "dur", w: 8, get: function (r) { return r.time; } },
+            { h: "Last active", t: "dt", w: 10, get: function (r) { return r.last; } },
+            { h: "Exports", t: "int", w: 7, get: function (r) { return r.exports; } },
+            { h: "Screenshots", t: "int", w: 9, get: function (r) { return r.shots; } }
+          ],
+          time: [
+            { h: "Person", t: "s", w: 16, get: function (r) { return person(r.userId); } },
+            { h: "Title", t: "s", w: 14, get: function (r) { return jobTitle(r.userId); } },
+            { h: "Report", t: "s", w: 22, get: function (r) { return r.report; } },
+            { h: "Views", t: "int", w: 7, get: function (r) { return r.views; } },
+            { h: "Total time", t: "dur", w: 9, get: function (r) { return r.time; } },
+            { h: "Avg per view", t: "dur", w: 9, get: function (r) { return r.views ? r.time / r.views : 0; } },
+            { h: "Exports", t: "int", w: 7, get: function (r) { return r.exports; } },
+            { h: "Screenshots", t: "int", w: 8, get: function (r) { return r.shots; } },
+            { h: "Last used", t: "dt", w: 13, get: function (r) { return r.last; } }
+          ],
+          reports: [
+            { h: "Report", t: "s", w: 24, get: function (r) { return r.report; } },
+            { h: "Views", t: "int", w: 7, get: function (r) { return r.views; } },
+            { h: "People", t: "int", w: 7, get: function (r) { return r.peopleCount; } },
+            { h: "Total time", t: "dur", w: 9, get: function (r) { return r.time; } },
+            { h: "Avg per view", t: "dur", w: 9, get: function (r) { return r.views ? r.time / r.views : 0; } },
+            { h: "Exports", t: "int", w: 7, get: function (r) { return r.exports; } },
+            { h: "Screenshots", t: "int", w: 8, get: function (r) { return r.shots; } },
+            { h: "Last used", t: "dt", w: 13, get: function (r) { return r.last; } }
+          ],
+          exports: [
+            { h: "When", t: "dt", w: 10, get: function (r) { return r.at; } },
+            { h: "Person", t: "s", w: 12, get: function (r) { return person(r.userId); } },
+            { h: "Title", t: "s", w: 12, get: function (r) { return jobTitle(r.userId); } },
+            { h: "Report", t: "s", w: 14, get: function (r) { return r.reportTitle; } },
+            { h: "Type", t: "s", w: 7, get: function (r) { return r.format; } },
+            { h: "File / item / how", t: "s", w: 16, wrap: true, get: function (r) { return r.file || ""; } },
+            { h: "Rows", t: "int", w: 6, get: function (r) { return r.rows == null ? null : Number(r.rows); } },
+            { h: "Columns", t: "int", w: 7, get: function (r) { return r.columns == null ? null : Number(r.columns); } },
+            { h: "Filters on the page", t: "s", w: 28, wrap: true, get: function (r) { return r.filters || "None"; } }
+          ],
+          searches: [
+            { h: "When", t: "dt", w: 10, get: function (r) { return r.at; } },
+            { h: "Person", t: "s", w: 12, get: function (r) { return person(r.userId); } },
+            { h: "Title", t: "s", w: 12, get: function (r) { return jobTitle(r.userId); } },
+            { h: "Report", t: "s", w: 14, get: function (r) { return r.reportTitle; } },
+            { h: "Search box", t: "s", w: 14, get: function (r) { return r.box || ""; } },
+            { h: "Searched for", t: "s", w: 22, wrap: true, get: function (r) { return r.term || ""; } }
+          ]
+        };
+
+        function sortedRows(k, f) {
+          var t = TABLES[k], sort = sorts[k] || t.sort, col = t.cols[sort.col];
+          return t.rows(f).slice().sort(function (a, b) { return compare(col.sort(a), col.sort(b)) * sort.dir; });
+        }
+
+        function buildReport(chosen) {
+          var f = filtered();
+          var people = {};
+          f.sessions.forEach(function (s) { people[s.userId] = true; });
+          var shots = f.exports.filter(isShot).length;
+          var allTime = f.visits.reduce(function (s, v) { return s + (v.activeMs || 0); }, 0);
+          var hours = [];
+          for (var h = 0; h < 24; h++) hours.push(0);
+          f.sessions.forEach(function (s) { if (!s.partial) hours[centralHour(s.at)]++; });
+          var reps = reportRows(f).sort(function (a, b) { return b.peopleCount - a.peopleCount || b.views - a.views || a.report.localeCompare(b.report); });
+          var days = dailySeries(f);
+
+          var hl = [];
+          var busyDay = days.slice().sort(function (a, b) { return b.people - a.people || (a.key < b.key ? 1 : -1); })[0];
+          if (busyDay && busyDay.people) hl.push({ label: "Busiest day", text: dayLabel(busyDay.key, true) + ": " + busyDay.people + " " + (busyDay.people === 1 ? "person" : "people") });
+          var bestHour = hours.indexOf(Math.max.apply(null, hours));
+          if (hours[bestHour]) hl.push({ label: "Busiest hour (Central)", text: hourLabel(bestHour) + " to " + hourLabel((bestHour + 1) % 24) + ": " + hours[bestHour] + " app open" + (hours[bestHour] === 1 ? "" : "s") });
+          if (reps[0]) hl.push({ label: "Most-used report", text: reps[0].report + ": " + reps[0].peopleCount + " " + (reps[0].peopleCount === 1 ? "person" : "people") + ", " + reps[0].views + " view" + (reps[0].views === 1 ? "" : "s") });
+          var byPerson = {};
+          f.visits.forEach(function (v) { byPerson[v.userId] = (byPerson[v.userId] || 0) + (v.activeMs || 0); });
+          var topId = Object.keys(byPerson).sort(function (a, b) { return byPerson[b] - byPerson[a]; })[0];
+          if (topId && byPerson[topId]) hl.push({ label: "Most time in reports", text: person(topId) + ": " + duration(byPerson[topId]) });
+          if (f.visits.length) hl.push({ label: "Average time per report view", text: duration(allTime / f.visits.length) });
+          var unused = days.filter(function (d) { return !d.people; }).length;
+          if (days.length > 1) hl.push({ label: "Days with no use", text: unused + " of " + days.length });
+
+          var tables = [];
+          if (chosen.viewers && viewers) {
+            tables.push({
+              key: "viewers",
+              title: "Top viewers vs last week",
+              lede: "Time in reports per person, last 7 days vs the 7 days before (ignores the filters). Groups: Dream Team (" +
+                DREAM_TEAM.join(", ") + "), then by job title: Director, Category Manager, Manager, everyone else.",
+              cols: XP_COLS.viewers,
+              rows: viewers
+            });
+          }
+          ["sessions", "time", "reports", "exports", "searches"].forEach(function (k) {
+            if (!chosen[k]) return;
+            var tabBtn = document.querySelector('.tab[data-tab="' + k + '"]');
+            tables.push({
+              key: k,
+              title: tabBtn ? tabBtn.firstChild.nodeValue.trim() : k,
+              lede: TABLES[k].lede + (TABLES[k].caveat ? " " + TABLES[k].caveat : ""),
+              cols: XP_COLS[k],
+              rows: sortedRows(k, f)
+            });
+          });
+
+          return {
+            chosen: chosen,
+            made: Date.now(),
+            filters: filterList(),
+            kpis: {
+              people: Object.keys(people).length,
+              opens: f.sessions.filter(function (s) { return !s.partial; }).length,
+              views: f.visits.length,
+              time: allTime,
+              avgView: f.visits.length ? allTime / f.visits.length : 0,
+              exports: f.exports.length - shots,
+              shots: shots
+            },
+            growth: growth,
+            live: liveCount,
+            highlights: hl,
+            days: days,
+            hours: hours,
+            reports: reps,
+            tables: tables
+          };
+        }
+
+        function signed(n) {
+          return (n > 0 ? "+" : n < 0 ? "-" : "") + Math.abs(n);
+        }
+        function growthPct(g) {
+          return g && g.prev ? Math.round(g.diff / g.prev * 100) : null;
+        }
+
+
+        var X = { text: 0, head: 1, title: 2, note: 3, int: 4, dur: 5, dt: 6, date: 7, label: 8, wrap: 9, sint: 10, spct: 11, section: 12, top: 13, big: 14, bigdur: 15, dec: 16 };
+
+        function xmlEsc(s) {
+          return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "")
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function cs(v, s) { return v == null || v === "" ? null : { t: "s", v: String(v), s: s || 0 }; }
+        function cn(v, s) { return v == null || isNaN(v) ? null : { t: "n", v: Number(v), s: s || 0 }; }
+        function excelTime(ms) {
+          return (ms - new Date(ms).getTimezoneOffset() * 60000) / DAY + 25569;
+        }
+        function excelDay(key) {
+          var p = key.split("-");
+          return Date.UTC(+p[0], +p[1] - 1, +p[2]) / DAY + 25569;
+        }
+        function colRef(i) {
+          var s = "";
+          for (i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s;
+          return s;
+        }
+
+        function typedCell(t, v) {
+          if (v == null || v === "") return null;
+          if (t === "int") return cn(v, X.int);
+          if (t === "dur") return cn(v / DAY, X.dur);
+          if (t === "dt") return v ? cn(excelTime(v), X.dt) : null;
+          return cs(v, X.top);
+        }
+
+        function tableSheet(name, title, note, heads, rows, widths, wrapCols) {
+          var out = [[cs(title, X.title)], [cs(note, X.note)], []];
+          out.push(heads.map(function (h) { return cs(h, X.head); }));
+          rows.forEach(function (r) { out.push(r); });
+          return { name: name, rows: out, widths: widths, headRow: 4, wrapCols: wrapCols || {} };
+        }
+
+        function filterNote(rep) {
+          return rep.filters.map(function (x) { return x.label + ": " + x.value; }).join("  |  ") +
+            "  |  Downloaded " + when(rep.made);
+        }
+
+        function xlsxSheets(rep) {
+          var sheets = [];
+          var note = filterNote(rep);
+          if (rep.chosen.summary) {
+            var k = rep.kpis, g = rep.growth, rows = [];
+            rows.push([cs("POS Reports Activity Log", X.title)]);
+            rows.push([cs("Downloaded " + when(rep.made) + ". Numbers follow the filters below, except Growth and Active now.", X.note)]);
+            rows.push([]);
+            rows.push([cs("Filters", X.section), cs("", X.section)]);
+            rep.filters.forEach(function (x) { rows.push([cs(x.label, X.label), cs(x.value)]); });
+            rows.push([]);
+            rows.push([cs("Totals for this time frame", X.section), cs("", X.section)]);
+            rows.push([cs("People", X.label), cn(k.people, X.big)]);
+            rows.push([cs("App opens", X.label), cn(k.opens, X.big)]);
+            rows.push([cs("Report views", X.label), cn(k.views, X.big)]);
+            rows.push([cs("Time in reports", X.label), cn(k.time / DAY, X.bigdur)]);
+            rows.push([cs("Average time per report view", X.label), cn(k.avgView / DAY, X.bigdur)]);
+            rows.push([cs("Exports & prints", X.label), cn(k.exports, X.big)]);
+            rows.push([cs("Screenshots (detected)", X.label), cn(k.shots, X.big)]);
+            rows.push([]);
+            rows.push([cs("Growth: last 7 days vs the 7 days before (ignores filters)", X.section), cs("", X.section)]);
+            if (g) {
+              var pct = growthPct(g);
+              rows.push([cs("People in the last 7 days", X.label), cn(g.cur, X.big)]);
+              rows.push([cs("People in the 7 days before", X.label), cn(g.prev, X.big)]);
+              rows.push([cs("Change in people", X.label), cn(g.diff, X.sint)]);
+              rows.push([cs("% change", X.label), pct == null ? cs("n/a: no one the week before") : cn(pct / 100, X.spct)]);
+              rows.push([cs("Didn't use it the week before", X.label), cn(g.fresh, X.int)]);
+              rows.push([cs("From the week before, haven't been back", X.label), cn(g.gone, X.int)]);
+            } else rows.push([cs("Not available yet", X.note)]);
+            if (rep.live != null) {
+              rows.push([]);
+              rows.push([cs("Active now (last 5 minutes, at download)", X.label), cn(rep.live, X.big)]);
+            }
+            if (rep.highlights.length) {
+              rows.push([]);
+              rows.push([cs("Highlights", X.section), cs("", X.section)]);
+              rep.highlights.forEach(function (h) { rows.push([cs(h.label, X.label), cs(h.text)]); });
+            }
+            sheets.push({ name: "Summary", rows: rows, widths: [46, 58] });
+          }
+          if (rep.chosen.charts) {
+            sheets.push(tableSheet("People per day", "People using the app each day",
+              "Different people per day, Central time. 7-day average = average people per day over that day and the 6 before it (fewer days at the start of the log). " + note,
+              ["Date", "People", "App opens", "7-day average (people per day)"],
+              rep.days.map(function (d) {
+                return [cn(excelDay(d.key), X.date), cn(d.people, X.int), cn(d.opens, X.int), d.avg == null ? null : cn(round1(d.avg), X.dec)];
+              }),
+              [18, 10, 12, 30]));
+            sheets.push(tableSheet("Opens by hour", "When people open the app", "App opens by hour of the day, Central time. " + note,
+              ["Hour (Central)", "App opens"],
+              rep.hours.map(function (n, h) { return [cs(hourLabel(h) + " - " + hourLabel((h + 1) % 24), X.top), cn(n, X.int)]; }),
+              [20, 12]));
+            sheets.push(tableSheet("People per report", "People per report", "How many different people opened each report. " + note,
+              ["Report", "People", "Views"],
+              rep.reports.map(function (r) { return [cs(r.report, X.top), cn(r.peopleCount, X.int), cn(r.views, X.int)]; }),
+              [36, 10, 10]));
+          }
+          rep.tables.forEach(function (t) {
+            var widths = t.cols.map(function (c) {
+              if (c.wrap) return 60;
+              if (c.t === "dt") return 20;
+              if (c.t === "dur") return 13;
+              if (c.t === "int") return Math.max(9, c.h.length + 4);
+              var longest = c.h.length;
+              t.rows.slice(0, 1000).forEach(function (r) { longest = Math.max(longest, String(c.get(r) || "").length); });
+              return Math.min(40, longest + 3);
+            });
+            var wrapCols = {};
+            t.cols.forEach(function (c, i) { if (c.wrap) wrapCols[i] = true; });
+            sheets.push(tableSheet(t.title.replace(/[\[\]:*?\/\\]/g, "").slice(0, 31), t.title, t.lede + " " + note,
+              t.cols.map(function (c) { return c.h; }),
+              t.rows.map(function (r) {
+                return t.cols.map(function (c) {
+                  var cell = typedCell(c.t, c.get(r));
+                  if (cell && c.wrap) cell.s = X.wrap;
+                  return cell;
+                });
+              }), widths, wrapCols));
+          });
+          return sheets;
+        }
+
+        function sheetXml(sh) {
+          var width = 1;
+          sh.rows.forEach(function (r) { width = Math.max(width, r.length); });
+          var body = sh.rows.map(function (r, ri) {
+            var cells = "";
+            r.forEach(function (c, ci) {
+              if (!c) return;
+              var ref = colRef(ci) + (ri + 1), st = c.s ? ' s="' + c.s + '"' : "";
+              cells += c.t === "n"
+                ? '<c r="' + ref + '"' + st + "><v>" + c.v + "</v></c>"
+                : '<c r="' + ref + '"' + st + ' t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(c.v) + "</t></is></c>";
+            });
+            var ht = ri === 0 && r[0] && r[0].s === X.title ? ' ht="26" customHeight="1"' : sh.headRow === ri + 1 ? ' ht="22" customHeight="1"' : "";
+            return '<row r="' + (ri + 1) + '"' + ht + ">" + cells + "</row>";
+          }).join("");
+          var last = colRef(width - 1) + Math.max(sh.rows.length, 1);
+          var freeze = sh.headRow
+            ? '<pane ySplit="' + sh.headRow + '" topLeftCell="A' + (sh.headRow + 1) + '" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A' + (sh.headRow + 1) + '" sqref="A' + (sh.headRow + 1) + '"/>'
+            : "";
+          var cols = (sh.widths || []).map(function (w, i) {
+            return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+          }).join("");
+          var hasData = sh.headRow && sh.rows.length > sh.headRow;
+          return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+            '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' +
+            '<dimension ref="A1:' + last + '"/>' +
+            '<sheetViews><sheetView workbookViewId="0" showGridLines="' + (sh.headRow ? "1" : "0") + '">' + freeze + "</sheetView></sheetViews>" +
+            '<sheetFormatPr defaultRowHeight="15"/>' +
+            (cols ? "<cols>" + cols + "</cols>" : "") +
+            "<sheetData>" + body + "</sheetData>" +
+            (hasData ? '<autoFilter ref="A' + sh.headRow + ":" + last + '"/>' : "") +
+            '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>' +
+            '<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>' +
+            "</worksheet>";
+        }
+
+        function xlsxStyles() {
+          var NAVY = "FF0B1F3F", MUTED = "FF5A6B85";
+          var xf = function (num, font, fill, border, align) {
+            return '<xf numFmtId="' + num + '" fontId="' + font + '" fillId="' + fill + '" borderId="' + border + '" xfId="0"' +
+              (num ? ' applyNumberFormat="1"' : "") + (font ? ' applyFont="1"' : "") + (fill ? ' applyFill="1"' : "") + (border ? ' applyBorder="1"' : "") +
+              (align ? ' applyAlignment="1"><alignment ' + align + "/></xf>" : "/>");
+          };
+          var TOP = 'vertical="top"';
+          return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+            '<numFmts count="6"><numFmt numFmtId="169" formatCode="0.0"/><numFmt numFmtId="164" formatCode="[h]:mm:ss"/><numFmt numFmtId="165" formatCode="m/d/yyyy h:mm AM/PM"/>' +
+            '<numFmt numFmtId="166" formatCode="ddd m/d/yyyy"/><numFmt numFmtId="167" formatCode="+#,##0;-#,##0;0"/><numFmt numFmtId="168" formatCode="+0%;-0%;0%"/></numFmts>' +
+            '<fonts count="6"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
+            '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font>' +
+            '<font><b/><sz val="16"/><color rgb="' + NAVY + '"/><name val="Calibri"/><family val="2"/></font>' +
+            '<font><i/><sz val="10"/><color rgb="' + MUTED + '"/><name val="Calibri"/><family val="2"/></font>' +
+            '<font><b/><sz val="11"/><color rgb="' + NAVY + '"/><name val="Calibri"/><family val="2"/></font>' +
+            '<font><b/><sz val="13"/><color rgb="' + NAVY + '"/><name val="Calibri"/><family val="2"/></font></fonts>' +
+            '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+            '<fill><patternFill patternType="solid"><fgColor rgb="' + NAVY + '"/><bgColor indexed="64"/></patternFill></fill>' +
+            '<fill><patternFill patternType="solid"><fgColor rgb="FFE6ECF5"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+            '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' +
+            '<border><left/><right/><top/><bottom style="thin"><color rgb="FFC9D3E3"/></bottom><diagonal/></border></borders>' +
+            '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+            '<cellXfs count="17">' +
+            xf(0, 0, 0, 0) +
+            xf(0, 1, 2, 0, 'vertical="center" wrapText="1"') +
+            xf(0, 2, 0, 0) +
+            xf(0, 3, 0, 0) +
+            xf(3, 0, 0, 1, TOP) +
+            xf(164, 0, 0, 1, TOP) +
+            xf(165, 0, 0, 1, 'vertical="top" horizontal="left"') +
+            xf(166, 0, 0, 1, 'horizontal="left"') +
+            xf(0, 4, 0, 1) +
+            xf(0, 0, 0, 1, 'vertical="top" wrapText="1"') +
+            xf(167, 5, 0, 1, 'horizontal="left"') +
+            xf(168, 5, 0, 1, 'horizontal="left"') +
+            xf(0, 4, 3, 0) +
+            xf(0, 0, 0, 1, TOP) +
+            xf(3, 5, 0, 1, 'horizontal="left"') +
+            xf(164, 5, 0, 1, 'horizontal="left"') +
+            xf(169, 0, 0, 1, TOP) +
+            "</cellXfs>" +
+            '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+        }
+
+        function buildXlsx(rep) {
+          var sheets = xlsxSheets(rep);
+          var files = [
+            ["[Content_Types].xml",
+              '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+              '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+              '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+              '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+              sheets.map(function (s, i) {
+                return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+              }).join("") + "</Types>"],
+            ["_rels/.rels",
+              '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+              '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+            ["xl/workbook.xml",
+              '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+              "<sheets>" + sheets.map(function (s, i) {
+                return '<sheet name="' + xmlEsc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+              }).join("") + "</sheets>" +
+              "<definedNames>" + sheets.map(function (s, i) {
+                if (!s.headRow || s.rows.length <= s.headRow) return "";
+                var w = 1;
+                s.rows.forEach(function (r) { w = Math.max(w, r.length); });
+                var ref = "'" + s.name.replace(/'/g, "''") + "'!$A$" + s.headRow + ":$" + colRef(w - 1) + "$" + s.rows.length;
+                return '<definedName name="_xlnm._FilterDatabase" localSheetId="' + i + '" hidden="1">' + xmlEsc(ref) + "</definedName>";
+              }).join("") + "</definedNames></workbook>"],
+            ["xl/_rels/workbook.xml.rels",
+              '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+              sheets.map(function (s, i) {
+                return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+              }).join("") +
+              '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+            ["xl/styles.xml", xlsxStyles()]
+          ];
+          sheets.forEach(function (s, i) { files.push(["xl/worksheets/sheet" + (i + 1) + ".xml", sheetXml(s)]); });
+          return zipFiles(files, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        }
+
+        var CRC = (function () {
+          var t = [];
+          for (var n = 0; n < 256; n++) {
+            var c = n;
+            for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+            t[n] = c >>> 0;
+          }
+          return t;
+        })();
+        function crc32(b) {
+          var c = 0xffffffff;
+          for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8);
+          return (c ^ 0xffffffff) >>> 0;
+        }
+        function deflateRaw(bytes) {
+          if (typeof CompressionStream === "undefined") return Promise.resolve(null);
+          try {
+            var s = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+            return new Response(s).arrayBuffer().then(function (b) { return new Uint8Array(b); }, function () { return null; });
+          } catch (e) { return Promise.resolve(null); }
+        }
+        function zipFiles(files, type) {
+          var enc = new TextEncoder(), now = new Date();
+          var dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+          var dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+          return Promise.all(files.map(function (f) {
+            var name = enc.encode(f[0]), raw = enc.encode(f[1]);
+            return deflateRaw(raw).then(function (p) {
+              var z = p && p.length < raw.length;
+              return { name: name, crc: crc32(raw), size: raw.length, data: z ? p : raw, method: z ? 8 : 0 };
+            });
+          })).then(function (entries) {
+            var parts = [], central = [], offset = 0;
+            entries.forEach(function (e) {
+              var l = new DataView(new ArrayBuffer(30));
+              l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true); l.setUint16(8, e.method, true);
+              l.setUint16(10, dosTime, true); l.setUint16(12, dosDate, true); l.setUint32(14, e.crc, true);
+              l.setUint32(18, e.data.length, true); l.setUint32(22, e.size, true); l.setUint16(26, e.name.length, true);
+              parts.push(l.buffer, e.name, e.data);
+              var c = new DataView(new ArrayBuffer(46));
+              c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+              c.setUint16(10, e.method, true); c.setUint16(12, dosTime, true); c.setUint16(14, dosDate, true); c.setUint32(16, e.crc, true);
+              c.setUint32(20, e.data.length, true); c.setUint32(24, e.size, true); c.setUint16(28, e.name.length, true); c.setUint32(42, offset, true);
+              central.push(c.buffer, e.name);
+              offset += 30 + e.name.length + e.data.length;
+            });
+            var size = central.reduce(function (s, p) { return s + p.byteLength; }, 0);
+            var end = new DataView(new ArrayBuffer(22));
+            end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
+            end.setUint32(12, size, true); end.setUint32(16, offset, true);
+            return new Blob(parts.concat(central, [end.buffer]), { type: type });
+          });
+        }
+
+
+        var jspdfLoading = null;
+        function loadJsPdf() {
+          if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+          if (!jspdfLoading) {
+            jspdfLoading = new Promise(function (resolve, reject) {
+              var s = document.createElement("script");
+              s.src = JSPDF_URL;
+              s.onload = function () {
+                if (window.jspdf && window.jspdf.jsPDF) resolve(window.jspdf.jsPDF);
+                else reject(new Error("PDF tool didn't start"));
+              };
+              s.onerror = function () { jspdfLoading = null; reject(new Error("PDF tool didn't load")); };
+              document.head.appendChild(s);
+            });
+          }
+          return jspdfLoading;
+        }
+
+        function pdfText(s) {
+          return String(s == null ? "" : s)
+            .replace(/[–—−]/g, "-").replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+            .replace(/…/g, "...").replace(/[^\n\x20-\x7E\xA0-\xFF]/g, "?");
+        }
+
+        function pdfCell(c, v) {
+          if (v == null || v === "") return "";
+          if (c.t === "int") return Number(v).toLocaleString("en-US");
+          if (c.t === "dur") return duration(v);
+          if (c.t === "dt") {
+            return new Date(v).toLocaleString("en-US", { month: "numeric", day: "numeric", year: "2-digit", hour: "numeric", minute: "2-digit" }).replace(",", "");
+          }
+          return String(v);
+        }
+
+        var C = {
+          navy: [11, 31, 63], navy7: [27, 66, 128], muted: [90, 107, 133], line: [223, 229, 239], grid: [237, 240, 245],
+          zebra: [242, 245, 250], green: [29, 122, 70], red: [193, 52, 32], ink: [11, 31, 63], white: [255, 255, 255], soft: [230, 236, 245]
+        };
+
+        function buildPdf(rep) {
+          return loadJsPdf().then(function (JsPDF) {
+            var doc = new JsPDF({ orientation: "landscape", unit: "pt", format: "letter" });
+            var PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight();
+            var M = 36, CW = PW - 2 * M, BOTTOM = PH - 44;
+            function fill(c) { doc.setFillColor(c[0], c[1], c[2]); }
+            function stroke(c) { doc.setDrawColor(c[0], c[1], c[2]); }
+            function ink(c) { doc.setTextColor(c[0], c[1], c[2]); }
+            function font(style, size) { doc.setFont("helvetica", style); doc.setFontSize(size); }
+            function txt(s, x, y, opt) { doc.text(pdfText(s), x, y, opt || {}); }
+            function fit(s, w) {
+              s = pdfText(s);
+              if (doc.getTextWidth(s) <= w) return s;
+              while (s.length > 1 && doc.getTextWidth(s + "...") > w) s = s.slice(0, -1);
+              return s + "...";
+            }
+            var filterLine = rep.filters.map(function (x) { return x.label + ": " + x.value; }).join("   |   ");
+
+            fill(C.navy); doc.rect(0, 0, PW, 64, "F");
+            fill(C.red); doc.rect(0, 64, PW, 3, "F");
+            font("bold", 20); ink(C.white); txt("POS Reports Activity Log", M, 40);
+            font("normal", 9.5); txt("Downloaded " + when(rep.made), PW - M, 30, { align: "right" });
+            txt("Internal use: contains employee activity", PW - M, 44, { align: "right" });
+            font("normal", 10); ink(C.muted); txt(fit(filterLine, CW), M, 86);
+            var y = 100;
+
+            if (rep.chosen.summary) {
+              var k = rep.kpis, g = rep.growth, pct = growthPct(g);
+              var tiles = [
+                { label: "People", value: String(k.people) },
+                { label: "App opens", value: String(k.opens) },
+                { label: "Report views", value: String(k.views) },
+                { label: "Time in reports", value: duration(k.time) },
+                { label: "Exports & prints", value: String(k.exports) },
+                { label: "Screenshots (detected)", value: String(k.shots) },
+                { label: "Growth vs last week (people)", value: g ? signed(g.diff) : "-", color: g && g.diff > 0 ? C.green : g && g.diff < 0 ? C.red : null,
+                  sub: g ? g.cur + " this week vs " + g.prev + " the week before" : "Not available" },
+                { label: "Growth vs last week (%)", value: pct == null ? "n/a" : signed(pct) + "%", color: pct > 0 ? C.green : pct < 0 ? C.red : null,
+                  sub: g && !g.prev ? "No one the week before" : "Last 7 days vs 7 days before" }
+              ];
+              var gap = 10, tw = (CW - 3 * gap) / 4, th = 58;
+              tiles.forEach(function (t, i) {
+                var x = M + (i % 4) * (tw + gap), ty = y + Math.floor(i / 4) * (th + gap);
+                fill(C.white); stroke(C.line); doc.setLineWidth(0.8); doc.roundedRect(x, ty, tw, th, 6, 6, "FD");
+                if (i >= 6) { fill(C.navy7); doc.rect(x, ty + 8, 3, th - 16, "F"); }
+                font("bold", 8.5); ink(C.muted); txt(fit(t.label.toUpperCase(), tw - 20), x + 12, ty + 16);
+                font("bold", 20); ink(t.color || C.ink); txt(t.value, x + 12, ty + 37);
+                if (t.sub) { font("normal", 8); ink(C.muted); txt(fit(t.sub, tw - 24), x + 12, ty + 50); }
+              });
+              y += 2 * th + gap + 14;
+
+              if (rep.highlights.length) {
+                font("bold", 12); ink(C.ink); txt("Highlights", M, y + 4);
+                y += 12;
+                var half = Math.ceil(rep.highlights.length / 2), colW = (CW - 20) / 2;
+                rep.highlights.forEach(function (h, i) {
+                  var x = M + (i < half ? 0 : colW + 20), hy = y + (i % half) * 16 + 10;
+                  fill(C.red); doc.circle(x + 3, hy - 3, 1.8, "F");
+                  font("bold", 9.5); ink(C.ink); txt(h.label + ":", x + 10, hy);
+                  var lw = doc.getTextWidth(pdfText(h.label + ": "));
+                  font("normal", 9.5); txt(fit(h.text, colW - 14 - lw), x + 10 + lw, hy);
+                });
+                y += half * 16 + 14;
+              }
+            }
+
+            if (rep.chosen.charts) {
+              var chH = 170;
+              if (y + chH + 30 > BOTTOM) { doc.addPage(); y = 44; }
+              var cgap = 16, cw = (CW - 2 * cgap) / 3;
+              chartDays(doc, M, y, cw, chH);
+              chartHours(doc, M + cw + cgap, y, cw, chH);
+              chartReports(doc, M + 2 * (cw + cgap), y, cw, chH);
+              y += chH + 20;
+            }
+
+            function chartFrame(x, cy, w, h, title, sub) {
+              fill(C.white); stroke(C.line); doc.setLineWidth(0.8); doc.roundedRect(x, cy, w, h, 6, 6, "FD");
+              font("bold", 10.5); ink(C.ink); txt(title, x + 10, cy + 17);
+              font("normal", 8); ink(C.muted); txt(fit(sub, w - 20), x + 10, cy + 29);
+            }
+            function axes(px, py, pw, ph, top, step) {
+              font("normal", 7.5); ink(C.muted); doc.setLineWidth(0.5);
+              for (var v = 0; v <= top; v += step) {
+                var gy = py + ph * (1 - v / top);
+                stroke(v === 0 ? [201, 211, 227] : C.grid); doc.line(px, gy, px + pw, gy);
+                txt(String(v), px - 4, gy + 2.5, { align: "right" });
+              }
+            }
+            function chartDays(d, x, cy, w, h) {
+              var pts = rep.days;
+              var lastAvg = pts.length ? pts[pts.length - 1].avg : null;
+              chartFrame(x, cy, w, h, "People using the app each day", pts.length > 1
+                ? "Different people per day. Dashed: 7-day average" + (lastAvg != null ? " (now " + round1(lastAvg) + " a day)" : "")
+                : "Central time");
+              if (pts.length < 2) { font("normal", 9); ink(C.muted); txt("Pick a time frame longer than today to see the trend.", x + w / 2, cy + h / 2 + 10, { align: "center" }); return; }
+              var px = x + 28, py = cy + 40, pw = w - 40, ph = h - 64;
+              var sc = niceScale(Math.max.apply(null, pts.map(function (p) { return p.people; })));
+              axes(px, py, pw, ph, sc.top, sc.step);
+              var xAt = function (i) { return px + pw * i / (pts.length - 1); };
+              var yAt = function (v) { return py + ph * (1 - v / sc.top); };
+              stroke(C.muted); doc.setLineWidth(0.9); doc.setLineDashPattern([3, 3], 0);
+              for (var j = 1; j < pts.length; j++) {
+                if (pts[j - 1].avg != null && pts[j].avg != null) d.line(xAt(j - 1), yAt(pts[j - 1].avg), xAt(j), yAt(pts[j].avg));
+              }
+              doc.setLineDashPattern([], 0);
+              stroke(C.navy7); doc.setLineWidth(1.6);
+              for (var i = 1; i < pts.length; i++) d.line(xAt(i - 1), yAt(pts[i - 1].people), xAt(i), yAt(pts[i].people));
+              if (pts.length <= 31) { fill(C.navy7); pts.forEach(function (p, i) { d.circle(xAt(i), yAt(p.people), 1.6, "F"); }); }
+              font("normal", 7.5); ink(C.muted);
+              [[0, "left"], [Math.floor((pts.length - 1) / 2), "center"], [pts.length - 1, "right"]].forEach(function (a) {
+                txt(dayLabel(pts[a[0]].key), xAt(a[0]), py + ph + 12, { align: a[1] });
+              });
+            }
+            function chartHours(d, x, cy, w, h) {
+              chartFrame(x, cy, w, h, "When people open the app", "App opens by hour, Central time, 6 AM to 7 PM");
+              var bins = rep.hours.slice(FIRST_HOUR, LAST_HOUR + 1);
+              if (!bins.some(Boolean)) { font("normal", 9); ink(C.muted); txt("No app opens in this time frame.", x + w / 2, cy + h / 2 + 10, { align: "center" }); return; }
+              var px = x + 28, py = cy + 40, pw = w - 38, ph = h - 64;
+              var sc = niceScale(Math.max.apply(null, bins));
+              axes(px, py, pw, ph, sc.top, sc.step);
+              var slot = pw / bins.length;
+              bins.forEach(function (n, i) {
+                var bh = ph * n / sc.top;
+                if (bh > 0) { fill(C.navy7); d.rect(px + i * slot + 1, py + ph - bh, slot - 2, bh, "F"); }
+                if (i % 2 === 0) {
+                  var hr = FIRST_HOUR + i;
+                  font("normal", 7.5); ink(C.muted); txt(((hr % 12) || 12) + (hr < 12 ? "a" : "p"), px + i * slot + slot / 2, py + ph + 12, { align: "center" });
+                }
+              });
+            }
+            function chartReports(d, x, cy, w, h) {
+              chartFrame(x, cy, w, h, "People per report", "Different people who opened each report (top 8)");
+              var rows = rep.reports.filter(function (r) { return r.peopleCount > 0; }).slice(0, 8);
+              if (!rows.length) { font("normal", 9); ink(C.muted); txt("No reports opened in this time frame.", x + w / 2, cy + h / 2 + 10, { align: "center" }); return; }
+              var max = rows[0].peopleCount, labelW = w * 0.42, barX = x + 10 + labelW + 6, barW = w - labelW - 46;
+              var rowH = Math.min(15, (h - 48) / rows.length);
+              rows.forEach(function (r, i) {
+                var ry = cy + 42 + i * rowH;
+                font("normal", 8); ink(C.ink); txt(fit(r.report, labelW), x + 10, ry + rowH / 2 + 2.5);
+                fill(C.navy7); d.rect(barX, ry + 2, Math.max(1.5, barW * r.peopleCount / max), rowH - 4, "F");
+                font("bold", 8); txt(String(r.peopleCount), x + w - 10, ry + rowH / 2 + 2.5, { align: "right" });
+              });
+            }
+
+            rep.tables.forEach(function (t) {
+              doc.addPage();
+              var ty = 44;
+              font("bold", 15); ink(C.ink); txt(t.title, M, ty);
+              font("normal", 9); ink(C.muted);
+              var countText = t.rows.length.toLocaleString("en-US") + " row" + (t.rows.length === 1 ? "" : "s") +
+                (t.rows.length > PDF_MAX_ROWS ? " (first " + PDF_MAX_ROWS.toLocaleString("en-US") + " shown; the Excel export has them all)" : "");
+              txt(countText, PW - M, ty, { align: "right" });
+              ty += 14;
+              var lede = doc.splitTextToSize(pdfText(t.lede), CW);
+              doc.text(lede, M, ty);
+              ty += lede.length * 11 + 2;
+              txt(fit(filterLine, CW), M, ty);
+              ty += 12;
+              var total = t.cols.reduce(function (s, c) { return s + c.w; }, 0);
+              var widths = t.cols.map(function (c) { return CW * c.w / total; });
+              font("bold", 8);
+              var headLines = t.cols.map(function (c, i) {
+                var l = doc.splitTextToSize(pdfText(c.h), widths[i] - 10);
+                return l.length > 2 ? [l[0], fit(l.slice(1).join(" "), widths[i] - 10)] : l;
+              });
+              var headH = Math.max.apply(null, headLines.map(function (l) { return l.length; })) * 9 + 11;
+              function head() {
+                fill(C.navy); doc.rect(M, ty, CW, headH, "F");
+                font("bold", 8); ink(C.white);
+                var x = M;
+                t.cols.forEach(function (c, i) {
+                  var num = c.t === "int" || c.t === "dur";
+                  doc.text(headLines[i], num ? x + widths[i] - 5 : x + 5, ty + 12, { align: num ? "right" : "left" });
+                  x += widths[i];
+                });
+                ty += headH;
+              }
+              head();
+              if (!t.rows.length) {
+                font("normal", 9.5); ink(C.muted); txt("Nothing in this time frame.", M + 5, ty + 16);
+                return;
+              }
+              font("normal", 8);
+              t.rows.slice(0, PDF_MAX_ROWS).forEach(function (r, ri) {
+                font("normal", 8);
+                var cells = t.cols.map(function (c, i) {
+                  font(i === 0 && c.t === "s" ? "bold" : "normal", 8);
+                  var s = pdfText(pdfCell(c, c.get(r)));
+                  var room = widths[i] - 10, lines;
+                  if (c.wrap) lines = doc.splitTextToSize(s, room);
+                  else if (c.t === "dt" && doc.getTextWidth(s) > room) lines = [s.replace(/ .*/, ""), s.replace(/^\S+ /, "")];
+                  else lines = [fit(s, room)];
+                  if (lines.length > 5) { lines = lines.slice(0, 5); lines[4] = fit(lines[4] + "...", widths[i] - 10); }
+                  return lines;
+                });
+                var rh = Math.max.apply(null, cells.map(function (l) { return l.length; })) * 10 + 8;
+                if (ty + rh > BOTTOM) {
+                  doc.addPage(); ty = 36;
+                  font("bold", 9); ink(C.muted); txt(t.title + " (continued)", M, ty); ty += 8;
+                  head(); font("normal", 8);
+                }
+                if (ri % 2) { fill(C.zebra); doc.rect(M, ty, CW, rh, "F"); }
+                stroke(C.line); doc.setLineWidth(0.4); doc.line(M, ty + rh, M + CW, ty + rh);
+                ink(C.ink);
+                var x = M;
+                t.cols.forEach(function (c, i) {
+                  var num = c.t === "int" || c.t === "dur";
+                  font(i === 0 && c.t === "s" ? "bold" : "normal", 8);
+                  doc.text(cells[i], num ? x + widths[i] - 5 : x + 5, ty + 12, { align: num ? "right" : "left" });
+                  x += widths[i];
+                });
+                ty += rh;
+              });
+            });
+
+            var pages = doc.getNumberOfPages();
+            for (var p = 1; p <= pages; p++) {
+              doc.setPage(p);
+              stroke(C.line); doc.setLineWidth(0.5); doc.line(M, PH - 28, PW - M, PH - 28);
+              font("normal", 8); ink(C.muted);
+              txt("POS Reports Activity Log  |  Internal use: contains employee activity  |  Downloaded " + when(rep.made), M, PH - 16);
+              txt("Page " + p + " of " + pages, PW - M, PH - 16, { align: "right" });
+            }
+            doc.setProperties({ title: "POS Reports Activity Log", subject: filterLine, creator: "POS Reports" });
+            return doc.output("blob");
+          });
+        }
+
+
+        $("panel").addEventListener("click", function (e) {
+          var th = e.target.closest("th[data-col]");
+          if (!th) return;
+          var col = Number(th.getAttribute("data-col"));
+          var cur = sorts[tab] || TABLES[tab].sort;
+          sorts[tab] = { col: col, dir: cur.col === col ? -cur.dir : (TABLES[tab].cols[col].num || /When|Opened|Last/.test(TABLES[tab].cols[col].label) ? -1 : 1) };
+          render();
+        });
+
+        document.querySelector(".tabs").addEventListener("click", function (e) {
+          var b = e.target.closest(".tab");
+          if (!b) return;
+          tab = b.getAttribute("data-tab");
+          [].forEach.call(document.querySelectorAll(".tab"), function (x) {
+            x.setAttribute("aria-selected", String(x === b));
+          });
+          render();
+        });
+
+        $("refresh").addEventListener("click", load);
+
+        load();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Category Overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://unpkg.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      />
+    </noscript>
+    <link rel="stylesheet" href="category-overview/app.css" />
+    <link rel="stylesheet" href="program-one-pagers/one-pagers.css" />
+    <script src="viewmode.js"></script>
+    <script src="fullscreen.js"></script>
+    <script src="membernames.js"></script>
+    <script>
+      (function () {
+        window.applyPageView = function (v) {
+          var mobile = v === 'mobile';
+          document.documentElement.classList.toggle('view-mobile', mobile);
+          var vp = document.querySelector('meta[name="viewport"]');
+          if (vp) vp.setAttribute('content', !mobile && screen.width < 760 ? 'width=1280' : 'width=device-width, initial-scale=1');
+        };
+        var root = document.documentElement;
+        function landingView() { return root.getAttribute('data-view') === 'phone' ? 'mobile' : 'desktop'; }
+        var view = landingView();
+        window.applyPageView(view);
+        if (window.MutationObserver) new MutationObserver(function () {
+          var v = landingView(); if (v === view) return;
+          view = v;
+          window.applyPageView(v);
+          window.dispatchEvent(new CustomEvent('pageviewchange', { detail: v }));
+        }).observe(root, { attributes: true, attributeFilter: ['data-view'] });
+        var TAB_KEY = 'categoryReview.page';
+        function syncTabs(p) {
+          document.querySelectorAll('#pageTabs [role="tab"]').forEach(function (b) {
+            var on = b.dataset.page === p;
+            b.setAttribute('aria-selected', String(on));
+            b.tabIndex = on ? 0 : -1;
+          });
+        }
+        function applyPageTab(p) {
+          document.documentElement.classList.toggle('page-onepagers', p === 'onepagers');
+          syncTabs(p);
+          try { localStorage.setItem(TAB_KEY, p); } catch (e) {  }
+        }
+        function showPage(p) {
+          if (locked) return;
+          applyPageTab(p);
+          window.dispatchEvent(new CustomEvent('pagetab', { detail: p }));
+        }
+        var savedTab = null;
+        try { savedTab = localStorage.getItem(TAB_KEY); } catch (e) { savedTab = null; }
+        var hashTab = (location.hash.match(/page=(overview|onepagers)/) || [])[1];
+        var startTab = /op-print=/.test(location.hash) ? 'onepagers' : hashTab || (savedTab === 'onepagers' ? 'onepagers' : 'overview');
+        var locked = !!hashTab && startTab === hashTab;
+        if (locked) document.documentElement.classList.add('tab-locked');
+        applyPageTab(startTab);
+        document.addEventListener('DOMContentLoaded', function () {
+          syncTabs(startTab);
+          var home = document.getElementById('homeBtn');
+          if (home && /\/CategoryOverview\//i.test(location.pathname)) {
+            home.hidden = false;
+            home.addEventListener('click', function (e) {
+              e.preventDefault();
+              location.href = '../index.html' + location.search;
+            });
+          }
+        });
+        document.addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('#pageTabs [role="tab"]');
+          if (b) showPage(b.dataset.page);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          var tabs = [].slice.call(document.querySelectorAll('#pageTabs [role="tab"]'));
+          var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+          var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          e.preventDefault();
+          next.focus();
+          showPage(next.dataset.page);
+        });
+      })();
+    </script>
+  </head>
+  <body class="is-loading">
+    <div class="loadbar" role="progressbar" aria-label="Loading data" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <div class="loadpct" id="loadPct" aria-hidden="true">Connecting to data…</div>
+    <header class="masthead">
+      <div class="viewbar">
+        <a class="home-btn" id="homeBtn" href="#" title="Home – POS Reports" aria-label="Home" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h5v-6h4v6h5V10" /></svg>
+        </a>
+      </div>
+      <div class="pagetabs" id="pageTabs" role="tablist" aria-label="Report pages">
+        <button type="button" role="tab" id="tab-overview" data-page="overview" aria-controls="page-overview">Category Overview</button>
+        <button type="button" role="tab" id="tab-onepagers" data-page="onepagers" aria-controls="page-onepagers">Program One-Pagers</button>
+      </div>
+      <div class="brandbar">
+        <div class="brandbar__inner">
+          <span class="brandbar__rule" aria-hidden="true"></span>
+          <img class="brandbar__logo" src="assets/logo-abc.png" width="188" height="48" alt="ABC" />
+          <span class="brandbar__rule" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="hero__inner">
+          <div class="hero__intro">
+            <h1 class="hero__title">Category Overview</h1>
+            <p class="hero__period" id="heroPeriod"></p>
+            <ul class="hero__guide" aria-label="User guide">
+              <li>Shared filters apply to every section.</li>
+              <li class="only-desktop">Hover any chart or row for details.</li>
+              <li class="only-mobile">Tap any chart, bar or row for details.</li>
+              <li class="only-mobile">Use the buttons under the filters to jump to a section.</li>
+            </ul>
+          </div>
+          <div class="hero__kpis" id="heroKpis" aria-label="Headline numbers for the selected time frame"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="sentinel" id="sentinel" aria-hidden="true"></div>
+    <nav class="filterbar" id="filterbar" aria-label="Filters">
+      <div class="toolbar">
+        <a class="filterbar__home" href="#" id="toTop" aria-label="Back to top">
+          <img src="assets/logo-mark.png" width="46" height="46" alt="" />
+          <span>Category Overview</span>
+        </a>
+        <span class="shared-label">Shared filters</span>
+        <div id="ddTime"></div>
+        <div id="ddMember"></div>
+        <div id="ddBu"></div>
+        <div id="ddPos"></div>
+        <div id="ddSub"></div>
+        <button type="button" class="clear" id="clearFocus" hidden>Clear ✕</button>
+        <div class="jump" id="jump">
+          <a href="#performance">Overall Performance TY vs LY</a>
+          <a href="#pulse">Sales Pulse</a>
+          <a href="#leaderboard">Top 10 Leaderboard</a>
+          <a href="#members">Member POS Retail: All Items → PartnerCo Programs</a>
+        </div>
+        <span class="filterbar__credit">Made by: App Owner</span>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+    </nav>
+
+    <main class="dash" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <section class="section" id="performance" aria-labelledby="s-performance">
+        <header class="section__head">
+          <div class="section__title">
+            <h2 id="s-performance">Overall Performance Metrics This Year (TY) vs Last Year (LY)</h2>
+            <p class="section__note" id="scopeNote">All categories · vs same period last year</p>
+          </div>
+        </header>
+
+        <div class="grid grid--pair">
+          <article class="panel">
+            <div class="panel__head">
+              <h3>POS Retail Dollars Sold: TY vs LY</h3>
+              <div class="legend legend--axes">
+                <span><i class="key key--tyline"></i>TY</span>
+                <span><i class="key key--lyline"></i>LY (same dates, one year earlier)</span>
+              </div>
+            </div>
+            <div class="panel__note" id="tylyNote"></div>
+            <div class="chart" id="tyly"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__head">
+              <h3 id="moversTitle">ABC Business Unit Growth Compared to LY</h3>
+              <span class="drill-pill" id="moversPill" hidden>Click a bar to see its programs ▸</span>
+            </div>
+            <nav class="crumb" id="moversCrumb" aria-label="Business unit drill-down" hidden></nav>
+            <p class="panel__note growth-note" id="moversNote">Retail dollars sold change, TY vs LY</p>
+            <div class="chart" id="movers"></div>
+          </article>
+        </div>
+
+        <article class="panel flag-panel">
+          <div class="panel__head">
+            <h3>PartnerCo vs Non-PartnerCo Items: TY vs LY</h3>
+            <div class="legend">
+              <span><i class="core-key" style="background:#1b4280"></i>PartnerCo</span>
+              <span><i class="core-key" style="background:#c9d4ea"></i>Non-PartnerCo</span>
+            </div>
+          </div>
+          <p class="panel__note growth-note" id="partnercoNote"></p>
+          <div class="chart" id="partnercoChart"></div>
+        </article>
+      </section>
+
+      <section class="section" id="pulse" aria-labelledby="s-pulse">
+        <header class="section__head">
+          <div class="section__title">
+            <h2 id="s-pulse">Sales Pulse: This Time Frame Only</h2>
+            <p class="section__note" id="pulseNote">How sales moved day to day and where they came from · no last-year comparison</p>
+          </div>
+        </header>
+
+        <article class="panel">
+          <div class="panel__head">
+            <h3>Daily POS Sales: Gains &amp; Drops</h3>
+            <div class="legend legend--axes">
+              <span><i class="dot-key"></i><span id="ddKeyTotal">Daily total</span></span>
+              <span><i class="key key--up"></i><span id="ddKeyUp">Up from previous day</span></span>
+              <span><i class="key key--down"></i><span id="ddKeyDown">Down from previous day</span></span>
+              <span id="ddKeyLy" hidden><i class="key key--lyarea"></i>Same days last year</span>
+            </div>
+          </div>
+          <p class="panel__note" id="dailyNote"></p>
+          <div class="dd-layout">
+            <div class="chart" id="daily"></div>
+            <div class="filter dd-measure">
+              <div class="dd-grain-wrap" id="dailyGrainWrap" hidden>
+                <span class="filter__label" id="lbl-daily-grain">View</span>
+                <div class="seg seg--sm dd-grain" id="dailyGrain" role="radiogroup" aria-labelledby="lbl-daily-grain">
+                  <button type="button" role="radio" data-grain="day">Daily</button>
+                  <button type="button" role="radio" data-grain="month">Monthly</button>
+                </div>
+              </div>
+              <span class="filter__label" id="lbl-daily-measure">Metric</span>
+              <div class="seg seg--sm" id="dailyMeasure" role="radiogroup" aria-labelledby="lbl-daily-measure">
+                <span class="dd-measure__group" aria-hidden="true">Sales</span>
+                <button type="button" role="radio" data-measure="retail">Retail $</button>
+                <button type="button" role="radio" data-measure="units">Units</button>
+                <button type="button" role="radio" data-measure="tx">Transaction Count</button>
+                <span class="dd-measure__group" aria-hidden="true">Profit</span>
+                <button type="button" role="radio" data-measure="cost">COGS $</button>
+                <button type="button" role="radio" data-measure="margin">Margin $</button>
+                <span class="dd-measure__group" aria-hidden="true">Per unit</span>
+                <button type="button" role="radio" data-measure="avgRetail">Avg Retail Trend</button>
+                <button type="button" role="radio" data-measure="avgCost">Avg Cost Trend</button>
+              </div>
+              <div class="seg seg--sm dd-compare">
+                <span class="dd-measure__group" aria-hidden="true">Compare</span>
+                <button type="button" class="dd-ly" id="dailyLy" aria-pressed="false"><span class="dd-ly__box" aria-hidden="true"></span>Last Year</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="grid grid--region">
+          <article class="panel">
+            <div class="panel__head">
+              <h3>POS Retail Dollars by Region</h3>
+            </div>
+            <p class="panel__note" id="regionNote"></p>
+            <div class="chart rm-map" id="regionMap"></div>
+            <div class="rm-legend" id="regionLegend"></div>
+          </article>
+          <article class="panel">
+            <div class="panel__head">
+              <h3 id="regionTitle">Region Store Ranking</h3>
+              <span class="drill-pill" id="regionPill">Click a region to see its top 5 stores ▸</span>
+            </div>
+            <nav class="crumb" id="regionCrumb" aria-label="Region drill-down" hidden></nav>
+            <p class="panel__note" id="regionTableNote">Click a column header to rank by it</p>
+            <div class="chart" id="regionStores" hidden></div>
+            <div class="table-wrap" id="regionTableWrap">
+              <table class="rt" id="regionTable">
+                <thead></thead>
+                <tbody></tbody>
+                <tfoot></tfoot>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="leaderboard" aria-labelledby="s-leaderboard">
+        <header class="section__head">
+          <div class="section__title">
+            <h2 id="s-leaderboard">Top 10 Leaderboard</h2>
+            <p class="section__note" id="boardNote">Ranked for the selected time frame</p>
+          </div>
+          <div class="section__filters" aria-label="Section filters">
+            <span class="section__filters-label">Section filters</span>
+            <div class="filter">
+              <span class="filter__label" id="lbl-rank">Rank by</span>
+              <div class="seg seg--sm" id="rankMode" role="radiogroup" aria-labelledby="lbl-rank">
+                <button type="button" role="radio" data-rank="retail">Retail Dollars Sold</button>
+                <button type="button" role="radio" data-rank="growth">Growth</button>
+                <button type="button" role="radio" data-rank="margin">Margin</button>
+              </div>
+            </div>
+            <div class="filter">
+              <span class="filter__label" id="lbl-order">Show</span>
+              <div class="seg seg--sm" id="order" role="radiogroup" aria-labelledby="lbl-order">
+                <button type="button" role="radio" data-order="top">Top 10</button>
+                <button type="button" role="radio" data-order="next">Next 10</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <aside class="explain" id="rankExplain" aria-live="polite" aria-label="How this ranking works"></aside>
+
+        <div class="boards">
+          <article class="panel board" data-dim="supplier">
+            <div class="board__head"><h3>Suppliers</h3><p class="panel__note" data-foot></p></div>
+            <ol class="board__list" data-list></ol>
+          </article>
+          <article class="panel board" data-dim="brand">
+            <div class="board__head"><h3>Brands</h3><p class="panel__note" data-foot></p></div>
+            <ol class="board__list" data-list></ol>
+          </article>
+          <article class="panel board" data-dim="item">
+            <div class="board__head"><h3>Items</h3><p class="panel__note" data-foot></p></div>
+            <ol class="board__list" data-list></ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="members" aria-labelledby="s-members">
+        <header class="section__head">
+          <div class="section__title">
+            <h2 id="s-members">Member POS Retail: All Items → PartnerCo Programs</h2>
+            <p class="section__note" id="memberSectionNote">Overview includes all items · member drill-down includes PartnerCo items only</p>
+          </div>
+        </header>
+        <article class="panel member-viz">
+          <div class="panel__head">
+            <div>
+              <h3 id="memberVizTitle">Member share of all POS retail</h3>
+              <p class="panel__note member-viz__note" id="memberVizNote">ALL ITEMS INCLUDED · Select a member to drill into PartnerCo items only.</p>
+            </div>
+            <div class="member-overview-tools" id="memberOverviewTools">
+              <span class="drill-pill member-drill-pill" id="memberDrillPill">Click a bar to see PartnerCo programs ›</span>
+              <div class="member-retail-kpi" aria-live="polite">
+                <span>Total POS retail · all items</span>
+                <b id="memberRetailTotal">Loading…</b>
+              </div>
+            </div>
+            <div class="member-drill-tools" id="memberDrillTools" hidden>
+              <div class="member-drill-total">
+                <span id="memberDrillTotalLabel">Member POS retail total</span>
+                <b id="memberDrillTotal"></b>
+              </div>
+              <div class="member-drill-total">
+                <span>PartnerCo share of member total</span>
+                <b id="memberDrillShare"></b>
+              </div>
+              <button type="button" class="crumb__back member-back" id="memberBack">← All members</button>
+            </div>
+          </div>
+          <div class="member-chart" id="memberChart" aria-live="polite">
+            <p class="member-loading">Member sales (all items) load as you reach this section…</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <main class="onepagers" id="page-onepagers" role="tabpanel" aria-labelledby="tab-onepagers">
+      <div class="op-layout">
+        <aside class="panel op-side" aria-labelledby="opSideTitle">
+          <h2 class="op-side__title" id="opSideTitle"><img class="op-side__badge" src="program-one-pagers/assets/farm/icon-barn.png" width="34" height="34" alt="" aria-hidden="true" />Program One-Pagers</h2>
+          <div class="op-gingham op-gingham--side" aria-hidden="true"></div>
+          <label class="sr" for="opSearch">Search programs and brands</label>
+          <input class="op-search" id="opSearch" type="search" placeholder="Search program or brand" autocomplete="off" />
+          <p class="op-count" id="opCount" aria-live="polite"></p>
+          <ul class="op-list" id="opList" aria-label="Program-brand one-pagers"></ul>
+          <div class="op-side__scene" aria-hidden="true">
+            <img class="op-side__barn" src="program-one-pagers/assets/farm/barn-small.png" alt="" />
+            <img class="op-side__hen" src="program-one-pagers/assets/farm/hen.png" alt="" />
+            <img class="op-side__hay" src="program-one-pagers/assets/farm/hay.png" alt="" />
+            <img class="op-side__flowers" src="program-one-pagers/assets/farm/flowers.png" alt="" />
+          </div>
+        </aside>
+        <section class="panel op-page" id="opBody" aria-live="polite"></section>
+      </div>
+    </main>
+
+    <div class="tip" id="tip" role="tooltip" hidden></div>
+    <a class="to-top only-mobile" id="toTopFab" href="#" aria-label="Back to top">↑ Top</a>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.9/dist/domo.js"></script>
+    <script src="../demo/sql-wasm.js"></script>
+    <script src="../demo/demo-schema.js"></script>
+    <script src="../demo/domo-demo.js"></script>
+    <script src="activity.js"></script>
+    <script src="category-overview/app.js"></script>
+    <script src="program-one-pagers/one-pagers.js"></script>
+  </body>
+</html>

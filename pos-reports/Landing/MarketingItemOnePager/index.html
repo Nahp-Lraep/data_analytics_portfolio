@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DIY Program Summary</title>
+    <link rel="stylesheet" href="app.css?v=19" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="panel" aria-label="Programs">
+        <div class="panel-head">
+          <a class="home-btn" id="homeBtn" href="#" title="Home – POS Reports" aria-label="Home" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h5v-6h4v6h5V10" /></svg>
+          </a>
+          <h1 class="panel-title">DIY Program Summary</h1>
+        </div>
+        <div class="panel-actions">
+          <button type="button" id="print-btn" class="print-btn" disabled>Print one-pager</button>
+          <button type="button" id="present-btn" class="print-btn" disabled title="Show only the one-pager, sized to fit the screen">Full screen</button>
+        </div>
+        <input type="search" id="search" class="search" placeholder="Search program or brand"
+               aria-label="Search program or brand" autocomplete="off" />
+        <section class="theme-picker" aria-labelledby="theme-heading">
+          <h2 class="theme-heading" id="theme-heading">Colors</h2>
+          <div class="theme-body">
+            <p class="theme-label">Combos</p>
+            <div id="theme-presets" class="theme-presets"></div>
+            <p class="theme-label">Custom</p>
+            <div class="theme-custom">
+              <span class="theme-row-label">Main</span>
+              <input type="color" id="theme-primary" value="#3d434b" aria-label="Main color picker" />
+              <input type="text" id="theme-primary-hex" class="hex-input" value="#3d434b" maxlength="7"
+                     spellcheck="false" autocomplete="off" aria-label="Main color hex code" />
+              <span class="theme-row-label">Accent</span>
+              <input type="color" id="theme-accent" value="#c3c8cf" aria-label="Accent color picker" />
+              <input type="text" id="theme-accent-hex" class="hex-input" value="#c3c8cf" maxlength="7"
+                     spellcheck="false" autocomplete="off" aria-label="Accent color hex code" />
+              <p class="theme-label theme-subhead">No-buy rows</p>
+              <span class="theme-row-label">Text</span>
+              <input type="color" id="theme-gap-text" value="#8f1d12" aria-label="No-buy row text color picker" />
+              <input type="text" id="theme-gap-text-hex" class="hex-input" value="#8f1d12" maxlength="7"
+                     spellcheck="false" autocomplete="off" aria-label="No-buy row text hex code" />
+              <span class="theme-row-label">Fill</span>
+              <input type="color" id="theme-gap-bg" value="#fbd9d6" aria-label="No-buy row fill color picker" />
+              <input type="text" id="theme-gap-bg-hex" class="hex-input" value="#fbd9d6" maxlength="7"
+                     spellcheck="false" autocomplete="off" aria-label="No-buy row fill hex code" />
+              <p class="theme-label theme-subhead">Banner</p>
+              <span class="theme-row-label">Background</span>
+              <input type="color" id="theme-banner-bg" value="#c3c8cf" aria-label="Banner background color picker" />
+              <input type="text" id="theme-banner-bg-hex" class="hex-input" value="#c3c8cf" maxlength="7"
+                     spellcheck="false" autocomplete="off" aria-label="Banner background hex code" />
+              <button type="button" id="theme-reset" class="theme-reset">Reset</button>
+            </div>
+          </div>
+        </section>
+        <p id="count" class="count" aria-live="polite">Loading programs…</p>
+        <ul id="program-list" class="program-list"></ul>
+      </aside>
+
+      <main class="stage">
+        <div id="empty" class="empty">
+          <h2>Choose a one-pager</h2>
+          <p>Pick a program from the list, then one of its brands.</p>
+        </div>
+
+        <p id="screen-meta" class="screen-meta" hidden>
+          Business Unit: <strong id="screen-bu">–</strong>
+        </p>
+
+        <article id="onepager" class="onepager" hidden>
+
+          <section class="banner" id="banner">
+            <div class="banner-slot">
+              <img id="banner-logo" class="banner-logo" alt="" hidden />
+              <p class="banner-kicker">Program One-Pager</p>
+              <p class="banner-title" id="banner-title"></p>
+            </div>
+            <div class="banner-drop">
+              <p>Drag a banner picture here, or
+                <button type="button" id="banner-browse" class="link-btn">choose a file</button></p>
+              <div class="banner-req" id="banner-req"></div>
+            </div>
+            <div class="banner-backdrop" aria-hidden="true"></div>
+            <img id="banner-img" class="banner-img" alt="" hidden />
+            <div class="banner-tools">
+              <button type="button" id="banner-replace" class="banner-tool">Replace picture</button>
+              <button type="button" id="banner-remove" class="banner-tool">Remove</button>
+            </div>
+            <div class="banner-choice" id="banner-choice" role="group" aria-label="Banner">
+              <button type="button" class="banner-choice-btn" data-choice="abc" aria-pressed="true">ABC logo</button>
+              <button type="button" class="banner-choice-btn" data-choice="upload" aria-pressed="false">Upload picture</button>
+            </div>
+            <input type="file" id="banner-file" accept="image/png,image/jpeg,image/webp" hidden />
+          </section>
+          <p id="banner-msg" class="banner-msg" role="status" aria-live="polite" hidden></p>
+
+          <div class="rule" aria-hidden="true"></div>
+
+          <section class="ids">
+            <div class="id-box">
+              <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v3H9zM6 5h3M15 5h3v16H6V5M9 11h6M9 15h6"/></svg></span>
+              <div class="id-text"><span class="id-label">Program Name</span><span class="id-value" id="id-program">–</span></div>
+            </div>
+            <div class="id-box">
+              <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01"/></svg></span>
+              <div class="id-text"><span class="id-label">Brand Name</span><span class="id-value" id="id-brand">–</span></div>
+            </div>
+          </section>
+
+          <div class="rule" aria-hidden="true"></div>
+
+          <section class="kpis">
+            <div class="kpi">
+              <span class="icon-circle kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+              <span class="kpi-label">Total Membership Purchases L52W</span>
+              <span class="kpi-value" id="kpi-purchases">–</span>
+              <span class="kpi-note" id="kpi-purchases-note"></span>
+            </div>
+            <div class="kpi">
+              <span class="icon-circle kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 5 5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span>
+              <span class="kpi-label">AVG Gross Margin Potential</span>
+              <span class="kpi-value" id="kpi-gm">–</span>
+              <span class="kpi-note" id="kpi-gm-note"></span>
+            </div>
+            <div class="kpi">
+              <span class="icon-circle kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7M22 21v-1a6 6 0 0 0-4-5.6"/></svg></span>
+              <span class="kpi-label">Number of Participating Members</span>
+              <span class="kpi-value" id="kpi-members">–</span>
+              <span class="kpi-note" id="kpi-members-note"></span>
+            </div>
+            <div class="kpi">
+              <span class="icon-circle kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10H12V2zM15 2.5A10 10 0 0 1 21.5 9H15V2.5z"/></svg></span>
+              <span class="kpi-label">% of Participating Members</span>
+              <span class="kpi-value" id="kpi-members-pct">–</span>
+              <span class="kpi-note" id="kpi-members-pct-note"></span>
+            </div>
+          </section>
+
+          <div class="rule" aria-hidden="true"></div>
+
+          <section class="body-grid">
+            <div class="left-col">
+              <div class="card">
+                <h3 class="card-title centered"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h16M4 18h8"/></svg>Core Items vs Total Program: Total Membership</h3>
+                <div class="card-body" id="bars"></div>
+              </div>
+              <div class="card">
+                <h3 class="card-title centered"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg><span id="pie-title"></span></h3>
+                <div class="card-body" id="pie"></div>
+              </div>
+              <div class="card">
+                <h3 class="card-title centered"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-1a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v1M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>ABC Contact and Items Available</h3>
+                <div class="card-body flush" id="contact"></div>
+              </div>
+            </div>
+
+            <div class="card members-card">
+              <h3 class="card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7"/></svg>Members</h3>
+              <div class="card-body flush members-body" id="members"></div>
+              <p class="excluded-note" id="excluded-note"></p>
+            </div>
+          </section>
+        </article>
+
+        <button type="button" id="present-exit" class="present-exit" hidden>Exit full screen <kbd>Esc</kbd></button>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/ryuu.js"></script>
+    <script src="../demo/sql-wasm.js"></script>
+    <script src="../demo/demo-schema.js"></script>
+    <script src="../demo/domo-demo.js"></script>
+    <script src="activity.js"></script>
+    <script src="membernames.js"></script>
+    <script src="fullscreen.js"></script>
+    <script src="app.js?v=23"></script>
+    <script>
+      (function () {
+        var home = document.getElementById('homeBtn');
+        if (!home || !/\/MarketingItemOnePager\//i.test(location.pathname)) return;
+        home.hidden = false;
+        home.addEventListener('click', function (e) {
+          e.preventDefault();
+          location.href = '../index.html' + location.search;
+        });
+      })();
+    </script>
+  </body>
+</html>
