@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Item Explorer</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="panel" aria-label="Search panel">
+        <header class="brand">
+          <div class="logo">
+            <img src="logo.png" alt="ABC Distributing" width="46" height="46" />
+          </div>
+          <div class="brand-text">
+            <h1>Item Explorer</h1>
+            <p id="dataAsOf">Find who carries an item near the caller</p>
+          </div>
+          <span id="demoBadge" class="demo-badge" hidden>Demo data</span>
+        </header>
+
+        <div class="search-card">
+          <div class="card-label item">
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.4 11.6l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .6.2 1.1.6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8zM5.5 7A1.5 1.5 0 1 1 7 5.5 1.5 1.5 0 0 1 5.5 7z"/></svg></span>
+            Find item
+          </div>
+          <div class="field">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>
+            <input id="descInput" type="text" spellcheck="false" placeholder="Description, e.g. garden hose" aria-label="Item description" />
+            <button type="button" class="icon-btn" data-clear="descInput" title="Clear description" aria-label="Clear description">&times;</button>
+            <button type="button" class="go-btn" id="descGo" title="Search description (Enter)" aria-label="Search description">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg>
+            </button>
+          </div>
+          <div class="divider"></div>
+          <div class="field">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+            <input id="itemInput" type="text" spellcheck="false" placeholder="UPC, Supplier #, or ABC #" aria-label="Item number" />
+            <button type="button" class="icon-btn" data-clear="itemInput" title="Clear item" aria-label="Clear item">&times;</button>
+            <button type="button" class="go-btn" id="itemGo" title="Search item (Enter)" aria-label="Search item">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg>
+            </button>
+          </div>
+          <div class="modes" role="radiogroup" aria-label="Search by">
+            <button type="button" role="radio" data-mode="any" class="active" aria-checked="true">Any number</button>
+            <button type="button" role="radio" data-mode="upc" aria-checked="false">UPC</button>
+            <button type="button" role="radio" data-mode="supplier" aria-checked="false">Supplier #</button>
+            <button type="button" role="radio" data-mode="abc" aria-checked="false">ABC #</button>
+          </div>
+          <div class="caller-section">
+          <div class="card-label caller">
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+            Caller location
+          </div>
+          <div class="field" id="locField" role="group" aria-label="Caller location">
+            <svg class="field-icon caller" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <div class="loc-inputs">
+              <input id="cityInput" class="loc-city" type="text" spellcheck="false" autocomplete="off" placeholder="Caller city" aria-label="Caller city" />
+              <input id="stateInput" class="loc-state" type="text" spellcheck="false" autocomplete="off" placeholder="State" aria-label="Caller state" />
+              <input id="zipInput" class="loc-zip" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="ZIP" aria-label="Caller ZIP code" />
+            </div>
+            <button type="button" class="icon-btn" data-clear="loc" title="Clear location" aria-label="Clear location">&times;</button>
+            <button type="button" class="go-btn" id="locGo" title="Set caller location (Enter)" aria-label="Set caller location">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg>
+            </button>
+          </div>
+          </div>
+        </div>
+
+        <div id="content" aria-live="polite"></div>
+
+        <footer class="hints">
+          <span><kbd>/</kbd> item</span>
+          <span><kbd>Enter</kbd> search</span>
+          <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> browse</span>
+          <span><kbd>Esc</kbd> back</span>
+          <span>Right-click map: set caller</span>
+        </footer>
+      </aside>
+
+      <main id="mapWrap">
+        <div id="map" aria-label="Map of member stores"></div>
+        <div class="legend" aria-label="Legend">
+          <span><i class="dot fresh"></i>Sold in last 30 days</span>
+          <span><i class="dot recent"></i>31&ndash;90 days</span>
+          <span><i class="dot stale"></i>Over 90 days</span>
+          <span><i class="dot me"></i>Caller</span>
+        </div>
+        <button type="button" id="fitBtn" class="map-btn" title="Zoom to results" aria-label="Zoom to results">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15H3v6h6v-2H5v-4zM3 9h2V5h4V3H3v6zm16 10h-4v2h6v-6h-2v4zM15 3v2h4v4h2V3h-6z"/></svg>
+        </button>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://unpkg.com/ryuu.js"></script>
+    <script src="demo/sql-wasm.js"></script>
+    <script src="demo/demo-schema.js"></script>
+    <script src="demo/domo-demo.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

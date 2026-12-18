@@ -1,0 +1,328 @@
+
+.mda-launch {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px 11px 14px;
+  border: 0;
+  border-radius: 999px;
+  font: 600 14px/1 "Segoe UI", "Open Sans", Roboto, Arial, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #c3321c, #e0573f);
+  box-shadow: 0 10px 24px -8px rgba(195, 50, 28, 0.55), 0 2px 6px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.mda-launch:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -8px rgba(195, 50, 28, 0.6), 0 2px 6px rgba(15, 23, 42, 0.2); }
+.mda-launch:focus-visible { outline: 3px solid #1e3a5f; outline-offset: 3px; }
+.mda-launch.is-open { display: none; }
+
+.mda-slot { flex-shrink: 0; }
+.mda-launch.mda-inline { position: static; }
+.mda-launch.mda-inline.is-open { display: inline-flex; opacity: 0.7; }
+
+.mda-panel {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  height: min(680px, calc(100vh - 44px));
+  overflow: hidden;
+  border: 1px solid #e3e8ef;
+  border-radius: 18px;
+  font-family: "Segoe UI", "Open Sans", Roboto, Arial, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #1f2937;
+  background: #f3f5f9;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 28px 60px -18px rgba(15, 23, 42, 0.4);
+}
+
+.mda-panel[hidden] { display: none; }
+
+.mda-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 13px 12px 13px 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #0c1d33 0%, #122a47 45%, #1e3a5f 100%);
+}
+
+.mda-head-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.mda-head-text b { font-size: 15px; }
+.mda-head-text span { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); }
+
+.mda-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 22px;
+  line-height: 1;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.mda-icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+.mda-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 6px;
+}
+
+.mda-msg {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.mda-msg p { margin: 0 0 8px; }
+.mda-msg p:last-child { margin-bottom: 0; }
+
+.mda-user {
+  width: fit-content;
+  max-width: 85%;
+  margin-left: auto;
+  padding: 9px 13px;
+  border-radius: 14px 14px 4px 14px;
+  color: #fff;
+  background: #1e3a5f;
+}
+
+.mda-bot {
+  padding: 12px 14px;
+  border: 1px solid #e3e8ef;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.mda-muted { color: #64748b; font-size: 12.5px; }
+.mda-error { color: #9a2614; font-weight: 600; }
+
+.mda-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+
+.mda-chip {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12.5px;
+  color: #1e3a5f;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mda-chip:hover { border-color: #c3321c; color: #9a2614; background: #fbece9; }
+
+.mda-follow {
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  color: #64748b;
+  font-style: italic;
+}
+
+.mda-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.mda-headline { margin: 2px 0 8px; font-weight: 600; color: #1e3a5f; }
+
+.mda-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+
+.mda-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  color: #1f2937;
+  background: #eef2f7;
+}
+
+.mda-tag i { font-style: normal; font-weight: 600; color: #64748b; }
+
+.mda-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 14px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.mda-card dt { color: #64748b; }
+.mda-card dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+.mda-table-wrap {
+  max-height: 340px;
+  overflow: auto;
+  border: 1px solid #e3e8ef;
+  border-radius: 10px;
+}
+
+.mda-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+
+.mda-table th {
+  position: sticky;
+  top: 0;
+  padding: 7px 8px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  color: #fff;
+  background: #1e3a5f;
+}
+
+.mda-table td { padding: 6px 8px; border-top: 1px solid #eef2f7; vertical-align: top; }
+.mda-table tbody tr:nth-child(even) td { background: #f8fafc; }
+.mda-table .mda-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mda-table .mda-rank { width: 1%; color: #94a3b8; text-align: right; }
+.mda-table .mda-wide { min-width: 160px; }
+.mda-table .mda-neg { color: #b42318; }
+.mda-table .mda-pos { color: #15803d; }
+.mda-table .mda-total td { font-weight: 700; background: #eef2f7 !important; border-top: 2px solid #cbd5e1; }
+
+.mda-table-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.mda-csv,
+.mda-link {
+  padding: 5px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e3a5f;
+  background: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mda-csv:hover,
+.mda-link:hover { border-color: #c3321c; color: #9a2614; }
+
+.mda-notes { margin: 10px 0 0; padding-left: 18px; font-size: 12px; color: #7a4b00; }
+.mda-notes li { margin-bottom: 3px; }
+
+.mda-how { margin-top: 10px; font-size: 12px; color: #475569; }
+.mda-how summary { cursor: pointer; font-weight: 600; color: #1e3a5f; }
+.mda-how p { margin: 6px 0; }
+.mda-sql-label { margin-top: 6px; font-weight: 600; }
+
+.mda-how pre,
+.mda-def pre {
+  max-height: 180px;
+  overflow: auto;
+  margin: 4px 0 0;
+  padding: 8px;
+  border-radius: 8px;
+  font: 11px/1.4 Consolas, "Courier New", monospace;
+  white-space: pre-wrap;
+  color: #e2e8f0;
+  background: #0f172a;
+}
+
+.mda-actions { margin-top: 10px; }
+
+.mda-def + .mda-def { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eef2f7; }
+.mda-def-name { font-weight: 700; color: #1e3a5f; }
+.mda-def-src { margin-left: 6px; font-size: 11px; font-weight: 600; color: #64748b; }
+.mda-def p { margin: 4px 0; }
+.mda-def summary { cursor: pointer; font-size: 12px; font-weight: 600; color: #1e3a5f; }
+
+.mda-reports { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+
+.mda-report {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border: 1px solid #e3e8ef;
+  border-left: 3px solid #c3321c;
+  border-radius: 9px;
+  font: inherit;
+  text-align: left;
+  color: #1f2937;
+  background: #fff;
+  cursor: pointer;
+}
+
+.mda-report b { color: #1e3a5f; }
+.mda-report span { font-size: 12px; color: #64748b; }
+.mda-report:hover { background: #fbece9; }
+
+.mda-loading-top { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: #9a2614; }
+.mda-bar { height: 6px; overflow: hidden; border-radius: 999px; background: #fbece9; }
+.mda-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #c3321c, #e0573f); transition: width 0.12s linear; }
+
+.mda-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid #e3e8ef;
+  background: #fff;
+}
+
+.mda-input {
+  flex: 1;
+  min-height: 40px;
+  max-height: 120px;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font: inherit;
+  resize: none;
+  color: #0f172a;
+  background: #fff;
+}
+
+.mda-input:focus { outline: none; border-color: #1e3a5f; box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.15); }
+
+.mda-send {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: #c3321c;
+  cursor: pointer;
+}
+
+.mda-send:hover { background: #9a2614; }
+
+@media (max-width: 700px) {
+  .mda-panel { top: 0; right: 0; width: 100vw; max-width: 100vw; height: 100vh; border-radius: 0; }
+  .mda-launch { top: 14px; right: 14px; }
+}

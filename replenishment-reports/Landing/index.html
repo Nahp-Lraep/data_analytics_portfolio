@@ -1,0 +1,72 @@
+<html>
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ABC Replenishment</title>
+    <link rel="icon" href="assets/logo-mark.png" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="assets/abc-assistant.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-brand">
+          <img class="logo" src="assets/logo.png" alt="ABC" />
+        </div>
+        <div class="hero-text">
+          <div class="eyebrow">ABC Distributing &middot; Reporting</div>
+          <h1>ABC Replenishment</h1>
+          <p class="lede">If you have suggestions or feedback, please reach out to the report owner.</p>
+        </div>
+        <div class="mda-slot" data-mda-slot></div>
+        <div id="today" class="today-card" aria-label="Today's date"></div>
+      </div>
+    </header>
+
+    <div class="layout">
+    <aside class="side">
+      <section id="recent" class="pins recent" aria-label="Recently opened reports"></section>
+    </aside>
+
+    <main class="content">
+      <div class="toolbar">
+        <div class="toolbar-title">
+          <h2>Reports</h2>
+          <span id="report-count" class="count-pill"></span>
+        </div>
+        <div class="search-wrap">
+          <label class="search">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm9 3-4.35-4.35" />
+            </svg>
+            <input id="search" type="search" placeholder="Search reports, topics or filters (e.g. Order Class, Supplier Name)" autocomplete="off"
+              role="combobox" aria-label="Search reports by name, topic or filter" aria-autocomplete="list"
+              aria-expanded="false" aria-controls="search-menu" />
+          </label>
+          <div id="search-menu" class="search-menu" role="listbox" aria-label="Reports" hidden></div>
+        </div>      </div>
+
+      <nav id="cat-chips" class="cat-chips" aria-label="Report categories"></nav>
+
+      <section id="report-grid" class="report-grid" aria-label="All reports"></section>
+    </main>
+    </div>
+
+    <footer class="footer">
+      <span>ABC Distributing</span>
+      <span class="dot" aria-hidden="true">&middot;</span>
+      <span>Internal replenishment reporting in Domo</span>
+    </footer>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.11/dist/domo.js"></script>
+    <script src="demo/sql-wasm.js"></script>
+    <script src="demo/demo-schema.js"></script>
+    <script src="demo/domo-demo.js"></script>
+    <script src="assets/abc-fast.js"></script>
+    <script src="reports.js"></script>
+    <script src="app.js"></script>
+    <script src="assets/abc-assistant.js"></script>
+  </body>
+</html>

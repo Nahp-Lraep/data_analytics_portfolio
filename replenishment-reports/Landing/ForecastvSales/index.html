@@ -1,0 +1,79 @@
+<html>
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <title>Member &amp; Item Forecast vs Sales</title>
+    <link rel="icon" href="../assets/logo-mark.png" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="../assets/abc-excel.css" />
+  </head>
+  <body>
+    <header class="brand-bar">
+      <button id="home" type="button" class="home-btn" title="Back to ABC Replenishment" aria-label="Back to ABC Replenishment home">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M2.5 11 12 2.8 21.5 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M5 11.6 12 5.6l7 6V20a1 1 0 0 1-1 1h-3.5v-5.5h-5V21H6a1 1 0 0 1-1-1z" fill="currentColor" />
+        </svg>
+      </button>
+      <img class="logo" src="../assets/logo.png" alt="ABC" />
+      <div class="title-block">
+        <h1>Member &amp; Item Forecast vs Sales</h1>
+        <div id="asof" class="subtitle"></div>
+      </div>
+      <div id="date-indicators" class="date-indicators"></div>
+      <div class="header-actions">
+        <button id="reset-filters" type="button" class="btn btn-secondary" disabled title="Restore the default filters">
+          <span aria-hidden="true">&#x21BA;</span> Reset filters
+        </button>
+        <button id="export" type="button" class="btn btn-secondary" title="Download the rows in the table as an Excel or CSV file">Export</button>
+      </div>
+    </header>
+
+    <section class="filter-bar">
+      <div id="filters" class="filters"></div>
+    </section>
+
+    <div id="status" class="status">Loading data...</div>
+
+    <main class="table-card">
+      <div class="table-top"><span id="item-count" class="tt-count"></span><span id="row-count" class="tt-count"></span></div>
+      <div class="table-wrap">
+        <table id="grid">
+          <thead></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </main>
+
+    <div id="export-picker" class="ep-backdrop" hidden>
+      <div class="ep-box" role="dialog" aria-modal="true" aria-labelledby="ep-title">
+        <h2 id="ep-title">Export</h2>
+        <p class="ep-lead">Untick any columns you don't need. Fewer columns make a smaller file that downloads faster.</p>
+        <div class="ep-tools">
+          <button type="button" data-ep="all">Select all</button>
+          <button type="button" data-ep="none">Clear</button>
+          <span class="ep-count"></span>
+        </div>
+        <div class="ep-list"></div>
+        <div class="ep-format" role="radiogroup" aria-label="File type">
+          <span class="ep-format-label">File type</span>
+          <label><input type="radio" name="ep-format" value="xlsx" checked><span>Excel (.xlsx)<em>Formatted, with a filter on every column</em></span></label>
+          <label><input type="radio" name="ep-format" value="csv"><span>CSV<em>Plain values, for other tools</em></span></label>
+        </div>
+        <div class="ep-actions">
+          <button type="button" class="ep-cancel" data-ep="cancel">Cancel</button>
+          <button type="button" class="ep-submit" data-ep="submit">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.11/dist/domo.js"></script>
+    <script src="../demo/sql-wasm.js"></script>
+    <script src="../demo/demo-schema.js"></script>
+    <script src="../demo/domo-demo.js"></script>
+    <script src="../assets/abc-fast.js"></script>
+    <script src="../assets/abc-excel.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
