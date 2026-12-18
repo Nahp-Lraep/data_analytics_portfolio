@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vendor Tracking Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="vendor-logo.png" alt="Vendor Co" width="45" height="44" />
+        <h1>Vendor Tracking <span>Report</span></h1>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Report view">
+        <button class="tab is-active" role="tab" aria-selected="true" data-view="condensed">Condensed Report</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="full">Full Report</button>
+      </nav>
+
+      <div id="data-updated" class="data-updated" hidden>
+        <span class="data-updated-label">Data last updated</span>
+        <time id="data-updated-time" class="data-updated-time"></time>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="controls">
+        <section class="filters">
+          <div class="card filter-card">
+            <div class="filter-head">
+              <label class="filter-title" for="pmn-trigger">Parent Member Name</label>
+              <button id="pmn-clear-all" class="link-btn" type="button" hidden>Clear</button>
+            </div>
+
+            <div class="po-select" id="pmn-select">
+              <button id="pmn-trigger" class="po-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                <span id="pmn-trigger-text" class="po-trigger-text">All parent members</span>
+                <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+
+              <div id="pmn-panel" class="po-panel" hidden>
+                <div class="po-search-wrap">
+                  <input id="pmn-search" class="po-search" type="text" placeholder="Search parent member… (Enter selects all that contain it)" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="po-actions">
+                  <button id="pmn-select-all" class="chip-btn" type="button">Select all</button>
+                  <button id="pmn-select-prefix" class="chip-btn chip-btn--accent" type="button" hidden></button>
+                  <button id="pmn-clear" class="chip-btn chip-btn--ghost" type="button">Clear</button>
+                </div>
+                <ul id="pmn-list" class="po-list" role="listbox" aria-multiselectable="true"></ul>
+                <div id="pmn-foot" class="po-foot"></div>
+              </div>
+            </div>
+
+            <div id="pmn-chips" class="po-chips"></div>
+          </div>
+
+          <div class="card filter-card">
+            <div class="filter-head">
+              <label class="filter-title" for="po-trigger">Member PO Number</label>
+              <button id="po-clear-all" class="link-btn" type="button" hidden>Clear</button>
+            </div>
+
+            <div class="po-select" id="po-select">
+              <button id="po-trigger" class="po-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                <span id="po-trigger-text" class="po-trigger-text">All PO numbers</span>
+                <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+
+              <div id="po-panel" class="po-panel" hidden>
+                <div class="po-search-wrap">
+                  <input id="po-search" class="po-search" type="text" placeholder="Search PO number… (Enter selects all that start with it)" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="po-actions">
+                  <button id="po-select-all" class="chip-btn" type="button">Select all</button>
+                  <button id="po-select-prefix" class="chip-btn chip-btn--accent" type="button" hidden></button>
+                  <button id="po-clear" class="chip-btn chip-btn--ghost" type="button">Clear</button>
+                </div>
+                <ul id="po-list" class="po-list" role="listbox" aria-multiselectable="true"></ul>
+                <div id="po-foot" class="po-foot"></div>
+              </div>
+            </div>
+
+            <div id="po-chips" class="po-chips"></div>
+          </div>
+
+          <div class="card filter-card">
+            <div class="filter-head">
+              <label class="filter-title" for="spn-trigger">Supplier Part Number</label>
+              <button id="spn-clear-all" class="link-btn" type="button" hidden>Clear</button>
+            </div>
+
+            <div class="po-select" id="spn-select">
+              <button id="spn-trigger" class="po-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                <span id="spn-trigger-text" class="po-trigger-text">All part numbers</span>
+                <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+
+              <div id="spn-panel" class="po-panel" hidden>
+                <div class="po-search-wrap">
+                  <input id="spn-search" class="po-search" type="text" placeholder="Search part number… (Enter selects all that contain it)" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="po-actions">
+                  <button id="spn-select-all" class="chip-btn" type="button">Select all</button>
+                  <button id="spn-select-prefix" class="chip-btn chip-btn--accent" type="button" hidden></button>
+                  <button id="spn-clear" class="chip-btn chip-btn--ghost" type="button">Clear</button>
+                </div>
+                <ul id="spn-list" class="po-list" role="listbox" aria-multiselectable="true"></ul>
+                <div id="spn-foot" class="po-foot"></div>
+              </div>
+            </div>
+
+            <div id="spn-chips" class="po-chips"></div>
+          </div>
+
+          <aside class="card filter-card legend-card" aria-labelledby="legend-title">
+            <div class="filter-head">
+              <span class="filter-title" id="legend-title">Legend</span>
+            </div>
+
+            <div class="legend-group">
+              <span class="legend-group-title">Milestone</span>
+              <dl class="legend-list">
+                <div class="legend-row"><dt><span class="badge badge--arrived">Arrived</span></dt><dd>Arrived at Port</dd></div>
+                <div class="legend-row"><dt><span class="badge badge--rail">Rail</span></dt><dd>US Rail Transit</dd></div>
+                <div class="legend-row"><dt><span class="badge badge--delivered">Delivered</span></dt><dd>Delivered to Member</dd></div>
+              </dl>
+            </div>
+
+            <div class="legend-group">
+              <span class="legend-group-title">Dates</span>
+              <dl class="legend-list">
+                <div class="legend-row"><dt><span class="legend-key">Tendered</span></dt><dd>Delivery is Scheduled</dd></div>
+                <div class="legend-row"><dt><span class="legend-key">ETA</span></dt><dd>Estimated Time of Arrival</dd></div>
+                <div class="legend-row"><dt><span class="legend-key">ATA</span></dt><dd>Actual Time of Arrival</dd></div>
+              </dl>
+            </div>
+          </aside>
+
+          <div class="kpis is-reserved">
+            <div class="card kpi-card" title="Per line: of the lines with both a Header Requested Ship Date and an ATA date, the share whose ATA is within 14 days of the requested date, before or after. ATA notes such as ABC/ECHO DELIVERY are skipped.">
+              <span id="kpi-1-label" class="kpi-label">On-Time Shipping · Overall</span>
+              <span id="kpi-1-value" class="kpi-value">—</span>
+              <div class="kpi-bar" aria-hidden="true"><span id="kpi-1-bar"></span></div>
+              <span id="kpi-1-sub" class="kpi-sub"></span>
+            </div>
+            <div class="card kpi-card" title="Same rule, limited to the members selected in Parent Member Name">
+              <span id="kpi-2-label" class="kpi-label">On-Time Shipping · Member</span>
+              <span id="kpi-2-value" class="kpi-value">—</span>
+              <div class="kpi-bar" aria-hidden="true"><span id="kpi-2-bar"></span></div>
+              <span id="kpi-2-sub" class="kpi-sub"></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <button id="reset-filters" class="reset-btn" type="button" disabled>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            Reset filters
+          </button>
+          <div class="toolbar-row">
+            <span id="export-msg" class="export-msg" role="status"></span>
+            <button id="export-btn" class="export-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="export-panel" title="Exports the rows matching your current filters">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+              Export Report
+            </button>
+
+            <div id="export-panel" class="export-panel" role="dialog" aria-label="Export report" hidden>
+              <div class="export-section">
+                <span class="filter-title">Filters applied</span>
+                <div id="export-filters" class="export-filters"></div>
+                <p id="export-filters-note" class="export-filters-note"></p>
+              </div>
+
+              <div class="export-section">
+                <span class="filter-title" id="export-format-title">Format</span>
+                <div id="export-format" class="radio-group" role="radiogroup" aria-labelledby="export-format-title">
+                  <label class="radio format-option">
+                    <input type="radio" name="export-format" value="csv" />
+                    <span class="dot" aria-hidden="true"></span>
+                    <svg class="file-icon file-icon--csv" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                      <path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                      <path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                      <text x="11.5" y="17.5" text-anchor="middle" font-size="6.5" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="currentColor">CSV</text>
+                    </svg>
+                    <span>CSV</span>
+                  </label>
+                  <label class="radio format-option is-checked">
+                    <input type="radio" name="export-format" value="xlsx" checked />
+                    <span class="dot" aria-hidden="true"></span>
+                    <svg class="file-icon file-icon--xlsx" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                      <path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                      <path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                      <rect x="7" y="11" width="9" height="7" rx=".5" fill="currentColor" opacity=".15"/>
+                      <path d="M7 11h9v7H7zM7 14.5h9M11.5 11v7" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                    </svg>
+                    <span>Excel (.xlsx)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="export-cols-head">
+                <span class="filter-title">Columns</span>
+                <span id="export-col-count" class="export-col-count"></span>
+              </div>
+              <div class="export-add">
+                <input id="export-col-input" class="po-search" type="text" placeholder="Type column names, separated by commas (e.g. Vessel, Voyage, MBL#)" autocomplete="off" spellcheck="false" aria-describedby="export-add-msg" />
+                <button id="export-col-add" class="chip-btn chip-btn--accent" type="button">Add</button>
+              </div>
+              <div id="export-add-msg" class="export-add-msg" role="status"></div>
+              <div class="po-actions">
+                <button id="export-cols-all" class="chip-btn" type="button">Select all</button>
+                <button id="export-cols-view" class="chip-btn" type="button">Current view</button>
+                <button id="export-cols-clear" class="chip-btn chip-btn--ghost" type="button">Clear</button>
+              </div>
+              <ul id="export-cols" class="po-list" role="listbox" aria-multiselectable="true" aria-label="Columns to export"></ul>
+
+              <div class="export-foot">
+                <span id="export-rows" class="export-rows"></span>
+                <button id="export-cancel" class="chip-btn chip-btn--ghost" type="button">Cancel</button>
+                <button id="export-go" class="chip-btn chip-btn--accent" type="button">Export</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="card table-card">
+        <div class="table-head">
+          <h2 id="table-title">Condensed Vendor Tracking Report</h2>
+          <span id="table-count" class="table-count"></span>
+        </div>
+        <div id="active-filters" class="active-filters" aria-live="polite"></div>
+        <div class="table-scroll" id="table-scroll">
+          <table class="grid" id="grid">
+            <thead id="grid-head"></thead>
+            <tbody id="grid-body"></tbody>
+          </table>
+          <div id="grid-state" class="grid-state">Loading data…</div>
+        </div>
+        <div class="table-foot">
+          <span id="scroll-info" class="scroll-info" role="status"></span>
+          <span id="loaded-info" class="loaded-info"></span>
+        </div>
+      </section>
+    </main>
+
+    <div id="ms-filter" class="col-filter" role="dialog" aria-label="Filter Milestone" hidden>
+      <div class="col-filter-head">Filter Milestone</div>
+      <div class="po-actions">
+        <button id="ms-select-all" class="chip-btn" type="button">Select all</button>
+        <button id="ms-clear" class="chip-btn chip-btn--ghost" type="button">Clear</button>
+      </div>
+      <ul id="ms-list" class="po-list" role="listbox" aria-multiselectable="true"></ul>
+      <div id="ms-note" class="po-foot" role="status"></div>
+    </div>
+
+    <script src="https://unpkg.com/ryuu.js"></script>
+    <script src="demo/sql-wasm.js"></script>
+    <script src="demo/demo-schema.js"></script>
+    <script src="demo/domo-demo.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
