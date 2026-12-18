@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sales &amp; Inventory</title>
+    <link rel="stylesheet" href="../app.css" />
+    <link rel="stylesheet" href="abc-excel.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body class="is-report">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <button type="button" class="topbar__home" id="home" aria-label="Home: all reports" title="Home: all reports (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+        </button>
+        <a class="brand" href="../index.html" aria-label="ABC home">
+          <span class="brand__plate"><img src="../assets/logo.png" alt="ABC" width="188" height="48" /></span>
+        </a>
+        <h1 class="topbar__title report-only" tabindex="-1">Sales &amp; Inventory</h1>
+        <div class="rview__actions report-only">
+          <button type="button" class="btn topbar__btn" id="reset-filters" disabled title="Back to the default view (Order Class: Warehouse)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset filters
+          </button>
+          <button type="button" class="btn btn--primary" id="export" disabled title="Download the rows matching the filters as an Excel or CSV file">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span id="export-label">Export</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="filterbar pol-filters" role="region" aria-label="Report filters">
+      <div id="filters" class="filters"></div>
+      <button type="button" class="filter__clear" id="filters-clear" aria-label="Back to the default filters" title="Back to the default view (Order Class: Warehouse)" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </section>
+
+    <div id="field-notice" class="field-notice" hidden></div>
+
+    <div id="status" class="status" style="display: none"></div>
+
+    <main class="table-card">
+      <div class="table-top"><span id="row-count" class="row-count"></span></div>
+      <div class="table-wrap">
+        <table id="grid">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+
+    <div id="export-picker" class="xp ep-backdrop" hidden>
+      <div class="xp__box ep-box" role="dialog" aria-modal="true" aria-labelledby="ep-title">
+        <header class="xp__head">
+          <div><h2 id="ep-title">Export</h2><p>Sales &amp; Inventory</p></div>
+          <button type="button" class="iconbtn" data-ep="cancel" aria-label="Close export">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+        <div class="xp__body">
+          <div class="ep-filters xp__filters" role="note"></div>
+          <fieldset class="xp__fmt xp__fmt--2">
+            <legend>File type</legend>
+            <label class="xp__fmtopt"><input type="radio" name="ep-format" value="xlsx" checked><span class="xp__fmtname">Excel</span><span class="xp__fmtsub">One tab, a filter on every column, sized to fit, long text wrapped</span></label>
+            <label class="xp__fmtopt"><input type="radio" name="ep-format" value="csv"><span class="xp__fmtname">CSV</span><span class="xp__fmtsub">Plain values for other tools</span></label>
+          </fieldset>
+          <div class="xp__tools">
+            <span class="xp__ttitle">Columns to export</span>
+            <button type="button" class="linkbtn" data-ep="all">Select all</button>
+            <button type="button" class="linkbtn" data-ep="none">Clear</button>
+          </div>
+          <p class="ep-lead">Untick any columns you don't need. Fewer columns make a smaller file that downloads faster.</p>
+          <div class="ep-list"></div>
+        </div>
+        <footer class="xp__foot">
+          <p class="xp__status ep-count" aria-live="polite"></p>
+          <button type="button" class="btn btn--ghost" data-ep="cancel">Cancel</button>
+          <button type="button" class="btn btn--primary ep-submit" data-ep="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.11/dist/domo.js"></script>
+    <script src="../demo/sql-wasm.js"></script>
+    <script src="../demo/demo-schema.js"></script>
+    <script src="../demo/domo-demo.js"></script>
+    <script src="../assets/activity.js"></script>
+    <script src="abc-excel.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

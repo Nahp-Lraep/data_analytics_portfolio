@@ -1,0 +1,54 @@
+
+.ep-format {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ep-format-label {
+  flex-basis: 100%;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted, #64748b);
+}
+
+.ep-format label {
+  flex: 1 1 160px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong, #cbd5e1);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.ep-format label:has(input:checked) {
+  border-color: var(--brand, #c3321c);
+  background: var(--brand-tint, #fbece9);
+}
+
+.ep-format input {
+  margin: 2px 0 0;
+  accent-color: var(--brand, #c3321c);
+}
+
+.ep-format span {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary, #1e3a5f);
+}
+
+.ep-format em {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 11.5px;
+  color: var(--muted, #64748b);
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Surplus Sales History</title>
+    <link rel="stylesheet" href="../app.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body class="is-report">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <button type="button" class="topbar__home" id="home" aria-label="Home: all reports" title="Home: all reports">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+        </button>
+        <a class="topbar__surplus" href="index.html" title="Back to Surplus Recap (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Surplus Recap</span>
+        </a>
+        <a class="brand" href="../index.html" aria-label="ABC home">
+          <span class="brand__plate"><img src="../assets/logo.png" alt="ABC" width="188" height="48" /></span>
+        </a>
+        <h1 class="topbar__title report-only" tabindex="-1">Surplus Sales History</h1>
+      </div>
+    </header>
+
+    <main class="rview">
+
+      <div class="sh-stick">
+        <section class="filterbar" role="region" aria-label="Report filters">
+          <div class="filters sh-filters" id="filters"></div>
+          <button type="button" class="filter__clear" id="clearAll" aria-label="Clear all filters" title="Clear all filters" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </section>
+        <nav class="sh-jump" id="jump" aria-label="Jump to a section"></nav>
+      </div>
+
+      <div class="kpirow" id="rows"></div>
+    </main>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.11/dist/domo.js"></script>
+    <script src="../demo/sql-wasm.js"></script>
+    <script src="../demo/demo-schema.js"></script>
+    <script src="../demo/domo-demo.js"></script>
+    <script src="../assets/activity.js"></script>
+    <script src="../abc-excel.js"></script>
+    <script src="report-tools.js"></script>
+    <script src="history.js"></script>
+  </body>
+</html>

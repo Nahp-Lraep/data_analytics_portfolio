@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Item Details</title>
+    <link rel="stylesheet" href="../app.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body class="is-report">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <button type="button" class="topbar__home" id="home" aria-label="Home: all reports" title="Home: all reports">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+        </button>
+        <a class="brand" href="../index.html" aria-label="ABC home">
+          <span class="brand__plate"><img src="../assets/logo.png" alt="ABC" width="188" height="48" /></span>
+        </a>
+        <h1 class="topbar__title report-only" tabindex="-1">Item Details</h1>
+        <div class="rview__actions report-only">
+          <button type="button" class="btn topbar__btn" id="reset-filters" disabled title="Back to the default view (Business Unit: Automotive, no item picked)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset filters
+          </button>
+          <button type="button" class="btn btn--primary" id="export" disabled title="Pick an item first, then download its details as Excel or CSV">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Export
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="export-box" class="xp ep-backdrop" hidden>
+      <div class="xp__box" role="dialog" aria-modal="true" aria-labelledby="xp-title">
+        <header class="xp__head">
+          <div><h2 id="xp-title">Export</h2><p id="xp-sub">Item Details</p></div>
+          <button type="button" class="iconbtn" data-xp="cancel" aria-label="Close export">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+        <div class="xp__body">
+          <div class="xp__filters is-on" role="note" id="xp-filters"></div>
+          <fieldset class="xp__fmt xp__fmt--2">
+            <legend>File type</legend>
+            <label class="xp__fmtopt"><input type="radio" name="ep-format" value="xlsx" checked><span class="xp__fmtname">Excel</span><span class="xp__fmtsub">A tab per part, named in full words. A filter on every column, sized to fit, with the sales chart</span></label>
+            <label class="xp__fmtopt"><input type="radio" name="ep-format" value="csv"><span class="xp__fmtname">CSV</span><span class="xp__fmtsub">Plain values for other tools; a .zip with one file per part</span></label>
+          </fieldset>
+          <div class="xp__tools">
+            <span class="xp__ttitle">What to include</span>
+            <button type="button" class="linkbtn" data-xp="all">Select all</button>
+            <button type="button" class="linkbtn" data-xp="none">Clear</button>
+          </div>
+          <div class="xp__list" id="xp-list"></div>
+        </div>
+        <footer class="xp__foot">
+          <p class="xp__status" id="xp-status" aria-live="polite"></p>
+          <button type="button" class="btn btn--ghost" data-xp="cancel">Cancel</button>
+          <button type="button" class="btn btn--primary" data-xp="download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <main class="rview idt">
+      <section class="filterbar idt-filters" aria-label="Report filters">
+        <div class="filter idt-field">
+          <span class="filter__label" id="bu-label">Business Unit</span>
+          <div class="msel" id="bu-picker">
+            <button type="button" class="msel__btn" id="bu-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="bu-label bu-val" disabled>
+              <span class="msel__val" id="bu-val">Loading…</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="msel__panel" id="bu-panel" hidden>
+              <input type="search" class="msel__search" id="bu-search" placeholder="Search" aria-label="Search Business Unit" autocomplete="off" />
+              <div class="msel__acts">
+                <button type="button" data-act="all">Select all</button>
+                <button type="button" data-act="contains" hidden></button>
+                <button type="button" data-act="clear">Clear all</button>
+                <button type="button" data-act="apply" class="msel__apply">Apply</button>
+              </div>
+              <div class="msel__list" id="bu-list" role="group" aria-label="Business Unit values"></div>
+            </div>
+          </div>
+        </div>
+        <div class="filter idt-field">
+          <span class="filter__label" id="prog-label">Program Name</span>
+          <div class="msel" id="prog-picker">
+            <button type="button" class="msel__btn" id="prog-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="prog-label prog-val" disabled>
+              <span class="msel__val" id="prog-val">Loading…</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="msel__panel" id="prog-panel" hidden>
+              <input type="search" class="msel__search" id="prog-search" placeholder="Search" aria-label="Search Program Name" autocomplete="off" />
+              <div class="msel__acts">
+                <button type="button" data-act="all">Select all</button>
+                <button type="button" data-act="contains" hidden></button>
+                <button type="button" data-act="clear">Clear all</button>
+                <button type="button" data-act="apply" class="msel__apply">Apply</button>
+              </div>
+              <div class="msel__list" id="prog-list" role="group" aria-label="Program Name values"></div>
+            </div>
+          </div>
+        </div>
+        <div class="filter idt-field idt-field--wide">
+          <span class="filter__label" id="item-label">ABC Item Number <span class="idt-plus">+</span> Item Description</span>
+          <div class="msel idt-item" id="item-picker">
+            <button type="button" class="msel__btn" id="item-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="item-label item-val" disabled>
+              <span class="msel__val" id="item-val">Loading items…</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="msel__panel idt-item__panel" id="item-panel" hidden>
+              <p class="idt-item__how">Each item is its <b>ABC Item Number</b> and <b>Item Description</b> together, in columns by <b>Replenishment Status</b>. Search by number or description.</p>
+              <input type="search" class="msel__search" id="item-search" placeholder="Type an item number or part of the description" aria-label="Search ABC Item Number or Item Description" autocomplete="off" />
+              <div class="msel__acts">
+                <button type="button" data-act="clear">Clear item</button>
+                <button type="button" data-act="apply" class="msel__apply">Apply</button>
+              </div>
+              <div class="msel__list idt-statuscols" id="item-list" role="radiogroup" aria-label="ABC items by Replenishment Status"></div>
+              <p class="msel__more" id="item-more" hidden></p>
+            </div>
+          </div>
+        </div>
+        <div class="filter idt-field">
+          <span class="filter__label" id="upc-label">UPC</span>
+          <div class="msel idt-pick" id="upc-picker"></div>
+        </div>
+        <div class="filter idt-field" id="part-field" hidden>
+          <span class="filter__label" id="part-label">Supplier Part Number</span>
+          <div class="msel idt-pick" id="part-picker"></div>
+        </div>
+        <button type="button" id="clear-btn" class="filter__clear" aria-label="Clear the item" title="Clear the item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </section>
+
+      <div id="message" class="message">Loading…</div>
+
+      <div id="detail" hidden>
+        <section class="kpicard item-head">
+          <div class="item-title">
+            <div class="item-number" id="h-number"></div>
+            <h2 id="h-desc"></h2>
+            <div class="badges"><span id="h-badges"></span><span id="h-last" class="last-invoice"></span></div>
+          </div>
+          <dl class="smart-text">
+            <div><dt>Business Unit</dt><dd id="st-bu"></dd></div>
+            <div><dt>Program Name</dt><dd id="st-program"></dd></div>
+            <div><dt>Brand Name</dt><dd id="st-brand"></dd></div>
+            <div id="st-part-box" hidden><dt>Supplier Part Number</dt><dd id="st-part"></dd></div>
+          </dl>
+          <div class="idt-multiprog" id="multibu" role="note" hidden></div>
+          <div class="idt-multiprog" id="multiprog" role="note" hidden></div>
+        </section>
+
+        <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+
+        <nav class="idt-jump" id="idt-jump" aria-label="Sections">
+          <span>Jump to</span>
+          <a href="#sec-sales" data-n="1">Sales &amp; Trend</a>
+          <a href="#sec-members" data-n="1" class="idt-jump__sub">Members &amp; Stores</a>
+          <a href="#sec-supply" data-n="2">Pricing, Inventory, &amp; Ordering</a>
+          <a href="#sec-profile" data-n="3">Item Profile</a>
+        </nav>
+
+        <section class="idt-sec" id="sec-sales" aria-labelledby="sec-sales-h">
+          <h2 class="idt-sec__title" id="sec-sales-h"><span>1</span>Sales &amp; trend</h2>
+          <article class="idt-card">
+            <h3>Sales by Order Class</h3>
+            <p class="sub" id="sales-sub"></p>
+            <div class="table-scroll"><table class="data" id="sales-table"></table></div>
+          </article>
+          <div class="idt-grid idt-grid--pair">
+            <article class="idt-card">
+              <h3>Monthly Invoiced Sales</h3>
+              <p class="sub">Last 24 months, Warehouse vs Direct</p>
+              <ul class="chart__legend">
+                <li><span class="chart__key chart__key--bar sw-wh"></span>Warehouse</li>
+                <li><span class="chart__key chart__key--bar sw-ds"></span>Direct</li>
+              </ul>
+              <div class="chart__plot chart" id="chart"></div>
+            </article>
+            <article class="idt-card idt-card--members" id="sec-members" aria-labelledby="sec-members-h">
+              <h3 id="sec-members-h">Members / Stores</h3>
+              <p class="sub">Last 52 weeks. Store count is the member's total stores, not stores that bought.</p>
+              <label class="toggle"><input type="checkbox" id="show-nonbuyers" /> Show members not buying this item</label>
+              <div class="table-scroll tall"><table class="data" id="members-table"></table></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="idt-sec" id="sec-supply" aria-labelledby="sec-supply-h">
+          <h2 class="idt-sec__title" id="sec-supply-h"><span>2</span>Pricing, Inventory, &amp; Ordering</h2>
+          <div class="idt-attrs idt-attrs--supply" id="attr-supply"></div>
+        </section>
+
+        <section class="idt-sec" id="sec-profile" aria-labelledby="sec-profile-h">
+          <h2 class="idt-sec__title" id="sec-profile-h"><span>3</span>Item profile</h2>
+          <div class="idt-attrs idt-attrs--profile" id="attr-profile"></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="tooltip" class="chart__tip idt-tip" hidden></div>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.11/dist/domo.js"></script>
+    <script src="../demo/sql-wasm.js"></script>
+    <script src="../demo/demo-schema.js"></script>
+    <script src="../demo/domo-demo.js"></script>
+    <script src="../assets/activity.js"></script>
+    <script src="../abc-excel.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

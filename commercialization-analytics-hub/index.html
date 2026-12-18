@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commercialization Analytics</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="guide.css" />
+    <link rel="stylesheet" href="eoy.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <button type="button" class="topbar__home report-only" id="rviewBack" aria-label="Home: all reports" title="Home: all reports (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+        </button>
+        <a class="brand" href="#" aria-label="ABC home">
+          <span class="brand__plate"><img src="assets/logo.png" alt="ABC" width="188" height="48" /></span>
+        </a>
+        <h1 class="topbar__title report-only" id="rviewTitle" tabindex="-1"></h1>
+        <div class="topbar__meta" id="today"></div>
+        <div class="layouttoggle" id="layoutToggle" role="group" aria-label="App version" hidden>
+          <button type="button" data-layout="desktop" aria-pressed="true" title="Desktop version: all reports">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Desktop
+          </button>
+          <button type="button" data-layout="mobile" aria-pressed="false" title="Mobile version: what phones and tablets see">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Mobile
+          </button>
+        </div>
+        <div class="rview__actions report-only">
+          <div class="topbar__year" id="calYearWrap" hidden>
+            <span class="topbar__year-lbl" id="calYearLbl">Year</span>
+            <div class="msel msel--year" id="calYearBox">
+              <button type="button" class="msel__btn" id="calYearBtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="calYearLbl calYearVal">
+                <span class="msel__val" id="calYearVal">All years</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="msel__panel" id="calYearPanel" hidden>
+                <div class="msel__acts">
+                  <button type="button" data-yact="all">Show all years</button>
+                  <button type="button" data-yact="apply" class="msel__apply">Apply</button>
+                </div>
+                <div class="msel__list" id="calYearList" role="radiogroup" aria-label="Year"></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn topbar__btn" id="filtersReset" disabled title="Set all filters back to All">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset filters
+          </button>
+          <button type="button" class="btn btn--primary" id="reportExport" title="Download this report's data as an Excel workbook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Export
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__grid"></span>
+        <span class="hero__glow hero__glow--red"></span>
+        <span class="hero__glow hero__glow--sky"></span>
+        <svg class="hero__wave" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c3e3eb" stop-opacity=".22" />
+              <stop offset="1" stop-color="#c3e3eb" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path class="hero__wave-area" d="M0 170 C120 160 180 120 300 130 S480 175 600 140 S800 60 920 85 S1120 120 1240 60 S1380 30 1440 20 V220 H0 Z" fill="url(#waveFill)" />
+          <path class="hero__wave-line" d="M0 170 C120 160 180 120 300 130 S480 175 600 140 S800 60 920 85 S1120 120 1240 60 S1380 30 1440 20" />
+        </svg>
+      </div>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="hero__eyebrow"><span aria-hidden="true"></span>ABC analytics</p>
+          <h1>Commercialization <span class="accent">Reports</span></h1>
+          <p class="hero__lead">Sales, budget, supplier, order and inventory reports in one place.</p>
+          <ul class="hero__stats" id="heroStats"></ul>
+        </div>
+        <section class="recent" aria-labelledby="recentTitle">
+          <div class="recent__head">
+            <h2 class="recent__title" id="recentTitle">Recently viewed</h2>
+            <button type="button" class="recent__clear" id="recentClear">Clear</button>
+          </div>
+          <div class="recent__list" id="recentList"></div>
+        </section>
+      </div>
+    </section>
+
+    <main class="main">
+      <div class="toolbar" role="region" aria-label="Filter reports">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="Search reports (-word to exclude)" aria-label="Search reports" title="All words must match. Start a word with - to exclude it." autocomplete="off" />
+        </div>
+        <div class="chips" id="chips" role="tablist" aria-label="Report categories"></div>
+        <button type="button" class="eoybtn" id="eoyOpen" hidden title="Year-End Report: drag report tiles into a document, this year next to last year">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          <span class="eoybtn__text"><span class="eoybtn__kicker">Year-End Report</span>Build a report</span>
+          <span class="eoybtn__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+        <div class="viewtoggle" role="group" aria-label="Layout">
+          <button type="button" data-view="grid" class="is-active" aria-pressed="true" title="Grid view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+          <button type="button" data-view="list" aria-pressed="false" title="List view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="statusbar">
+        <p class="resultcount" id="resultCount" aria-live="polite"></p>
+        <p class="keyhint">
+          <kbd>1</kbd>–<kbd id="lastKey">13</kbd> open a report
+          <span class="keyhint__sep"></span><kbd>P</kbd> pin
+          <span class="keyhint__sep"></span><kbd>C</kbd> copy
+          <span class="keyhint__sep"></span><kbd>/</kbd> search
+          <span class="keyhint__sep"></span><kbd>?</kbd> guide
+        </p>
+      </div>
+      <div class="mobile-note" id="mobileNote" role="note" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <p><strong>You're on the mobile version, which shows the Executive Report only.</strong> To see all the other reports, open this app on a desktop computer.</p>
+      </div>
+      <div class="sample-note" id="sampleNote" hidden>
+        Sample content: edit <code>app.js</code>
+      </div>
+
+      <section class="grid" id="grid" aria-label="Reports"></section>
+      <div class="empty" id="empty" hidden>
+        <img src="assets/logo-mark.png" alt="" width="46" height="46" />
+        <p>No matches</p>
+        <button type="button" class="btn btn--ghost" id="clearSearch">Clear</button>
+      </div>
+    </main>
+
+    <main class="rview" id="rview" hidden>
+      <div class="sample-note rview__error" id="rviewError" role="alert" hidden></div>
+      <div class="pairbar" id="pairBar" hidden></div>
+      <div class="filterbar" role="region" aria-label="Report filters">
+        <div class="filters" id="filters"></div>
+        <button type="button" class="filter__clear" id="filtersClearAll" aria-label="Clear all filters" title="Clear all filters" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="daterange" id="dateRange" role="group" aria-labelledby="drTitle" hidden>
+          <div class="daterange__head">
+            <span class="filter__label" id="drTitle">Date range</span>
+            <span class="daterange__status" id="drStatus" aria-live="polite"></span>
+          </div>
+          <div class="daterange__row">
+            <div class="daterange__presets" role="group" aria-label="Quick date ranges">
+              <button type="button" data-dr="ytd">Year to date</button>
+              <button type="button" data-dr="mtd">This month</button>
+              <button type="button" data-dr="lastMonth">Last month</button>
+              <button type="button" data-dr="lastQuarter">Last quarter</button>
+              <button type="button" data-dr="last12">Last 12 months</button>
+              <button type="button" data-dr="lastYear">Last year</button>
+            </div>
+            <div class="daterange__custom">
+              <div class="daterange__date"><span id="drFromLbl">From</span>
+                <button type="button" class="drpick" id="drFrom" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="drFromLbl drFrom">
+                  <span class="drpick__val"></span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                </button>
+              </div>
+              <span class="daterange__to" aria-hidden="true">to</span>
+              <div class="daterange__date"><span id="drToLbl">To</span>
+                <button type="button" class="drpick" id="drTo" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="drToLbl drTo">
+                  <span class="drpick__val"></span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                </button>
+              </div>
+              <button type="button" class="daterange__apply" id="drApply">Apply</button>
+              <button type="button" class="daterange__reset" id="drReset" title="Back to each part's own period">Default dates</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kpirow" id="kpiRow"></div>
+    </main>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" tabindex="-1" id="dialog">
+        <div class="dialog__head">
+          <span class="brand__plate brand__plate--sm"><img src="assets/logo.png" alt="ABC" width="188" height="48" /></span>
+          <button type="button" class="iconbtn" id="dlgClose" aria-label="Close report">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="dialog__body" id="dlgBody"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.11/dist/domo.js"></script>
+    <script src="demo/sql-wasm.js"></script>
+    <script src="demo/demo-schema.js"></script>
+    <script src="demo/domo-demo.js"></script>
+    <script src="assets/activity.js" data-home></script>
+    <script src="abc-excel.js"></script>
+    <script src="guide.js"></script>
+    <script src="eoy.js"></script>
+    <script src="Surplus/reports.js"></script>
+    <script src="dataset-updated.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

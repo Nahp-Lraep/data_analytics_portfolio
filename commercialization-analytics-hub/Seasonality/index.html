@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Business Unit Month-to-Month</title>
+    <link rel="stylesheet" href="../app.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body class="is-report">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <button type="button" class="topbar__home" id="home" aria-label="Home: all reports" title="Home: all reports">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+        </button>
+        <a class="brand" href="../index.html" aria-label="ABC home">
+          <span class="brand__plate"><img src="../assets/logo.png" alt="ABC" width="188" height="48" /></span>
+        </a>
+        <h1 class="topbar__title report-only" tabindex="-1">Business Unit Month-to-Month</h1>
+        <div class="rview__actions report-only">
+          <button type="button" id="reset-filters" class="btn topbar__btn" title="Program, Member Name, ABC Item ID, Date and View back to their defaults">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset filters
+          </button>
+          <div id="export-menu" class="bum-export">
+            <button type="button" id="export-toggle" class="btn btn--primary" aria-haspopup="true" aria-expanded="false" aria-controls="export-panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span>Export</span>
+              <span id="export-badge" class="bum-export__badge" hidden></span>
+            </button>
+            <div id="export-panel" class="bum-panel bum-export__panel" hidden>
+              <div class="bum-export__head"><h2>Export</h2><p>Business Unit Month-to-Month</p></div>
+              <div class="bum-export__body">
+                <p id="export-program-alert" class="bum-export__alert" hidden></p>
+                <fieldset class="bum-export__set">
+                  <legend>Table</legend>
+                  <label class="bum-export__opt">
+                    <input type="radio" name="export-table" value="table-container" checked />
+                    <span data-table-title="table-container">Units by Month</span>
+                  </label>
+                  <label class="bum-export__opt">
+                    <input type="radio" name="export-table" value="items-container" />
+                    <span><span data-table-title="items-container">Units by Month by Item</span> <small id="export-items-hint">(show the table to export it)</small></span>
+                  </label>
+                  <label class="bum-export__opt">
+                    <input type="radio" name="export-table" value="members-container" />
+                    <span><span data-table-title="members-container">Units by Month by Member</span> <small id="export-members-hint">(show the table to export it)</small></span>
+                  </label>
+                  <label class="bum-export__opt">
+                    <input type="radio" name="export-table" value="all" />
+                    <span>All tables</span>
+                  </label>
+                </fieldset>
+                <fieldset class="bum-export__set bum-export__set--2">
+                  <legend>File type</legend>
+                  <label class="bum-export__opt">
+                    <input type="radio" name="export-format" value="xlsx" checked />
+                    <span>Excel <small>The report's colors, a filter on every column, sized to fit</small></span>
+                  </label>
+                  <label class="bum-export__opt">
+                    <input type="radio" name="export-format" value="csv" />
+                    <span>CSV <small>Plain values for other tools</small></span>
+                  </label>
+                </fieldset>
+                <div id="export-filters" class="bum-export__filters" aria-live="polite"></div>
+              </div>
+              <div class="bum-export__foot">
+                <span id="export-status" class="bum-note" role="status" aria-live="polite"></span>
+                <button type="button" id="export-download" class="btn btn--primary">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="rview bum">
+      <section class="filterbar bum-filters" role="region" aria-label="Report filters">
+        <div class="filter bum-filter bum-filter--program">
+          <span id="program-filter-title" class="filter__label">Program Name</span>
+          <p id="program-message" class="bum-filters__msg">Loading programs…</p>
+          <div id="program-filter" class="bum-dd" hidden>
+            <button type="button" id="program-filter-toggle" class="msel__btn bum-dd__btn" aria-haspopup="true" aria-expanded="false" aria-controls="program-filter-panel" aria-describedby="program-filter-title">
+              <span id="program-filter-summary" class="msel__val">All programs</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="program-filter-panel" class="bum-panel bum-dd__panel" hidden>
+              <label for="program-search" class="visually-hidden">Search Program Name</label>
+              <input type="search" id="program-search" class="msel__search" autocomplete="off" spellcheck="false" placeholder="Search programs · Enter selects only matches" />
+              <p id="program-search-result" class="bum-note bum-dd__result" role="status" aria-live="polite"></p>
+              <div class="bum-dd__acts">
+                <button type="button" id="program-select-all" class="linkbtn">Select all</button>
+                <button type="button" id="program-only-matches" class="linkbtn" hidden>Only matches</button>
+                <button type="button" id="program-clear-all" class="linkbtn bum-dd__clear">Clear</button>
+              </div>
+              <div id="program-options" class="bum-dd__list" role="group" aria-label="Program names"></div>
+              <div class="bum-dd__foot">
+                <span id="program-draft-summary" class="bum-note" aria-live="polite"></span>
+                <button type="button" id="program-apply" class="bum-apply">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="filter bum-filter bum-filter--member">
+          <span id="member-filter-title" class="filter__label">Member Name</span>
+          <p id="member-message" class="bum-filters__msg" hidden></p>
+          <div id="member-filter" class="bum-dd">
+            <button type="button" id="member-filter-toggle" class="msel__btn bum-dd__btn" aria-haspopup="true" aria-expanded="false" aria-controls="member-filter-panel" aria-describedby="member-filter-title">
+              <span id="member-filter-summary" class="msel__val">All members</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="member-filter-panel" class="bum-panel bum-dd__panel" hidden>
+              <label for="member-search" class="visually-hidden">Search Member Name</label>
+              <input type="search" id="member-search" class="msel__search" autocomplete="off" spellcheck="false" placeholder="Search members · Enter selects only matches" />
+              <p id="member-search-result" class="bum-note bum-dd__result" role="status" aria-live="polite"></p>
+              <div class="bum-dd__acts">
+                <button type="button" id="member-select-all" class="linkbtn">Select all</button>
+                <button type="button" id="member-only-matches" class="linkbtn" hidden>Only matches</button>
+                <button type="button" id="member-clear-all" class="linkbtn bum-dd__clear">Clear</button>
+              </div>
+              <div id="member-options" class="bum-dd__list" role="group" aria-label="Member names"></div>
+              <div class="bum-dd__foot">
+                <span id="member-draft-summary" class="bum-note" aria-live="polite"></span>
+                <button type="button" id="member-apply" class="bum-apply">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <form id="date-filter" class="filter bum-filter bum-filter--dates" aria-label="Filter by date">
+          <span class="filter__label">Date Range</span>
+          <div class="bum-dates">
+            <label class="bum-date"><span class="visually-hidden">From</span><input type="date" id="date-start" required /></label>
+            <span class="bum-dates__to" aria-hidden="true">to</span>
+            <label class="bum-date"><span class="visually-hidden">To</span><input type="date" id="date-end" required /></label>
+            <button type="button" id="date-reset" class="bum-chipbtn" title="Back to the last 365 days">Last 365 days</button>
+          </div>
+        </form>
+        <fieldset class="filter bum-filter bum-toggle">
+          <legend class="filter__label">Measure</legend>
+          <div class="bum-seg">
+            <label><input type="radio" name="measure" value="units" checked /><span>Units</span></label>
+            <label><input type="radio" name="measure" value="dollars" /><span>Sales $</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="filter bum-filter bum-toggle">
+          <legend class="filter__label">Brands</legend>
+          <div class="bum-seg">
+            <label><input type="radio" name="brand-scope" value="all" checked /><span>All brands</span></label>
+            <label><input type="radio" name="brand-scope" value="private" /><span>Private brands</span></label>
+          </div>
+        </fieldset>
+        <p id="view-status" class="bum-filters__msg bum-filters__wide" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <nav class="kpicard bum-units" aria-labelledby="unit-tabs-title">
+        <div class="bum-units__head">
+          <h2 id="report-title" class="kpicard__title">Sporting Goods Month-by-Month Performance</h2>
+          <p id="filter-status" class="kpicard__period" role="status" aria-live="polite"></p>
+          <p class="kpicard__period bum-datanote"><strong>Note:</strong> Data reflects member shipments only.</p>
+        </div>
+        <h2 id="unit-tabs-title" class="visually-hidden">Business Units</h2>
+        <div id="unit-options" class="bum-tabs" role="radiogroup" aria-label="Choose a business unit">
+          <p class="filter-message">Loading business units…</p>
+        </div>
+      </nav>
+
+      <section class="kpicard bum-card" aria-labelledby="units-title">
+        <div class="bum-card__head">
+          <h2 id="units-title" class="kpicard__title">Units by Month</h2>
+          <p class="kpicard__period">Every program in the business unit (the Program Name filter applies to the item table below; the Member Name filter applies here).</p>
+        </div>
+        <p class="bum-heatnote">
+          <span class="heat-legend-bar bum-heatnote__bar" aria-hidden="true"></span>
+          <span>Each row is colored on its own scale, from that row's <strong class="note-low">▼ lowest month</strong> in red to its <strong class="note-high">▲ highest month</strong> in green. Compare colors across a row, not down a column.</span>
+        </p>
+        <div id="table-container" class="table-container dtable-wrap">
+          <p class="filter-message">Loading units…</p>
+        </div>
+      </section>
+
+      <section id="items-section" class="kpicard bum-card bum-card--collapsed" aria-labelledby="items-title">
+        <div class="bum-card__head bum-card__head--split">
+          <div>
+            <h2 id="items-title" class="kpicard__title">Units by Month by Item</h2>
+            <p id="items-scope" class="kpicard__period"></p>
+          </div>
+          <div class="bum-card__tools">
+          <div id="item-filter" class="bum-dd bum-dd--item" hidden>
+            <span class="bum-dd__label" id="item-filter-label">ABC Item ID</span>
+            <button type="button" id="item-filter-toggle" class="msel__btn bum-dd__btn" aria-haspopup="true" aria-expanded="false" aria-controls="item-filter-panel" aria-describedby="item-filter-label">
+              <span id="item-filter-summary" class="msel__val">All items</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="item-filter-panel" class="bum-panel bum-dd__panel" hidden>
+              <label for="item-search" class="visually-hidden">Search ABC Item ID or Item Description</label>
+              <input type="search" id="item-search" class="msel__search" autocomplete="off" spellcheck="false" placeholder="ID or description · Enter selects only matches" />
+              <p id="item-search-result" class="bum-note bum-dd__result" role="status" aria-live="polite"></p>
+              <div class="bum-dd__acts">
+                <button type="button" id="item-select-all" class="linkbtn">Select all</button>
+                <button type="button" id="item-only-matches" class="linkbtn" hidden>Only matches</button>
+                <button type="button" id="item-clear-all" class="linkbtn bum-dd__clear">Clear all</button>
+              </div>
+              <div id="item-filter-options" class="bum-dd__list" role="group" aria-label="ABC Item IDs"></div>
+              <div class="bum-dd__foot">
+                <span id="item-draft-summary" class="bum-note" aria-live="polite"></span>
+                <button type="button" id="item-apply" class="bum-apply">Apply</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="items-toggle" class="btn btn--ghost bum-collapse__btn" aria-expanded="false" aria-controls="items-body">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span id="items-toggle-text">Show table</span>
+          </button>
+          </div>
+        </div>
+        <div id="items-body" class="bum-collapse__body" hidden>
+          <p class="bum-heatnote">
+            <span class="heat-legend-bar bum-heatnote__bar" aria-hidden="true"></span>
+            <span>Each row is colored on its own scale, from that item's <strong class="note-low">▼ lowest month</strong> in red to its <strong class="note-high">▲ highest month</strong> in green.</span>
+          </p>
+          <div id="items-container" class="table-container dtable-wrap">
+            <p class="filter-message">Loading item units…</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="members-section" class="kpicard bum-card bum-card--collapsed" aria-labelledby="members-title">
+        <div class="bum-card__head bum-card__head--split">
+          <div>
+            <h2 id="members-title" class="kpicard__title">Units by Month by Member</h2>
+            <p class="kpicard__period">Members (Parent Member Name) in the business unit. The Member Name filter applies; the Program Name filter does not. Hidden until opened, so the report loads faster.</p>
+          </div>
+          <button type="button" id="members-toggle" class="btn btn--ghost bum-collapse__btn" aria-expanded="false" aria-controls="members-body">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span id="members-toggle-text">Show table</span>
+          </button>
+        </div>
+        <div id="members-body" class="bum-collapse__body" hidden>
+          <p class="bum-heatnote">
+            <span class="heat-legend-bar bum-heatnote__bar" aria-hidden="true"></span>
+            <span>Each row is colored on its own scale, from that member's <strong class="note-low">▼ lowest month</strong> in red to its <strong class="note-high">▲ highest month</strong> in green.</span>
+          </p>
+          <div id="members-container" class="table-container dtable-wrap">
+            <p class="filter-message">Loading members…</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.9/dist/domo.js"></script>
+    <script src="../demo/sql-wasm.js"></script>
+    <script src="../demo/demo-schema.js"></script>
+    <script src="../demo/domo-demo.js"></script>
+    <script src="../assets/activity.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

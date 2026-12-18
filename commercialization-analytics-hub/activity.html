@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Activity Log</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="activity.css" />
+  </head>
+  <body class="is-report alog-page">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="topbar__home" href="index.html" aria-label="Back to the reports" title="Back to the reports">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+        </a>
+        <span class="brand"><span class="brand__plate"><img src="assets/logo.png" alt="ABC" width="188" height="48" /></span></span>
+        <h1 class="topbar__title">Activity log</h1>
+        <div class="rview__actions alog-actions">
+          <span class="alog-updated" id="alogUpdated" aria-live="polite"></span>
+          <button type="button" class="btn alog-tbtn" id="alogRefresh" title="Load the latest entries">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Refresh
+          </button>
+          <button type="button" class="btn alog-tbtn" id="alogPdf" title="Print or save this page as a PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>PDF
+          </button>
+          <button type="button" class="btn btn--primary" id="alogExcel" title="Download the tables as an Excel workbook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Excel
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="alog">
+      <div class="filterbar alog-filterbar" role="region" aria-label="Activity filters">
+        <label class="filter"><span class="filter__label">Period</span><select class="alog-select" id="fPeriod"></select></label>
+        <label class="filter"><span class="filter__label">Person</span><select class="alog-select" id="fPerson"><option value="">All people</option></select></label>
+        <label class="filter"><span class="filter__label">Report</span><select class="alog-select" id="fReport"><option value="">All reports</option></select></label>
+      </div>
+      <div class="sample-note alog-error" id="alogError" role="alert" hidden></div>
+      <div class="alog__grid" id="alogGrid">
+        <div class="alog__left" id="alogLeft"><p class="alog-loading">Loading the activity log…</p></div>
+        <aside class="alog__right" id="alogRight" aria-label="Summary charts"></aside>
+      </div>
+    </main>
+    <div class="alog-tip" id="alogTip" role="tooltip" hidden></div>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.11/dist/domo.js"></script>
+    <script src="demo/sql-wasm.js"></script>
+    <script src="demo/demo-schema.js"></script>
+    <script src="demo/domo-demo.js"></script>
+    <script src="abc-excel.js"></script>
+    <script src="activity-log.js"></script>
+  </body>
+</html>
