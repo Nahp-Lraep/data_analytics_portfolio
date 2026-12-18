@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PartnerCo Sales Gaps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="app.css" />
+    <script src="viewmode.js" data-report></script>
+    <script src="fullscreen.js"></script>
+    <script src="membernames.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <a class="home-btn" id="home-btn" href="#" title="Home – POS Reports" aria-label="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h5v-6h4v6h5V10" /></svg>
+        </a>
+        <img class="brand__logo" src="assets/logo-full.png" alt="ABC" width="188" height="48" />
+      </div>
+      <div class="topbar__actions">
+        <div class="data-dates">
+          <span class="as-of" id="as-of" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+            <span>Results thru <strong id="as-of-date"></strong></span>
+          </span>
+          <span class="as-of" id="period-range" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" /><path d="M8 8l-4 4 4 4" /><path d="M16 8l4 4-4 4" /></svg>
+            <span>Date range: <strong id="period-range-text"></strong></span>
+          </span>
+        </div>
+        <span class="sample-badge" id="sample-badge" hidden>Sample data</span>
+      </div>
+    </header>
+
+    <section class="titlebar">
+      <div class="titlebar__inner">
+        <h1 class="titlebar__title">PartnerCo Sales Gaps</h1>
+        <p class="titlebar__desc">
+          This table highlights PartnerCo items that members do not buy through PartnerCo and do not currently sell in stores.
+        </p>
+        <div class="titlebar__actions">
+          <button type="button" class="hdr-btn" id="clear-all" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z" /><path d="M16 16l5 5M21 16l-5 5" /></svg>
+            Clear all
+          </button>
+          <button type="button" class="hdr-btn hdr-btn--primary" id="export-csv" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 20h14" /></svg>
+            Export
+          </button>
+        </div>
+      </div>
+      <div class="titlebar__stripe" aria-hidden="true"></div>
+    </section>
+
+    <section class="filterbar" aria-label="Filters">
+      <div class="filterbar__filters" id="filters"></div>
+    </section>
+
+    <main class="content">
+      <section class="table-card" id="table-slot" aria-label="PartnerCo items members don’t buy or sell"></section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://unpkg.com/ryuu.js@6.0.9/dist/domo.js"></script>
+    <script src="../demo/sql-wasm.js"></script>
+    <script src="../demo/demo-schema.js"></script>
+    <script src="../demo/domo-demo.js"></script>
+    <script src="activity.js"></script>
+    <script src="loadbar.js"></script>
+    <script src="export.js"></script>
+    <script src="app.js"></script>
+    <script src="table.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Warehouse Reports &amp; Analytics App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home">
+        <img src="assets/logo.png" alt="Company logo" class="brand-logo" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">Warehouse Reports &amp; Analytics</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <a href="#reports" class="active">Reports</a>
+        <a href="#user-guide">User Guide</a>
+      </nav>
+    </header>
+
+    <main id="landing">
+      <section id="home" class="hero">
+        <div class="hero-photo" aria-hidden="true"></div>
+        <div class="hero-stripes" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1>Warehouse Reports<br />&amp; Analytics</h1>
+          <span class="accent-bar hero-bar" aria-hidden="true"></span>
+          <p class="lede">For the best experience, please use a laptop.</p>
+          <a href="#user-guide" class="btn-primary">
+            User Guide
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section id="reports" class="cards" aria-label="Reports">
+        <a class="card card-link" href="#warehouse-orders-overview">
+          <div class="card-top">
+            <span class="card-icon red">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="20" height="23" rx="2"/><path d="M12 3h8v4h-8z" fill="#fff"/><path d="M11 13h10M11 18h10M11 23h6"/></svg>
+            </span>
+            <span class="card-divider red" aria-hidden="true"></span>
+            <span class="card-heading">
+              <h3 class="card-title">Warehouse Orders<br />Overview</h3>
+              <span class="card-meta" id="wo-tile-updated">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l2.5 1.5"/></svg>
+                <span class="card-meta-text">Checking data&hellip;</span>
+              </span>
+            </span>
+          </div>
+          <ul class="card-points red">
+            <li>Shows pick and receiving volume by month and week, broken down by work template and unit</li>
+            <li>Compares picks with past years and tracks SO MOD and EQC picking</li>
+            <li>Helps balance workload across pick areas and spot volume shifts early</li>
+          </ul>
+          <span class="card-cta red">
+            View report
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="card card-link" href="#pick-results">
+          <div class="card-top">
+            <span class="card-icon navy">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="7" r="3"/><path d="M11 12v8l-3 7M11 20l3 7M7 15l4-2 4 3"/><rect x="18" y="14" width="9" height="8" rx="1" fill="#fff" stroke="none"/><path d="M15 16h3"/><path d="M21.5 14v3h2v-3" stroke="#16264a" stroke-width="1.4"/></svg>
+            </span>
+            <span class="card-divider navy" aria-hidden="true"></span>
+            <span class="card-heading">
+              <h3 class="card-title">Pick<br />Results</h3>
+              <span class="card-meta" id="epr-tile-updated">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l2.5 1.5"/></svg>
+                <span class="card-meta-text">Checking data&hellip;</span>
+              </span>
+            </span>
+          </div>
+          <ul class="card-points navy">
+            <li>Shows employee pick results by week, month and day</li>
+            <li>Compares inbound and outbound picks with the past two years</li>
+            <li>Helps spot trends, plan labor and target coaching</li>
+          </ul>
+          <span class="card-cta navy">
+            View report
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="card card-link" href="#late-order-tracking">
+          <div class="card-top">
+            <span class="card-icon red">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="17" r="10"/><path d="M14 11v6l4 2.5"/><path d="M26 5v7"/><circle cx="26" cy="15.5" r="0.6" fill="#fff"/></svg>
+            </span>
+            <span class="card-divider red" aria-hidden="true"></span>
+            <span class="card-heading">
+              <h3 class="card-title">Order<br />Tracking</h3>
+              <span class="card-meta" id="lot-tile-updated">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l2.5 1.5"/></svg>
+                <span class="card-meta-text">Checking data&hellip;</span>
+              </span>
+            </span>
+          </div>
+          <ul class="card-points red">
+            <li>Lists past-due open orders by member and requested ship date</li>
+            <li>Shows upcoming on-time orders by member ship date</li>
+            <li>Helps recover late orders and keep the rest on time</li>
+          </ul>
+          <span class="card-cta red">
+            View report
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="card card-link" href="#domestic-inbound-schedule">
+          <div class="card-top">
+            <span class="card-icon navy">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="21" rx="2"/><path d="M4 12h24M10 4v4M22 4v4"/><rect x="8" y="16" width="9" height="6" rx="0.8" fill="#fff" stroke="none"/><path d="M17 18h3l2.5 2.5V22H17z" fill="#fff" stroke="none"/><circle cx="11" cy="23" r="1.4" fill="#fff" stroke="#16264a" stroke-width="1"/><circle cx="20" cy="23" r="1.4" fill="#fff" stroke="#16264a" stroke-width="1"/></svg>
+            </span>
+            <span class="card-divider navy" aria-hidden="true"></span>
+            <span class="card-heading">
+              <h3 class="card-title">Domestic Inbound<br />Estimated Schedule</h3>
+              <span class="card-meta" id="dis-tile-updated">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l2.5 1.5"/></svg>
+                <span class="card-meta-text">Checking data&hellip;</span>
+              </span>
+            </span>
+          </div>
+          <ul class="card-points navy">
+            <li>Shows open domestic purchase orders due late, this week, next week and in two weeks</li>
+            <li>Lists PO lines and trucks by supplier, PO number and requested delivery date</li>
+            <li>Helps plan dock time and receiving labor</li>
+          </ul>
+          <span class="card-cta navy">
+            View report
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="card card-link" href="#inventory-adjustments">
+          <div class="card-top">
+            <span class="card-icon red">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M16 4l11 5.5v13L16 28 5 22.5v-13L16 4z"/><path d="M5 9.5L16 15l11-5.5M16 15v13"/><path d="M10.5 6.8l11 5.5"/></svg>
+            </span>
+            <span class="card-divider red" aria-hidden="true"></span>
+            <span class="card-heading">
+              <h3 class="card-title">Inventory<br />Adjustments</h3>
+              <span class="card-meta" id="ia-tile-updated">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l2.5 1.5"/></svg>
+                <span class="card-meta-text">Checking data&hellip;</span>
+              </span>
+            </span>
+          </div>
+          <ul class="card-points red">
+            <li>Lists changes made to on-hand inventory</li>
+            <li>Shows which items were adjusted, by how much and when</li>
+            <li>Helps explain stock variances and count corrections</li>
+          </ul>
+          <span class="card-cta red">
+            View report
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="card card-link" href="#upcoming-wh-receipts">
+          <div class="card-top">
+            <span class="card-icon navy">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l4-11h16l4 11v8H4z"/><path d="M4 18h7l2 3h6l2-3h7"/><path d="M16 4v9M12.5 9.5L16 13l3.5-3.5"/></svg>
+            </span>
+            <span class="card-divider navy" aria-hidden="true"></span>
+            <span class="card-heading">
+              <h3 class="card-title">Upcoming WH<br />Receipts</h3>
+              <span class="card-meta" id="uwr-tile-updated">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l2.5 1.5"/></svg>
+                <span class="card-meta-text">Checking data&hellip;</span>
+              </span>
+            </span>
+          </div>
+          <ul class="card-points navy">
+            <li>Lists receipts expected at the warehouse soon</li>
+            <li>Shows items, quantities and expected receipt dates</li>
+            <li>Helps prepare space and staff before freight arrives</li>
+          </ul>
+          <span class="card-cta navy">
+            View report
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="card card-link" href="#employee-receiving-results">
+          <div class="card-top">
+            <span class="card-icon red">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.2"/><path d="M3.5 26c.6-5.5 3.2-8.5 6.5-8.5s5.9 3 6.5 8.5"/><path d="M22 12l6 3v7l-6 3-6-3v-7z" fill="#fff" stroke="none"/><path d="M16 15l6 3 6-3M22 18v7" stroke="#d7262e" stroke-width="1.4"/></svg>
+            </span>
+            <span class="card-divider red" aria-hidden="true"></span>
+            <span class="card-heading">
+              <h3 class="card-title">Employee Receiving<br />Results</h3>
+              <span class="card-meta" id="err-tile-updated">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l2.5 1.5"/></svg>
+                <span class="card-meta-text">Checking data&hellip;</span>
+              </span>
+            </span>
+          </div>
+          <ul class="card-points red">
+            <li>Shows receiving results for each employee</li>
+            <li>Compares receiving volume and accuracy across the team</li>
+            <li>Helps balance receiving workload and target coaching</li>
+          </ul>
+          <span class="card-cta red">
+            View report
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="card card-link card-wip" href="#warehouse-inventory" aria-label="Warehouse Inventory, in progress">
+          <div class="card-top">
+            <span class="card-icon navy">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V6M28 28V6M4 13h24M4 21h24"/><rect x="7" y="7.5" width="6" height="5" fill="#fff" stroke="none"/><rect x="15" y="8.5" width="5" height="4" fill="#fff" stroke="none"/><rect x="8" y="15.5" width="5" height="5" fill="#fff" stroke="none"/><rect x="18" y="15" width="7" height="5.5" fill="#fff" stroke="none"/><rect x="11" y="23.5" width="8" height="4.5" fill="#fff" stroke="none"/></svg>
+            </span>
+            <span class="card-divider navy" aria-hidden="true"></span>
+            <span class="card-heading">
+              <h3 class="card-title">Warehouse<br />Inventory</h3>
+              <span class="card-status">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+                In progress
+              </span>
+            </span>
+          </div>
+          <p class="card-wip-note">Being built in three views: Warehouse Inventory, Location Utilization and QA Verify.</p>
+          <span class="card-cta card-cta-wip">
+            View progress
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <div class="card card-wip" aria-label="Sales Order Processing, in progress">
+          <div class="card-top">
+            <span class="card-icon red">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="20" height="23" rx="2"/><path d="M12 3h8v4h-8z" fill="#fff"/><path d="M11 14l2.5 2.5L18 12M11 22h10"/><circle cx="24" cy="24" r="5" fill="#fff" stroke="none"/><path d="M24 21.5V24l1.6 1" stroke="#d7262e" stroke-width="1.5"/></svg>
+            </span>
+            <span class="card-divider red" aria-hidden="true"></span>
+            <span class="card-heading">
+              <h3 class="card-title">Sales Order<br />Processing</h3>
+              <span class="card-status">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+                In progress
+              </span>
+            </span>
+          </div>
+          <p class="card-wip-note">This report is being built and isn't available yet.</p>
+          <span class="card-cta card-cta-wip">Coming soon</span>
+        </div>
+      </section>
+
+      <section id="insights" class="features">
+        <div class="features-panel" aria-hidden="true"></div>
+        <img src="assets/logo-large.png" alt="" class="features-logo" />
+      </section>
+    </main>
+
+    <main id="warehouse-orders-report" class="report" aria-labelledby="wo-title" hidden>
+      <section class="report-head">
+        <a href="#reports" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          All reports
+        </a>
+        <div class="report-title-row">
+          <span class="card-icon red" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="20" height="23" rx="2"/><path d="M12 3h8v4h-8z" fill="#fff"/><path d="M11 13h10M11 18h10M11 23h6"/></svg>
+          </span>
+          <span class="card-divider red" aria-hidden="true"></span>
+          <div>
+            <h1 id="wo-title" class="report-title">Warehouse Orders Overview</h1>
+          </div>
+        </div>
+      </section>
+
+      <nav class="section-nav wo-jump" id="wo-section-nav" aria-label="Jump to a section">
+        <div class="sn-scroll" id="wo-sn-scroll">
+          <div class="sn-group">
+            <span class="sn-label">Jump to</span>
+            <button type="button" data-section="wo-sec-pick-qty">Pick Work Qty</button>
+            <button type="button" data-section="wo-sec-rec-item">REC Work Lines &amp; Pick Work by Item</button>
+            <button type="button" data-section="wo-sec-row4">Weekly Picking Volume</button>
+            <button type="button" data-section="wo-sec-row5">Picks Year over Year</button>
+            <button type="button" data-section="wo-sec-row6">Warehouse Picking Volume</button>
+            <button type="button" data-section="wo-sec-row7">SO MOD and EQC Picking</button>
+          </div>
+        </div>
+      </nav>
+
+      <section class="report-panel report-section" id="wo-sec-pick-qty" aria-labelledby="wo-sec-pick-qty-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="wo-sec-pick-qty-title">Pick Work Qty</h2>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to both Pick Work Qty views">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Work Status: not Canceled</span>
+          <span class="chip">Line Work Type: Pick</span>
+          <span class="chip">Work Class ID: Conveyor, SOCS, SOFullPL</span>
+          <span class="chip">Work Template Code: not Apparel, FedEx bulk, PTL V2, Upper picks, work around</span>
+        </div>
+        <div class="chart-legend wo-shared-legend" id="wo-pick-legend" aria-label="Work Template Break legend, for both views"></div>
+        <div class="wo-row wo-row-3-1">
+          <section class="wo-chart" aria-labelledby="wo-pick-month-title">
+            <h3 class="wo-chart-title" id="wo-pick-month-title">Pick Work Qty % Breakdown by Month</h3>
+            <p class="wo-chart-sub">Share of Work Quantity by Work Template Break, by Created Month-Year, last 13 months</p>
+            <div data-chart="wo-pick-month"></div>
+          </section>
+          <section class="wo-chart" aria-labelledby="wo-pick-l6m-title">
+            <h3 class="wo-chart-title" id="wo-pick-l6m-title">Pick Work Qty % Breakdown L6M</h3>
+            <p class="wo-chart-sub">Work Quantity by Work Template Break, last 6 months</p>
+            <div data-table="wo-pick-l6m"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="report-panel report-section" id="wo-sec-rec-item" aria-labelledby="wo-sec-rec-item-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="wo-sec-rec-item-title">REC Work Lines &amp; Pick Work by Item</h2>
+        </div>
+        <div class="wo-row wo-row-3-1">
+          <section class="wo-chart" aria-labelledby="wo-rec-month-title">
+            <h3 class="wo-chart-title" id="wo-rec-month-title">REC Work Lines % Breakdown by Month</h3>
+            <p class="wo-chart-sub">Share of work lines (count of Work ID) by Work Template Break, by Created Month-Year, last 13 months</p>
+            <div class="applied-filters" aria-label="Filters always applied to this chart">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">Line Work Status: not Canceled</span>
+              <span class="chip">Line Work Type: Pick</span>
+              <span class="chip">Work Class ID: PORec</span>
+            </div>
+            <div data-chart="wo-rec-month"></div>
+          </section>
+          <section class="wo-chart" aria-labelledby="wo-item-l12m-title">
+            <h3 class="wo-chart-title" id="wo-item-l12m-title">Pick Work by Item L12M</h3>
+            <p class="wo-chart-sub">Work Quantity by ABC Item ID and Work Template Break, last 12 months of Work Line Created Date</p>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">Line Work Status: not Canceled</span>
+              <span class="chip">Line Work Type: Pick</span>
+              <span class="chip">Work Class ID: Conveyor, SOCS, SOFullPL</span>
+              <span class="chip" title="BULK HTP, Blue, Brown, Cages, Case Pick Mod, FULL PL Pick - AIR, Food, Full PL Pick OB, Green, HTP, M1 Orange, M1 White, M3 White, M4 White, PF NONCON, Pink, Red, SO MOD, SO Pick, Tote Case">worktemplatecode: 20 codes (not work around)</span>
+            </div>
+            <div data-filters="wo-pick-items"></div>
+            <div class="wo-item-table" data-table="wo-pick-items"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="report-panel report-section" id="wo-sec-row4" aria-labelledby="wo-sec-row4-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="wo-sec-row4-title">Weekly Picking Volume</h2>
+        </div>
+        <div class="wo-row wo-row-3-1">
+          <div class="wo-stack">
+            <section class="wo-chart" aria-labelledby="wo-cases-week-title">
+              <h3 class="wo-chart-title" id="wo-cases-week-title">Weekly Cases Picked</h3>
+              <p class="wo-chart-sub">Sum of Cases Processed by week of Line Close Date Time, one line per year</p>
+              <div class="applied-filters" aria-label="Filters always applied to this chart">
+                <span class="af-label">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                  Always applied
+                </span>
+                <span class="chip">Line Work Status: Closed</span>
+                <span class="chip">Line Work Type: Pick</span>
+                <span class="chip">Year: 2024, 2025, 2026</span>
+                <span class="chip">workclassid: Conveyor, SOCS, SOFullPL</span>
+              </div>
+              <div data-chart="wo-cases-week"></div>
+            </section>
+            <section class="wo-chart" aria-labelledby="wo-picks-lines-title">
+              <h3 class="wo-chart-title" id="wo-picks-lines-title">Weekly Picks vs Lines</h3>
+              <p class="wo-chart-sub">Picks (sum of Original Work Quantity) and Lines (count of Original Work Quantity) by Week-Year of Line Close Date Time, all dates</p>
+              <div class="applied-filters" aria-label="Filters always applied to this chart">
+                <span class="af-label">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                  Always applied
+                </span>
+                <span class="chip">Line Work Type: Pick</span>
+                <span class="chip">workclassid: Conveyor, SOCS, SOFullPL</span>
+              </div>
+              <div data-filters="wo-picks-lines"></div>
+              <div data-chart="wo-picks-lines"></div>
+            </section>
+          </div>
+          <section class="wo-chart" aria-labelledby="wo-unit-id-title">
+            <h3 class="wo-chart-title" id="wo-unit-id-title">Unit ID Picking Volume</h3>
+            <p class="wo-chart-sub">Picks (sum of Original Work Quantity) and Lines (count of Original Work Quantity) by Line Close date and Unit ID</p>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">Line Work Type: Pick</span>
+              <span class="chip">workclassid: Conveyor, SOCS, SOFullPL</span>
+              <span class="chip">Year: 2025, 2026</span>
+            </div>
+            <div data-filters="wo-unitid"></div>
+            <div class="wo-item-table" data-table="wo-unit-id"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="report-panel report-section" id="wo-sec-row5" aria-labelledby="wo-sec-row5-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="wo-sec-row5-title">Picks Year over Year</h2>
+          <div class="segmented segmented-sm wo-yoy-unit" id="wo-yoy-unit" role="radiogroup" aria-labelledby="wo-yoy-unit-label">
+            <span class="sn-label" id="wo-yoy-unit-label">Unit of Measure</span>
+            <label><input type="radio" name="wo-yoy-unit" value="Cases" checked /><span>Cases</span></label>
+            <label><input type="radio" name="wo-yoy-unit" value="Eaches" /><span>Eaches</span></label>
+            <label><input type="radio" name="wo-yoy-unit" value="Pallets" /><span>Pallets</span></label>
+          </div>
+        </div>
+        <div class="wo-row wo-row-1-1">
+          <section class="wo-chart" aria-labelledby="wo-outbound-yoy-title">
+            <h3 class="wo-chart-title" id="wo-outbound-yoy-title">Outbound Picks YoY</h3>
+            <p class="wo-chart-sub">Quantity Processed by month of Line Close Date Time, one line each for <span data-years></span></p>
+            <div class="applied-filters" aria-label="Filters always applied to this chart">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">Line Work Status: Closed</span>
+              <span class="chip">Line Work Type: Pick</span>
+              <span class="chip">workclassid: Conveyor, PTL Convey, SOCS, SOFullPL</span>
+            </div>
+            <div data-yoy="wo-outbound"></div>
+          </section>
+          <section class="wo-chart" aria-labelledby="wo-inbound-yoy-title">
+            <h3 class="wo-chart-title" id="wo-inbound-yoy-title">Inbound Picks YoY</h3>
+            <p class="wo-chart-sub">Quantity Processed by month of Line Close Date Time, one line each for <span data-years></span></p>
+            <div class="applied-filters" aria-label="Filters always applied to this chart">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">Line Work Status: Closed</span>
+              <span class="chip">Line Work Type: Pick</span>
+              <span class="chip">workclassid: PORec</span>
+            </div>
+            <div data-yoy="wo-inbound"></div>
+          </section>
+        </div>
+        <p class="footnote">The same charts as Inbound and Outbound Picks YoY on the Pick Results report. Quantity Processed is the sum of Cases Processed, Eaches Processed or Pallets Processed, following the Unit of Measure above. The current month is month to date (hollow point, dashed line, and an asterisk in the data table).</p>
+      </section>
+
+      <section class="report-panel report-section" id="wo-sec-row6" aria-labelledby="wo-sec-row6-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="wo-sec-row6-title">Warehouse Picking Volume</h2>
+        </div>
+        <div class="wo-row">
+          <section class="wo-chart" aria-labelledby="wo-pick-volume-title">
+            <h3 class="wo-chart-title" id="wo-pick-volume-title">Warehouse Picking Volume</h3>
+            <p class="wo-chart-sub">Sum of Original Work Quantity (line, left scale) and each unit's share of it: PL, Case, IP and EA (100% stacked bars, right scale), by Week-Year of Line Close Date Time, all dates</p>
+            <div class="applied-filters" aria-label="Filters always applied to this chart">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">Line Work Type: Pick</span>
+              <span class="chip">workclassid: Conveyor, SOCS, SOFullPL</span>
+              <span class="chip">UnitId: CS, EA, IP, PL</span>
+            </div>
+            <div data-filters="wo-pick-volume"></div>
+            <div data-chart="wo-pick-volume"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="report-panel report-section" id="wo-sec-row7" aria-labelledby="wo-sec-row7-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="wo-sec-row7-title">SO MOD and EQC Picking</h2>
+        </div>
+        <div class="wo-row wo-row-1-1">
+          <section class="wo-chart" aria-labelledby="wo-somod-lp-title">
+            <h3 class="wo-chart-title" id="wo-somod-lp-title">SO MOD Picks per License Plate</h3>
+            <p class="wo-chart-sub">Work Quantity, pick locations and distinct license plates by Created Month-Year (Work Header Created Date and Time)</p>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">Line Work Status: Closed</span>
+              <span class="chip">Line Work Type: Pick</span>
+              <span class="chip">Work Class ID: SOCS</span>
+              <span class="chip">Work Order Type: Sales Orders</span>
+              <span class="chip">worktemplatecode: SO MOD</span>
+            </div>
+            <div class="wo-item-table wo-somod-table" data-table="wo-somod-lp"></div>
+          </section>
+          <section class="wo-chart" aria-labelledby="wo-unit-eqc-title">
+            <h3 class="wo-chart-title" id="wo-unit-eqc-title">Unit ID Picking Volume by EQC 2026 YTD</h3>
+            <p class="wo-chart-sub">Picks (sum of Original Work Quantity), Lines (count of Original Work Quantity) and Distinct Items (ABC Item ID) by EQC Grouping and Unit ID</p>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">Line Work Type: Pick</span>
+              <span class="chip">workclassid: Conveyor, SOCS, SOFullPL</span>
+              <span class="chip">UnitId: CS, EA, IP, PL</span>
+              <span class="chip">Year: 2025, 2026</span>
+              <span class="chip">EQC Grouping: Bulk, Conveyable, NonConveyable, Pallet, Petfood</span>
+            </div>
+            <div data-filters="wo-eqc"></div>
+            <div class="wo-item-table" data-table="wo-unit-eqc"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <main id="pick-results-report" class="report" aria-labelledby="epr-title" hidden>
+      <section class="report-head">
+        <a href="#reports" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          All reports
+        </a>
+        <div class="report-head-row">
+          <div class="report-title-row">
+            <span class="card-icon navy" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="7" r="3"/><path d="M11 12v8l-3 7M11 20l3 7M7 15l4-2 4 3"/><rect x="18" y="14" width="9" height="8" rx="1" fill="#fff" stroke="none"/><path d="M15 16h3"/><path d="M21.5 14v3h2v-3" stroke="#16264a" stroke-width="1.4"/></svg>
+            </span>
+            <span class="card-divider navy" aria-hidden="true"></span>
+            <div>
+              <h1 id="epr-title" class="report-title">Pick Results</h1>
+              <p class="report-sub">Employee pick results, plus inbound and outbound pick trends</p>
+            </div>
+          </div>
+          <div class="report-tabs" id="epr-tabs" role="tablist" aria-label="Pick Results views">
+            <button type="button" role="tab" id="epr-tab-results" aria-controls="epr-panel-results" aria-selected="true" data-tab="results">Employee Pick Results</button>
+            <button type="button" role="tab" id="epr-tab-month-day" aria-controls="epr-panel-month-day" aria-selected="false" tabindex="-1" data-tab="month-day">Monthly Employee Pick Results by Day</button>
+            <button type="button" role="tab" id="epr-tab-data" aria-controls="epr-panel-data" aria-selected="false" tabindex="-1" data-tab="data">Employee Pick Results Data</button>
+            <button type="button" role="tab" id="epr-tab-export" aria-controls="epr-panel-export" aria-selected="false" tabindex="-1" data-tab="export">Employee Pick Results Export</button>
+            <button type="button" role="tab" id="epr-tab-trends" aria-controls="epr-panel-trends" aria-selected="false" tabindex="-1" data-tab="trends">Pick Trends</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="section-nav" id="epr-section-nav" aria-label="Report options">
+        <div class="sn-month" id="epr-md-filters" hidden></div>
+        <div class="sn-filters" id="epr-data-filters" role="group" aria-label="Employee Pick Results Data filters" hidden></div>
+        <div class="sn-filters" id="epr-export-filters" role="group" aria-label="Employee Pick Results Export filters" hidden></div>
+        <div class="sn-scroll" id="epr-sn-scroll">
+          <div class="sn-group" data-tab-only="trends" hidden>
+            <span class="sn-label">Jump to</span>
+            <button type="button" data-section="epr-sec-inbound-yoy">Inbound Picks YoY</button>
+            <button type="button" data-section="epr-sec-outbound-yoy">Outbound Picks YoY</button>
+            <button type="button" data-section="epr-sec-outbound-weekly">Weekly Outbound Picks</button>
+          </div>
+        </div>
+        <div class="sn-unit segmented segmented-sm" id="epr-unit" role="radiogroup" aria-labelledby="epr-unit-label">
+          <span class="sn-label" id="epr-unit-label">Unit of Measure</span>
+          <label><input type="radio" name="epr-unit" value="Cases" checked /><span>Cases</span></label>
+          <label><input type="radio" name="epr-unit" value="Eaches" /><span>Eaches</span></label>
+          <label><input type="radio" name="epr-unit" value="Pallets" /><span>Pallets</span></label>
+        </div>
+      </nav>
+
+      <div class="report-tabpanel" role="tabpanel" id="epr-panel-results" aria-labelledby="epr-tab-results" data-tab-panel="results">
+      <section class="report-panel report-section" id="epr-sec-results" aria-labelledby="epr-sec-results-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="epr-sec-results-title">Employee Pick Results</h2>
+            <p class="panel-sub">Pick results and pick lines over the last 4 months, stacked by day of week</p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to these charts">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Close Date Time: Last 4 months</span>
+          <span class="chip">Line Work Type: Pick</span>
+          <span class="chip">workclassid: Conveyor, PTL Convey, SOCS, SOFullPL</span>
+        </div>
+
+        <p class="chart-tabs-label" id="epr-results-tabs-label">3 charts in this section &middot; choose one</p>
+        <div class="chart-tabs" role="tablist" aria-labelledby="epr-results-tabs-label" id="epr-results-tabs">
+          <button type="button" role="tab" id="epr-tab-results-week" aria-controls="epr-panel-results-week" aria-selected="true">
+            <span class="ct-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M9.5 20V6M15 20v-8M20.5 20V4M2 20h20"/></svg></span>
+            <span class="ct-text"><span class="ct-name">Employee Pick Results by Week</span><span class="ct-desc">Quantity processed, weekly</span></span>
+          </button>
+          <button type="button" role="tab" id="epr-tab-lines-week" aria-controls="epr-panel-lines-week" aria-selected="false" tabindex="-1">
+            <span class="ct-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>
+            <span class="ct-text"><span class="ct-name">Employee Pick Lines by Week</span><span class="ct-desc">Number of pick lines, weekly</span></span>
+          </button>
+          <button type="button" role="tab" id="epr-tab-results-month" aria-controls="epr-panel-results-month" aria-selected="false" tabindex="-1">
+            <span class="ct-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <span class="ct-text"><span class="ct-name">Employee Pick Results by Month</span><span class="ct-desc">Quantity processed, monthly</span></span>
+          </button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="epr-panel-results-week" aria-labelledby="epr-tab-results-week">
+          <div class="tab-panel-head">
+            <p class="panel-sub">Quantity Processed by week of Line Close Date Time, in the selected unit of measure</p>
+            <span class="as-of" data-role="asof" aria-live="polite"></span>
+          </div>
+          <div class="stacked-chart" data-chart="results-week"></div>
+          <p class="footnote">Quantity Processed is the sum of Cases Processed, Eaches Processed or Pallets Processed, following the Unit of Measure selected in the section bar. Weeks run Sunday to Saturday.</p>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="epr-panel-lines-week" aria-labelledby="epr-tab-lines-week" hidden>
+          <div class="tab-panel-head">
+            <p class="panel-sub">Number of pick lines by week of Line Close Date Time</p>
+            <span class="as-of" data-role="asof" aria-live="polite"></span>
+          </div>
+          <div class="stacked-chart" data-chart="lines-week"></div>
+          <p class="footnote">Pick lines counts the rows in WarehouseWorkDEV (one row per work line), whatever the unit of measure. Weeks run Sunday to Saturday.</p>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="epr-panel-results-month" aria-labelledby="epr-tab-results-month" hidden>
+          <div class="tab-panel-head">
+            <p class="panel-sub">Quantity Processed by month of Line Close Date Time, in the selected unit of measure</p>
+            <span class="as-of" data-role="asof" aria-live="polite"></span>
+          </div>
+          <div class="stacked-chart" data-chart="results-month"></div>
+          <p class="footnote">Quantity Processed is the sum of Cases Processed, Eaches Processed or Pallets Processed, following the Unit of Measure selected in the section bar. The current month is month to date.</p>
+        </div>
+      </section>
+      </div>
+
+      <div class="report-tabpanel" role="tabpanel" id="epr-panel-month-day" aria-labelledby="epr-tab-month-day" data-tab-panel="month-day" hidden>
+      <section class="report-panel report-section" id="epr-sec-month-day" aria-labelledby="epr-sec-month-day-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="epr-sec-month-day-title">Monthly Employee Pick Results by Day</h2>
+            <p class="panel-sub">Quantity Processed for each day of the selected months, colored by day of week</p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this chart">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Work Type: Pick</span>
+          <span class="chip">workclassid: Conveyor, PTL Convey, SOCS, SOFullPL</span>
+        </div>
+        <div class="md-root" data-chart="month-day"></div>
+        <p class="footnote">Quantity Processed is the sum of Cases Processed, Eaches Processed or Pallets Processed, following the Unit of Measure selected in the section bar. The daily average counts only days with pick results. Use the Month filter to show one or more months; with several months the chart scrolls sideways so bars stay full size. Hover over or focus a bar for details; use the arrow keys to move between days.</p>
+      </section>
+      </div>
+
+      <div class="report-tabpanel" role="tabpanel" id="epr-panel-data" aria-labelledby="epr-tab-data" data-tab-panel="data" hidden>
+      <section class="report-panel report-section" id="epr-sec-data" aria-labelledby="epr-sec-data-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="epr-sec-data-title">Employee Pick Results Data</h2>
+            <p class="panel-sub">Pick lines by item, user and work class, with the quantity processed in the selected unit of measure</p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this table">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Work Type: Pick</span>
+          <span class="chip">workclassid: Conveyor, PTL Convey, SOCS, SOFullPL</span>
+        </div>
+        <div data-table="pick-data"></div>
+        <p class="footnote">Rows are grouped by ABC Item ID, Item Description, User ID, Work Class ID and Line Close Date Time; Quantity Processed is the sum of Cases Processed, Eaches Processed or Pallets Processed for each row, following the Unit of Measure selected in the section bar. Click a column heading to sort.</p>
+      </section>
+      </div>
+
+      <div class="report-tabpanel" role="tabpanel" id="epr-panel-export" aria-labelledby="epr-tab-export" data-tab-panel="export" hidden>
+      <section class="report-panel report-section" id="epr-sec-export" aria-labelledby="epr-sec-export-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="epr-sec-export-title">Employee Pick Results Export</h2>
+            <p class="panel-sub">Total cases by item, user, work class and day, ready to download with Export</p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this table">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Work Type: Pick</span>
+          <span class="chip">workclassid: Conveyor, PTL Convey, SOCS, SOFullPL</span>
+        </div>
+        <div data-table="pick-export"></div>
+        <p class="footnote">Total Cases is the sum of Cases Processed (always cases, whatever the Unit of Measure switch is set to). Work Complete Date Time uses the Line Close Date Time field. Weekday is the day of Work Complete Date Time. Week of is DATE(Line Close Date Time + 1 &minus; WEEKDAY(Line Close Date Time)), as defined in Domo: the Tuesday of each Monday&ndash;Sunday week. Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+      </section>
+      </div>
+
+      <div class="report-tabpanel" role="tabpanel" id="epr-panel-trends" aria-labelledby="epr-tab-trends" data-tab-panel="trends" hidden>
+      <section class="report-panel report-section" id="epr-sec-inbound-yoy" aria-labelledby="epr-sec-inbound-yoy-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="epr-sec-inbound-yoy-title">Inbound Picks YoY</h2>
+            <p class="panel-sub">Quantity Processed by month of Line Close Date Time, one line each for <span data-years></span></p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this chart">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Work Status: Closed</span>
+          <span class="chip">Line Work Type: Pick</span>
+          <span class="chip">workclassid: PORec</span>
+        </div>
+        <div data-yoy="inbound"></div>
+        <p class="footnote">Month is the month of Line Close Date Time; Year is its year. Quantity Processed is the sum of Cases Processed, Eaches Processed or Pallets Processed, following the Unit of Measure selected in the section bar. The current month is month to date: it has a hollow point and a dashed line in the chart, and an asterisk (*) in the table. A month with no rows is left as a gap. The comparison tiles use complete months only. Hover over or focus the chart for each month's values; use the arrow keys to move between months.</p>
+      </section>
+
+      <section class="report-panel report-section" id="epr-sec-outbound-yoy" aria-labelledby="epr-sec-outbound-yoy-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="epr-sec-outbound-yoy-title">Outbound Picks YoY</h2>
+            <p class="panel-sub">Quantity Processed by month of Line Close Date Time, one line each for <span data-years></span></p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this chart">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Work Status: Closed</span>
+          <span class="chip">Line Work Type: Pick</span>
+          <span class="chip">workclassid: Conveyor, PTL Convey, SOCS, SOFullPL</span>
+        </div>
+        <div data-yoy="outbound"></div>
+        <p class="footnote">Month is the month of Line Close Date Time; Year is its year. Quantity Processed is the sum of Cases Processed, Eaches Processed or Pallets Processed, following the Unit of Measure selected in the section bar. The current month is month to date: it has a hollow point and a dashed line in the chart, and an asterisk (*) in the table. A month with no rows is left as a gap. The comparison tiles use complete months only. Hover over or focus the chart for each month's values; use the arrow keys to move between months.</p>
+      </section>
+
+      <section class="report-panel report-section" id="epr-sec-outbound-weekly" aria-labelledby="epr-sec-outbound-weekly-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="epr-sec-outbound-weekly-title">Weekly Outbound Picks</h2>
+            <p class="panel-sub">Quantity Processed by week of Line Close Date Time, one line each for <span data-years></span></p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this chart">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Work Status: Closed</span>
+          <span class="chip">Line Work Type: Pick</span>
+          <span class="chip">workclassid: Conveyor, PTL Convey, SOCS, SOFullPL</span>
+        </div>
+        <div data-yoy="outbound-weekly"></div>
+        <p class="footnote">Week is DATE_FORMAT(Line Close Date Time, '%v'): the ISO week number, 01&ndash;53, with weeks running Monday to Sunday. Year is the calendar year of Line Close Date Time, so a few days at the turn of the year count in week 01 or week 52/53 of their own calendar year, as in Domo. Quantity Processed follows the Unit of Measure selected in the section bar. The current week is week to date: it has a hollow point and a dashed line in the chart, and an asterisk (*) in the table. A week with no rows is left as a gap. The comparison tiles use complete weeks only. Hover over or focus the chart for each week's values; use the arrow keys to move between weeks.</p>
+      </section>
+      </div>
+    </main>
+
+    <main id="late-order-report" class="report" aria-labelledby="lot-title" hidden>
+      <section class="report-head">
+        <a href="#reports" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          All reports
+        </a>
+        <div class="report-head-row">
+          <div class="report-title-row">
+            <span class="card-icon red" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="17" r="10"/><path d="M14 11v6l4 2.5"/><path d="M26 5v7"/><circle cx="26" cy="15.5" r="0.6" fill="#fff"/></svg>
+            </span>
+            <span class="card-divider red" aria-hidden="true"></span>
+            <div>
+              <h1 id="lot-title" class="report-title">Order Tracking</h1>
+              <p class="report-sub">Open orders by member and Header Requested Ship Date: past due and on time</p>
+            </div>
+          </div>
+          <div class="report-tabs" id="lot-tabs" role="tablist" aria-label="Order Tracking views">
+            <button type="button" role="tab" id="lot-tab-late" aria-controls="lot-panel-late" aria-selected="true" data-tab="late">Late Order Tracking</button>
+            <button type="button" role="tab" id="lot-tab-ontime" aria-controls="lot-panel-ontime" aria-selected="false" tabindex="-1" data-tab="ontime" title="On Time Order Tracking Based on Member Ship Date">On Time Order Tracking</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="report-tabpanel" role="tabpanel" id="lot-panel-late" aria-labelledby="lot-tab-late" data-tab-panel="late">
+      <nav class="section-nav has-stacked-filters lot-bar" aria-label="Late Order Tracking filters">
+        <div class="sn-filters" id="lot-filters" role="group" aria-label="Late Order Tracking filters"></div>
+      </nav>
+
+      <section class="report-panel" aria-labelledby="lot-late-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="lot-late-title">Late Order Tracking Based on Member</h2>
+            <p class="panel-sub">Past Due Sales $ by Member for Orders Past their Header Requested Ship Date</p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this report">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Document Status: Confirmation</span>
+          <span class="chip">Line Status: Open Order</span>
+          <span class="chip">Count of ABC Item ID &gt; 0</span>
+          <span class="chip">Excludes SHW, REP, MID &amp; 0-prefixed member numbers</span>
+          <span class="as-of lot-asof" id="lot-asof" aria-live="polite"></span>
+        </div>
+
+        <div class="table-wrap" id="lot-table-wrap" tabindex="0" aria-label="Past due sales table (scrollable)">
+          <div class="report-state" id="lot-state" role="status"></div>
+          <table class="pivot" id="lot-table" hidden></table>
+        </div>
+        <p class="footnote">Past due = Header Requested Ship Date is before today. Values are the sum of Sales Dollars Ordered on those orders.</p>
+      </section>
+      </div>
+
+      <div class="report-tabpanel" role="tabpanel" id="lot-panel-ontime" aria-labelledby="lot-tab-ontime" data-tab-panel="ontime" hidden>
+      <nav class="section-nav has-stacked-filters lot-bar" aria-label="On Time Order Tracking filters">
+        <div class="sn-filters" id="ot-filters" role="group" aria-label="On Time Order Tracking filters"></div>
+      </nav>
+
+      <section class="report-panel" aria-labelledby="lot-ontime-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="lot-ontime-title">On Time Order Tracking Based on Member Ship Date</h2>
+            <p class="panel-sub">On-time ordered Sales $ and line count by member and requested ship date, for open orders</p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this table">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Status: Open Order</span>
+          <span class="chip">Order Class: Warehouse</span>
+          <span class="chip">Past Due Flag: ON TIME (ship date today or later)</span>
+          <span class="chip">Count of ABC Item ID &gt; 0</span>
+          <span class="chip">Excludes SHW, REP, MID &amp; 0-prefixed member numbers</span>
+          <span class="as-of lot-asof" id="ot-asof" aria-live="polite"></span>
+        </div>
+        <div class="table-wrap ot-wrap" tabindex="0" aria-label="On time orders table (scrollable)">
+          <div class="report-state" id="ot-state" role="status"></div>
+          <table class="pivot ot-pivot" id="ot-table" hidden></table>
+        </div>
+        <p class="footnote">Sales $ is the sum of Sales Dollars Ordered; Line Count is the number of SO Line Numbers. A member and ship date are shown only when the orders have at least one ABC Item ID and no excluded member numbers (SHW, REP, MID or starting with 0). Ship dates run from today on (Past Due Flag: ON TIME). Today comes from this device's clock.</p>
+      </section>
+      </div>
+    </main>
+
+    <main id="inbound-schedule-report" class="report" aria-labelledby="dis-title" hidden>
+      <section class="report-head">
+        <a href="#reports" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          All reports
+        </a>
+        <div class="report-title-row">
+          <span class="card-icon navy" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="21" rx="2"/><path d="M4 12h24M10 4v4M22 4v4"/><rect x="8" y="16" width="9" height="6" rx="0.8" fill="#fff" stroke="none"/><path d="M17 18h3l2.5 2.5V22H17z" fill="#fff" stroke="none"/><circle cx="11" cy="23" r="1.4" fill="#fff" stroke="#16264a" stroke-width="1"/><circle cx="20" cy="23" r="1.4" fill="#fff" stroke="#16264a" stroke-width="1"/></svg>
+          </span>
+          <span class="card-divider navy" aria-hidden="true"></span>
+          <div>
+            <h1 id="dis-title" class="report-title">Domestic Inbound Estimated Schedule</h1>
+            <p class="report-sub">Open domestic purchase orders by supplier and PO number, grouped by requested delivery week</p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="section-nav dis-bar" aria-label="Report filters">
+        <p class="dis-tiles-label" id="dis-tiles-label">Weeks <span>Click a week to show or hide its columns in the table</span></p>
+        <div class="dis-tiles" id="dis-tiles" role="group" aria-labelledby="dis-tiles-label"></div>
+      </nav>
+
+      <section class="report-panel" aria-labelledby="dis-table-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="dis-table-title">Domestic Inbound Estimated Schedule</h2>
+            <p class="panel-sub">PO Line Count and Truck Count for each requested delivery date</p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this table">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Import/Domestic: Domestic</span>
+          <span class="chip">Line Status: Open Order</span>
+          <span class="chip">Order Class: Warehouse</span>
+          <span class="chip">Supplier Name: not Vendor Co</span>
+        </div>
+
+        <div class="report-toolbar dis-toolbar">
+          <div class="toolbar-right">
+            <span class="as-of" id="dis-asof" aria-live="polite"></span>
+            <button type="button" class="btn-text" id="dis-expand" hidden>Collapse all suppliers</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" tabindex="0" aria-label="Domestic inbound schedule table (scrollable)">
+          <div class="report-state" id="dis-state" role="status"></div>
+          <table class="pivot dis-pivot" id="dis-table" hidden></table>
+        </div>
+        <p class="footnote">PO Line Count is COUNT(ABC PO Number): the number of open PO lines. Truck Count is COUNT(DISTINCT ABC PO Number): each PO counts as one truck, so supplier and total rows count each PO once, not the sum of the rows above. Weeks follow the Domo beast mode: weeks run Sunday to Saturday; This Week, Next Week and Two Weeks only include dates in the current calendar year; Late is a date before today in an earlier week number than this week; everything else, including orders with no requested delivery date, is Other. Today's date comes from this device's clock.</p>
+      </section>
+    </main>
+
+    <main id="inventory-adjustments-report" class="report" aria-labelledby="ia-title" hidden>
+      <section class="report-head">
+        <a href="#reports" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          All reports
+        </a>
+        <div class="report-title-row">
+          <span class="card-icon red" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M16 4l11 5.5v13L16 28 5 22.5v-13L16 4z"/><path d="M5 9.5L16 15l11-5.5M16 15v13"/><path d="M10.5 6.8l11 5.5"/></svg>
+          </span>
+          <span class="card-divider red" aria-hidden="true"></span>
+          <div>
+            <h1 id="ia-title" class="report-title">Inventory Adjustments</h1>
+            <p class="report-sub">Changes made to on-hand inventory, and warehouse exception locations</p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="section-nav ia-bar" aria-label="Report filters">
+        <div class="ia-filters" id="ia-filters" role="group" aria-label="Report filters"></div>
+      </nav>
+
+      <section class="report-panel report-section" id="ia-sec-adjustments" aria-labelledby="ia-sec-adjustments-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="ia-sec-adjustments-title">Inventory Adjustments Last 30 Days</h2>
+            <p class="panel-sub">Every inventory adjustment by Adjustment Date, newest first</p>
+          </div>
+        </div>
+        <div data-table="inventory-adjustments"></div>
+        <p class="footnote">One row per adjustment in the InventoryAdjustments dataset, with no background filters; the filters above the table narrow it down (Inventory Status applies only to WH Exception Locations, as this dataset doesn't have it). The table opens on the last 30 days (today and the 29 days before); pick another range above. A negative Adjustment Quantity or Posted Cost is shown with a minus sign in red. Click a column heading to sort; Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+      </section>
+
+      <section class="report-panel report-section" id="ia-sec-exceptions" aria-labelledby="ia-sec-exceptions-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="ia-sec-exceptions-title">WH Exception Locations</h2>
+            <p class="panel-sub">Inventory by item, warehouse location and license plate, with availability and landed cost</p>
+          </div>
+        </div>
+        <div data-table="wh-exceptions"></div>
+        <p class="footnote">One row per row in the WH exceptions dataset, sorted by Warehouse Location ID. Landed EXT Cost is WH Landed Cost &times; Physical Inventory for each row. The filters above apply here too, except Adjustment Date, Journal ID, Employee Name and Counting Reason Code, which this dataset doesn't have. Negative quantities and costs are shown with a minus sign in red. Click a column heading to sort; Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+      </section>
+    </main>
+
+    <main id="wh-receipts-report" class="report" aria-labelledby="uwr-title" hidden>
+      <section class="report-head">
+        <a href="#reports" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          All reports
+        </a>
+        <div class="report-title-row">
+          <span class="card-icon navy" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l4-11h16l4 11v8H4z"/><path d="M4 18h7l2 3h6l2-3h7"/><path d="M16 4v9M12.5 9.5L16 13l3.5-3.5"/></svg>
+          </span>
+          <span class="card-divider navy" aria-hidden="true"></span>
+          <div>
+            <h1 id="uwr-title" class="report-title">Upcoming WH Receipts</h1>
+            <p class="report-sub">Open warehouse purchase order lines by requested delivery date</p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="section-nav uwr-bar" aria-label="Report filters">
+        <div class="uwr-filters" id="uwr-filters" role="group" aria-label="Report filters"></div>
+      </nav>
+
+      <section class="report-panel report-section" id="uwr-sec-receipts" aria-labelledby="uwr-sec-receipts-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="uwr-sec-receipts-title">Upcoming Warehouse Receipts</h2>
+            <p class="panel-sub">Open purchase order lines, earliest requested delivery date first</p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this table">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Status: Open Order</span>
+          <span class="chip">Order Class: Warehouse</span>
+          <span class="chip">Order Status: Open Order</span>
+        </div>
+        <div data-table="wh-receipts"></div>
+        <p class="footnote">Requested Delivery Date is the Header Requested Delivery Date. Ordered Cases is SUM(Ordered Quantity) divided by Case Quantity (by 1 when Case Quantity is blank or 0), so, as on the Domo card, lines with the same date, PO, supplier, item, description, case quantity and pallet quantity are combined into one row. Sorted as on the Domo card: Requested Delivery Date, then ABC PO Number, then ABC Item ID. Clicking a column heading sorts by that column; rows with the same value keep the card's order. Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+      </section>
+
+      <section class="report-panel report-section" id="uwr-sec-status" aria-labelledby="uwr-sec-status-title">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="uwr-sec-status-title">Upcoming Warehouse Receipts - Line Status</h2>
+            <p class="panel-sub">Open purchase order lines by line status, PO and item, without delivery dates</p>
+          </div>
+        </div>
+        <div class="applied-filters" aria-label="Filters always applied to this table">
+          <span class="af-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+            Always applied
+          </span>
+          <span class="chip">Line Status: Open Order</span>
+          <span class="chip">Order Class: Warehouse</span>
+          <span class="chip">Order Status: Open Order</span>
+        </div>
+        <div data-table="wh-receipts-status"></div>
+        <p class="footnote">Same as the table above, with Line Status in place of Requested Delivery Date. Ordered Cases is SUM(Ordered Quantity) divided by Case Quantity (by 1 when Case Quantity is blank or 0); lines with the same line status, PO, supplier, item, description, case quantity and pallet quantity are combined into one row, so lines due on different dates are added together. Sorted by Line Status, then ABC PO Number, then ABC Item ID.</p>
+      </section>
+    </main>
+
+    <main id="employee-receiving-report" class="report" aria-labelledby="err-title" hidden>
+      <section class="report-head">
+        <a href="#reports" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          All reports
+        </a>
+        <div class="report-head-row">
+          <div class="report-title-row">
+            <span class="card-icon red" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.2"/><path d="M3.5 26c.6-5.5 3.2-8.5 6.5-8.5s5.9 3 6.5 8.5"/><path d="M22 12l6 3v7l-6 3-6-3v-7z" fill="#fff" stroke="none"/><path d="M16 15l6 3 6-3M22 18v7" stroke="#d7262e" stroke-width="1.4"/></svg>
+            </span>
+            <span class="card-divider red" aria-hidden="true"></span>
+            <div>
+              <h1 id="err-title" class="report-title">Employee Receiving Results</h1>
+              <p class="report-sub">Receiving results by supplier, employee and program/item</p>
+            </div>
+          </div>
+          <div class="report-tabs" id="err-tabs" role="tablist" aria-label="Employee Receiving Results views">
+            <button type="button" role="tab" id="err-tab-supplier" aria-controls="err-panel-supplier" aria-selected="true" data-tab="supplier">Cases Received by Supplier</button>
+            <button type="button" role="tab" id="err-tab-employee" aria-controls="err-panel-employee" aria-selected="false" tabindex="-1" data-tab="employee">Employee Summary</button>
+            <button type="button" role="tab" id="err-tab-program" aria-controls="err-panel-program" aria-selected="false" tabindex="-1" data-tab="program">Program/Item Summary</button>
+            <button type="button" role="tab" id="err-tab-export" aria-controls="err-panel-export" aria-selected="false" tabindex="-1" data-tab="export">Employee Receiving Results Export</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="section-nav err-bar" aria-label="Report filters">
+        <div class="err-group" data-err-tab="supplier">
+          <div class="err-dd" id="ers-filters" role="group" aria-label="Cases Received by Supplier filters"></div>
+          <div class="err-bar-row">
+            <div class="pd-range" role="group" aria-labelledby="ers-range-label">
+              <span class="qf-label" id="ers-range-label">Line Close Date</span>
+              <div class="pd-range-row">
+                <label class="pd-date"><span>From</span><input type="date" id="ers-from" /></label>
+                <label class="pd-date"><span>To</span><input type="date" id="ers-to" /></label>
+                <div class="pd-presets" id="ers-presets" role="group" aria-label="Quick date ranges"></div>
+              </div>
+            </div>
+            <div class="ers-unit">
+              <span class="qf-label" id="ers-unit-label">Unit of Measure</span>
+              <div class="segmented segmented-sm" id="ers-unit" role="radiogroup" aria-labelledby="ers-unit-label">
+                <label><input type="radio" name="ers-unit" value="Cases" checked /><span>Cases</span></label>
+                <label><input type="radio" name="ers-unit" value="Eaches" /><span>Eaches</span></label>
+                <label><input type="radio" name="ers-unit" value="Pallets" /><span>Pallets</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="err-group" data-err-tab="employee" hidden>
+          <div class="err-dd" id="ere-filters" role="group" aria-label="Employee Summary filters"></div>
+          <div class="err-bar-row">
+            <div class="pd-range" role="group" aria-labelledby="ere-range-label">
+              <span class="qf-label" id="ere-range-label">Line Close Date</span>
+              <div class="pd-range-row">
+                <label class="pd-date"><span>From</span><input type="date" id="ere-from" /></label>
+                <label class="pd-date"><span>To</span><input type="date" id="ere-to" /></label>
+                <div class="pd-presets" id="ere-presets" role="group" aria-label="Quick date ranges"></div>
+              </div>
+            </div>
+            <div class="ers-unit">
+              <span class="qf-label" id="ere-unit-label">Unit of Measure</span>
+              <div class="segmented segmented-sm" id="ere-unit" role="radiogroup" aria-labelledby="ere-unit-label">
+                <label><input type="radio" name="ere-unit" value="Cases" checked /><span>Cases</span></label>
+                <label><input type="radio" name="ere-unit" value="Eaches" /><span>Eaches</span></label>
+                <label><input type="radio" name="ere-unit" value="Pallets" /><span>Pallets</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="err-group" data-err-tab="program" hidden>
+          <div class="err-dd" id="erp-filters" role="group" aria-label="Program/Item Summary filters"></div>
+          <div class="err-bar-row">
+            <div class="pd-range" role="group" aria-labelledby="erp-range-label">
+              <span class="qf-label" id="erp-range-label">Line Close Date</span>
+              <div class="pd-range-row">
+                <label class="pd-date"><span>From</span><input type="date" id="erp-from" /></label>
+                <label class="pd-date"><span>To</span><input type="date" id="erp-to" /></label>
+                <div class="pd-presets" id="erp-presets" role="group" aria-label="Quick date ranges"></div>
+              </div>
+            </div>
+            <div class="ers-unit">
+              <span class="qf-label" id="erp-unit-label">Unit of Measure</span>
+              <div class="segmented segmented-sm" id="erp-unit" role="radiogroup" aria-labelledby="erp-unit-label">
+                <label><input type="radio" name="erp-unit" value="Cases" checked /><span>Cases</span></label>
+                <label><input type="radio" name="erp-unit" value="Eaches" /><span>Eaches</span></label>
+                <label><input type="radio" name="erp-unit" value="Pallets" /><span>Pallets</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="err-group" data-err-tab="export" hidden>
+          <div class="err-dd" id="erx-filters" role="group" aria-label="Employee Receiving Results Export filters"></div>
+          <div class="err-bar-row" id="erx-range-slot"></div>
+        </div>
+      </nav>
+
+      <div class="report-tabpanel" role="tabpanel" id="err-panel-supplier" aria-labelledby="err-tab-supplier" data-tab-panel="supplier">
+        <section class="report-panel report-section" aria-labelledby="err-sec-supplier-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="err-sec-supplier-title">Cases Received by Supplier</h2>
+              <p class="panel-sub">Quantity Processed by supplier for each Line Close Date, in the selected unit of measure</p>
+            </div>
+          </div>
+          <div class="applied-filters" aria-label="Filters always applied to this table">
+            <span class="af-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+              Always applied
+            </span>
+            <span class="chip">Header Work Status: Closed</span>
+            <span class="chip">Line Work Type: Pick</span>
+            <span class="chip">WH Location ID: RECV</span>
+            <span class="chip">workclassid: PORec</span>
+          </div>
+
+          <div class="pd-summary">
+            <span class="pd-count" id="ers-count" aria-live="polite"></span>
+            <span class="pd-summary-right"><span class="as-of" id="ers-asof"></span></span>
+          </div>
+
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="err-sec-supplier-title">
+            <div class="report-state" id="ers-state" role="status"></div>
+            <table class="pivot ers-pivot" id="ers-table" hidden></table>
+          </div>
+          <p class="footnote">Quantity Processed is the sum of Cases Processed, Eaches Processed or Pallets Processed, following the Unit of Measure selected above. Columns are the days in the selected Line Close Date range that have results, grouped by month; Total adds up each row and column.</p>
+        </section>
+      </div>
+
+      <div class="report-tabpanel" role="tabpanel" id="err-panel-employee" aria-labelledby="err-tab-employee" data-tab-panel="employee" hidden>
+        <section class="report-panel report-section" aria-labelledby="err-sec-employee-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="err-sec-employee-title">Cases Received by Employee</h2>
+              <p class="panel-sub">Quantity Processed by userid for each Line Close Date, in the selected unit of measure</p>
+            </div>
+          </div>
+          <div class="applied-filters" aria-label="Filters always applied to this table">
+            <span class="af-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+              Always applied
+            </span>
+            <span class="chip">Header Work Status: Closed</span>
+            <span class="chip">Line Work Type: Pick</span>
+            <span class="chip">WH Location ID: RECV</span>
+            <span class="chip">workclassid: PORec</span>
+          </div>
+
+          <div class="pd-summary">
+            <span class="pd-count" id="ere-count" aria-live="polite"></span>
+            <span class="pd-summary-right"><span class="as-of" id="ere-asof"></span></span>
+          </div>
+
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="err-sec-employee-title">
+            <div class="report-state" id="ere-state" role="status"></div>
+            <table class="pivot ers-pivot" id="ere-table" hidden></table>
+          </div>
+          <p class="footnote">Same as Cases Received by Supplier, with one row per userid. Values are rounded to the nearest whole number; totals are added up before rounding. Quantity Processed is the sum of Cases Processed, Eaches Processed or Pallets Processed, following the Unit of Measure selected above. Columns are the days in the selected Line Close Date range that have results, grouped by month; Total adds up each row and column.</p>
+        </section>
+      </div>
+
+      <div class="report-tabpanel" role="tabpanel" id="err-panel-program" aria-labelledby="err-tab-program" data-tab-panel="program" hidden>
+        <section class="report-panel report-section" aria-labelledby="err-sec-program-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="err-sec-program-title">Program/Item Receiving Summary</h2>
+              <p class="panel-sub">Quantity Processed by supplier and item for each Line Close Date, in the selected unit of measure</p>
+            </div>
+          </div>
+
+          <div class="pd-summary">
+            <span class="pd-count" id="erp-count" aria-live="polite"></span>
+            <span class="pd-summary-right"><span class="as-of" id="erp-asof"></span></span>
+          </div>
+
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="err-sec-program-title">
+            <div class="report-state" id="erp-state" role="status"></div>
+            <table class="pivot ers-pivot" id="erp-table" hidden></table>
+          </div>
+          <p class="footnote">No background filters: every row in the WarehouseWorkDEV dataset with a Line Close Date in the selected range is included. One row per Supplier Name, ABC Item ID and Item Description, sorted by each in turn. Quantity Processed is the sum of Cases Processed, Eaches Processed or Pallets Processed, following the Unit of Measure selected above. Columns are the days in the selected range that have results, grouped by month; Total adds up each row and column.</p>
+        </section>
+      </div>
+
+      <div class="report-tabpanel" role="tabpanel" id="err-panel-export" aria-labelledby="err-tab-export" data-tab-panel="export" hidden>
+        <section class="report-panel report-section" aria-labelledby="err-sec-export-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="err-sec-export-title">Employee Receiving Results Export</h2>
+              <p class="panel-sub">Received lines by order, item and employee, newest first, ready to download</p>
+            </div>
+          </div>
+          <div class="applied-filters" aria-label="Filters always applied to this table">
+            <span class="af-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+              Always applied
+            </span>
+            <span class="chip">Header Work Status: Closed</span>
+            <span class="chip">Line Work Type: Pick</span>
+            <span class="chip">WH Location ID: RECV</span>
+            <span class="chip">workclassid: PORec</span>
+          </div>
+          <div data-table="receiving-export"></div>
+          <p class="footnote">One row per order, item, employee and Line Close Date Time in the WarehouseWorkDEV dataset. Work Complete Date Time is the Line Close Date Time; Work Complete Date is its date. Total Eaches, Total Cases and Total Pallets add up Eaches, Cases and Pallets Processed. Week Of is the Sunday that starts the week; Rounded Pallets is Total Pallets rounded to a whole number. Click a column heading to sort; Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+        </section>
+      </div>
+    </main>
+
+    <main id="warehouse-inventory-report" class="report" aria-labelledby="wi-title" hidden>
+      <section class="report-head">
+        <a href="#reports" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          All reports
+        </a>
+        <div class="report-head-row">
+          <div class="report-title-row">
+            <span class="card-icon navy" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V6M28 28V6M4 13h24M4 21h24"/><rect x="7" y="7.5" width="6" height="5" fill="#fff" stroke="none"/><rect x="15" y="8.5" width="5" height="4" fill="#fff" stroke="none"/><rect x="8" y="15.5" width="5" height="5" fill="#fff" stroke="none"/><rect x="18" y="15" width="7" height="5.5" fill="#fff" stroke="none"/><rect x="11" y="23.5" width="8" height="4.5" fill="#fff" stroke="none"/></svg>
+            </span>
+            <span class="card-divider navy" aria-hidden="true"></span>
+            <div>
+              <h1 id="wi-title" class="report-title">Warehouse Inventory</h1>
+              <p class="report-sub">
+                <span class="card-status">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+                  In progress
+                </span>
+              </p>
+            </div>
+          </div>
+          <div class="report-tabs" id="wi-tabs" role="tablist" aria-label="Warehouse Inventory views">
+            <button type="button" role="tab" id="wi-tab-inventory" aria-controls="wi-panel-inventory" aria-selected="true" data-tab="inventory">Warehouse Inventory</button>
+            <button type="button" role="tab" id="wi-tab-locations" aria-controls="wi-panel-locations" aria-selected="false" tabindex="-1" data-tab="locations">Location Utilization</button>
+            <button type="button" role="tab" id="wi-tab-qa" aria-controls="wi-panel-qa" aria-selected="false" tabindex="-1" data-tab="qa">QA Verify</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="report-tabpanel" role="tabpanel" id="wi-panel-inventory" aria-labelledby="wi-tab-inventory" data-tab-panel="inventory">
+        <div class="wi-default-note" id="wi-default-note" role="status" aria-live="polite" hidden></div>
+        <nav class="section-nav wi-bar" id="wi-bar" aria-label="Warehouse Inventory: jump to a table, and filters">
+          <div class="wi-bar-head">
+            <div class="wi-jump" role="group" aria-label="Jump to a table">
+              <span class="sn-label">Jump to</span>
+              <button type="button" data-section="wi-sec-item-sales">Item Sales &amp; Open POs</button>
+              <button type="button" data-section="wi-sec-mods">Inventory in MODs</button>
+              <button type="button" data-section="wi-sec-info">Item Information</button>
+              <button type="button" data-section="wi-sec-loc">Location Information</button>
+              <button type="button" data-section="wi-sec-row5">Negative &amp; Expired INV</button>
+              <button type="button" data-section="wi-sec-row6">QALOST &amp; CHECK</button>
+              <button type="button" data-section="wi-sec-shelf">INV Shelf Life</button>
+              <button type="button" data-section="wi-sec-bundles">Item Info Bundles</button>
+              <button type="button" data-section="wi-sec-row9">Aging Items &amp; EQC</button>
+            </div>
+            <button type="button" class="btn-ghost wi-bar-toggle" id="wi-filter-toggle" aria-expanded="true" aria-controls="wi-filters">Hide filters</button>
+          </div>
+          <p class="wi-bar-summary" id="wi-filter-summary"></p>
+          <div class="wi-filters" id="wi-filters" role="group" aria-label="Warehouse Inventory filters"></div>
+        </nav>
+        <section class="report-panel report-section" id="wi-sec-item-sales" aria-labelledby="wi-sec-item-sales-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="wi-sec-item-sales-title">Item Sales Information and Open POs</h2>
+              <p class="panel-sub">On hand, open sales orders, open POs, sales and forecast by item, in units</p>
+            </div>
+          </div>
+          <div class="applied-filters" aria-label="Filters always applied to this table">
+            <span class="af-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+              Always applied
+            </span>
+            <span class="chip">Distribution Source: ABC WH and Supplier Direct, ABC WHSE</span>
+            <span class="chip" title="Leaves out free text invoice lines (ABC Invoice ID starting with FIT) that have no ABC Item ID">Free Text Invoice Without Items: No</span>
+          </div>
+          <div data-table="wi-item-sales"></div>
+          <p class="footnote">One row per ABC Item ID, Item Description, Supplier Name, Past Ship Date? and Conveyable Flag, as on a Domo table card. ABC Item ID and Item Description stay in view while you scroll sideways. On Hand Units, On Hand Units (Warehouse Only) and WH ABC Cost are averages over the item's rows; the other numbers are sums. The "less than Pallet" and "excluding Pallets" columns count only the part of each line below a full pallet; the forecast versions scale the forecast by that share of the last 12 months' sales. Today's date comes from this device's clock. The filters at the top of the tab work like Domo page filters: they choose which dataset rows are added up, so the totals change too. Click a column heading to sort; Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+        </section>
+
+        <section class="report-panel report-section" id="wi-sec-mods" aria-labelledby="wi-sec-mods-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="wi-sec-mods-title">Inventory in MODs</h2>
+              <p class="panel-sub">Physical inventory in each MOD zone, total physical and available inventory by item, in units</p>
+            </div>
+          </div>
+          <div class="applied-filters" aria-label="Filters always applied to this table">
+            <span class="af-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+              Always applied
+            </span>
+            <span class="chip">Conveyable Flag: Yes</span>
+            <span class="chip" title="Active Direct and any other status not listed are left out">Replenishment Status: (Blank), Active, Active Not Replenished, Close Out, Discontinued, Launch, New, Special Order, Vendor Stockout, Watch</span>
+            <span class="chip" title="Items whose physical inventory across MOD1-MOD4 and MODMEZ adds up to 0 or less are left out">TOTAL MOD INV: greater than 0</span>
+          </div>
+          <div data-table="wi-mods"></div>
+          <p class="footnote">One row per ABC Item ID and Item Description, as on a Domo table card. ABC Item ID and Item Description stay in view while you scroll sideways. Each MOD column adds up the physical inventory in that zone; TOTAL Physical INV in Warehouse adds up all physical inventory and TOTAL Available INV all available physical inventory, in every zone. The always-applied filters still hold when you change the filters at the top of the tab, which narrow the rows further. Click a column heading to sort; Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+        </section>
+
+        <section class="report-panel report-section" id="wi-sec-info" aria-labelledby="wi-sec-info-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="wi-sec-info-title">Item Information</h2>
+              <p class="panel-sub">Inventory, status, pallet, case and item details by item</p>
+            </div>
+          </div>
+          <div class="applied-filters" aria-label="Filters always applied to this table">
+            <span class="af-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+              Always applied
+            </span>
+            <span class="chip" title="Items with a blank Replenishment Status are kept">Replenishment Status: not Active Direct</span>
+            <span class="chip">Warehouse ID: 10</span>
+          </div>
+          <p class="footnote" id="wi-info-missing" role="status" hidden></p>
+          <div data-table="wi-info"></div>
+          <p class="footnote">One row per item, as on a Domo table card: Physical INV, Available INV and Reserved INV are added up over the item's rows (every zone and location in warehouse 10); every other column is shown as it is in the dataset, except MOD Pick Type (Pallet Pick, NONCON, CASE PICK or PIECE PICK, worked out from Pallet Quantity, Case Quantity, Site 10 Sales Minimum and Conveyable Flag), Case Volume (Case Length × Case Width × Case Height) and PAL Weight (Item Weight × Pallet Quantity). Discontinued &amp; 0 INV is Y when the item's ABC Item Status is Discontinued and its Physical INV adds up to 0 (with the current filters), else N. ABC Item ID and Item Name stay in view while you scroll sideways. The always-applied filters still hold when you change the filters at the top of the tab, which narrow the rows further. Click a column heading to sort; Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+        </section>
+
+        <section class="report-panel report-section" id="wi-sec-loc" aria-labelledby="wi-sec-loc-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="wi-sec-loc-title">Location Information</h2>
+              <p class="panel-sub">Inventory, license plates, dates and status by location and item</p>
+            </div>
+          </div>
+          <div class="applied-filters" aria-label="Filters always applied to this table">
+            <span class="af-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+              Always applied
+            </span>
+            <span class="chip" title="Locations with a blank LocProfileId, Pallet Flow-4, or any profile not on the card's list are left out">LocProfileId: 39 location profiles (not Pallet Flow-4 or blank)</span>
+          </div>
+          <p class="footnote" id="wi-loc-missing" role="status" hidden></p>
+          <div data-table="wi-loc"></div>
+          <p class="footnote">One row per location, license plate and item, as on a Domo table card: Physical INV, Available INV and Reserved INV are added up; every other column is shown as it is in the dataset, except Calculated shelf life (days from AgingDate to Expiration Date) and Shelf Life Comparison (Calculated shelf life minus the item's Shelf Life Days). Sorted by wMSLocationId. wMSLocationId and LocProfileId stay in view while you scroll sideways. The always-applied filter still holds when you change the filters at the top of the tab, which narrow the rows further. Click a column heading to sort; Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+        </section>
+
+        <div class="wi-pair report-section" id="wi-sec-row5">
+          <section class="report-panel report-section" id="wi-sec-neg" aria-labelledby="wi-sec-neg-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="wi-sec-neg-title">Negative Inventory</h2>
+                <p class="panel-sub">Locations and license plates with negative physical inventory</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip" title="Each dataset row is tested before adding up, so only negative rows are summed">PHYSICALINVENT: less than 0</span>
+            </div>
+            <p class="footnote" id="wi-neg-missing" role="status" hidden></p>
+            <div data-table="wi-neg"></div>
+            <p class="footnote">One row per location, item and license plate: PHYSICALINVENT adds up that combination's negative dataset rows. Sorted by wMSLocationId. The always-applied filter still holds when you change the filters at the top of the tab.</p>
+          </section>
+          <section class="report-panel report-section" id="wi-sec-expired" aria-labelledby="wi-sec-expired-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="wi-sec-expired-title">Expired INV Report</h2>
+                <p class="panel-sub">Inventory that has expired or expires within 30 days</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip" title="Rows with a blank Expiration Date are left out">Days Expired: greater than -30</span>
+            </div>
+            <p class="footnote" id="wi-expired-missing" role="status" hidden></p>
+            <div data-table="wi-expired"></div>
+            <p class="footnote">Days Expired counts the days from the Expiration Date to today (this device's date): above 0 is past expiration, below 0 is days left. PHYSICALINVENT adds up the inventory for each row's item, location, dates, license plate and batch. Sorted by Days Expired, most expired first, then inventBatchId. The always-applied filter still holds when you change the filters at the top of the tab.</p>
+          </section>
+        </div>
+
+        <div class="wi-pair report-section" id="wi-sec-row6">
+          <section class="report-panel report-section" id="wi-sec-qalost" aria-labelledby="wi-sec-qalost-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="wi-sec-qalost-title">Aging Items In QALOST</h2>
+                <p class="panel-sub">Items in the QALOST location in warehouse 10, by aging date</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">ABC Item Status: Active, Launch</span>
+              <span class="chip">Replenishment Status: Active, Active Not Replenished, Launch, Watch</span>
+              <span class="chip">Warehouse ID: 10</span>
+              <span class="chip">wMSLocationId: QALOST</span>
+            </div>
+            <p class="footnote" id="wi-qalost-missing" role="status" hidden></p>
+            <div data-table="wi-qalost"></div>
+            <p class="footnote">One row per item, location and aging date, as on a Domo table card. Sorted by AgingDate, newest first, then ABC Item ID. The always-applied filters still hold when you change the filters at the top of the tab, which narrow the rows further.</p>
+          </section>
+          <section class="report-panel report-section" id="wi-sec-check" aria-labelledby="wi-sec-check-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="wi-sec-check-title">Items in CHECK Status</h2>
+                <p class="panel-sub">Physical inventory of items in Check or blank inventory status</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip" title="Each dataset row is tested before adding up, so only rows with a blank or Check status are summed">InventStatusId: (Blank), Check</span>
+            </div>
+            <p class="footnote" id="wi-check-missing" role="status" hidden></p>
+            <div data-table="wi-check"></div>
+            <p class="footnote">One row per item, item name and Inventory Check Flag: PHYSICALINVENT adds up that item's rows whose InventStatusId is blank or Check. Sorted by ABC Item ID. The always-applied filter still holds when you change the filters at the top of the tab, which narrow the rows further.</p>
+          </section>
+        </div>
+
+        <section class="report-panel report-section" id="wi-sec-shelf" aria-labelledby="wi-sec-shelf-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="wi-sec-shelf-title">INV Shelf Life Report</h2>
+              <p class="panel-sub">Inventory whose shelf life from aging to expiration is more than 10 days over the item's Shelf Life Days</p>
+            </div>
+          </div>
+          <div class="applied-filters" aria-label="Filters always applied to this table">
+            <span class="af-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+              Always applied
+            </span>
+            <span class="chip" title="Each dataset row is tested before adding up">PHYSICALINVENT: greater than 0</span>
+            <span class="chip">Shelf Life Days: greater than 0</span>
+            <span class="chip" title="Days from AgingDate to Expiration Date, minus Shelf Life Days, for each dataset row">Shelf Life Comparison: greater than 10</span>
+            <span class="chip">wMSLocationId: does not contain ---</span>
+          </div>
+          <p class="footnote" id="wi-shelf-missing" role="status" hidden></p>
+          <div data-table="wi-shelf"></div>
+          <p class="footnote">One row per item, license plate, location, dates and batch, as on a Domo table card: PHYSICALINVENT, Shelf Life Comparison and Total Line Cost are added up over that combination's dataset rows. Expiration Date - Aging Date is the days from AgingDate to Expiration Date; Shelf Life Comparison is that minus Shelf Life Days. Total Line Cost is PHYSICALINVENT × ABC WH Cost for each dataset row, added up, in dollars. Sorted by Shelf Life Comparison, highest first. ABC Item ID and Item Name stay in view while you scroll sideways. The always-applied filters still hold when you change the filters at the top of the tab, which narrow the rows further. Click a column heading to sort; Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+        </section>
+
+        <section class="report-panel report-section" id="wi-sec-bundles" aria-labelledby="wi-sec-bundles-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="wi-sec-bundles-title">Item Information Bundles</h2>
+              <p class="panel-sub">Pick type, pallet, case, inner and item details, inventory and cost by item</p>
+            </div>
+          </div>
+          <p class="footnote" id="wi-bundles-missing" role="status" hidden></p>
+          <div data-table="wi-bundles"></div>
+          <p class="footnote">One row per item, as on a Domo table card: PHYSICALINVENT is added up over the item's rows; every other column is shown as it is in the dataset, except MOD Pick Type and PAL Weight, worked out as in Item Information. Discontinued &amp; 0 INV is Y when the item's ABC Item Status is Discontinued and its PHYSICALINVENT adds up to 0 (with the current filters), else N. This table has no always-applied filters. Its date field is Update Date: it opens on today's date (this device's), showing only rows updated today; the From / To dates and quick ranges above the table change the range, and All time shows every row. ABC Item ID and Item Name stay in view while you scroll sideways. Click a column heading to sort; Export (top right of the report) saves every row shown, across all pages, with the current filters and sort, as an Excel or CSV file.</p>
+        </section>
+
+        <div class="wi-pair report-section" id="wi-sec-row9">
+          <section class="report-panel report-section" id="wi-sec-aging" aria-labelledby="wi-sec-aging-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="wi-sec-aging-title">Aging Items</h2>
+                <p class="panel-sub">Inventory with an aging date before 2025, outside the receiving and issue zones</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip" title="Rows with a blank AgingDate are left out">AgingDate: before 01/01/2025</span>
+              <span class="chip" title="Rows with a blank ZoneId are kept">ZoneId: not ISSUEZONE, RECVE or RECVW</span>
+            </div>
+            <p class="footnote" id="wi-aging-missing" role="status" hidden></p>
+            <div data-table="wi-aging"></div>
+            <p class="footnote">One row per item, location, license plate, dates and the other columns shown, as on a Domo table card: PHYSICALINVENT, Total Line Cost (PHYSICALINVENT × ABC WH Cost) and Landed Cost x Qty (PHYSICALINVENT × WH Landed Cost) are worked out for each dataset row and added up, in dollars. Sorted by AgingDate, oldest first, then ABC Item ID. ABC Item ID and Item Name stay in view while you scroll sideways. The always-applied filters still hold when you change the filters at the top of the tab, which narrow the rows further.</p>
+          </section>
+          <section class="report-panel report-section" id="wi-sec-eqc" aria-labelledby="wi-sec-eqc-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="wi-sec-eqc-title">EQC Data</h2>
+                <p class="panel-sub">Average case and pallet quantities, weights and case volume, and item counts by conveyable flag, toteable and MOD pick type</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">Conveyable Flag: No, Yes</span>
+              <span class="chip" title="Items with a blank Replenishment Status are kept">Replenishment Status: not Active Direct</span>
+              <span class="chip">Warehouse ID: 10</span>
+              <span class="chip" title="Discontinued items whose physical inventory adds up to 0 are left out">Discontinued &amp; 0 INV: N</span>
+            </div>
+            <p class="footnote" id="wi-eqc-missing" role="status" hidden></p>
+            <div data-table="wi-eqc"></div>
+            <p class="footnote">One row per Conveyable Flag, Toteable (the dataset's Arrival column) and MOD Pick Type, as on a Domo table card. The AVG columns average Case Quantity, Pallet Quantity, Case Weight, Item Weight and case volume (Case Length × Case Width × Case Height) over the matching dataset rows, skipping blanks; Distinct Items counts different ABC Item IDs. The Total row works the averages and item count out over all rows shown (an item is counted once), so it isn't the sum of the rows. Sorted by Conveyable Flag, then Toteable. The always-applied filters still hold when you change the filters at the top of the tab, which narrow the rows further.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="report-tabpanel" role="tabpanel" id="wi-panel-locations" aria-labelledby="wi-tab-locations" data-tab-panel="locations" hidden>
+        <h2 class="sr-only" id="wi-sec-locations-title">Location Utilization</h2>
+        <nav class="section-nav wi-bar" id="lu-bar" aria-label="Location Utilization: jump to a table, and filters">
+          <div class="wi-bar-head">
+            <div class="wi-jump" role="group" aria-label="Jump to a table">
+              <span class="sn-label">Jump to</span>
+              <button type="button" data-section="lu-sec-row1">MOD, Profile &amp; Inactive Input</button>
+              <button type="button" data-section="lu-sec-row2">Zone ID Utilization</button>
+              <button type="button" data-section="lu-sec-r3">Location Information</button>
+            </div>
+            <button type="button" class="btn-ghost wi-bar-toggle" id="lu-filter-toggle" aria-expanded="true" aria-controls="lu-filters">Hide filters</button>
+          </div>
+          <p class="wi-bar-summary" id="lu-filter-summary"></p>
+          <div class="wi-filters lu-filters" id="lu-filters" role="group" aria-label="Location Utilization filters"></div>
+        </nav>
+
+        <div class="wi-trio report-section" id="lu-sec-row1">
+          <section class="report-panel report-section" id="lu-sec-r1a" aria-labelledby="lu-sec-r1a-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="lu-sec-r1a-title">MOD Location Utilization</h2>
+                <p class="panel-sub">Locations in use and empty in the MOD zones</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">InputBlockingCauseId: Active</span>
+              <span class="chip">OutputBlockingCauseId: Active</span>
+              <span class="chip">ZoneId: MOD1, MOD2, MOD3, MOD4, MODMEZ</span>
+            </div>
+            <div data-table="lu-mod"></div>
+            <p class="footnote">One row per ZoneId and AdditionalZone3. Locations counts different wMSLocationIds; Empty Locations counts those whose Location Line Type is "Location without Items", In Use Locations those with "Location with Items". Utilization is In Use Locations ÷ Locations. Sorted by ZoneId, then AdditionalZone3.</p>
+          </section>
+          <section class="report-panel report-section" id="lu-sec-r1b" aria-labelledby="lu-sec-r1b-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="lu-sec-r1b-title">Location Profile Utilization</h2>
+                <p class="panel-sub">Locations in use and empty by location profile</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">InputBlockingCauseId: Active</span>
+              <span class="chip">ZoneId: Zone-Out, Zone1–Zone6, Zone8, Zone9</span>
+            </div>
+            <div data-table="lu-profile"></div>
+            <p class="footnote">One row per LocProfileId, sorted A–Z. Locations, Empty Locations, In Use Locations and Utilization are counted as in MOD Location Utilization.</p>
+          </section>
+          <section class="report-panel report-section" id="lu-sec-r1c" aria-labelledby="lu-sec-r1c-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="lu-sec-r1c-title">Items in Inactive Input Locations</h2>
+                <p class="panel-sub">Items still in locations blocked for input</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">InputBlockingCauseId: Do not use, Inactive</span>
+              <span class="chip">Location Status: (Blank), Empty, Picking, Storage, Undetermined</span>
+              <span class="chip" title="Rows with a blank ZoneId are kept">ZoneId: not MOD1 or MOD2</span>
+              <span class="chip" title="Tested per table row: the location has items (Location Line Type is Location with Items)">In Use Locations: 1 or more</span>
+            </div>
+            <div data-table="lu-inactive"></div>
+            <p class="footnote">One row per location, item and item name: PHYSICALINVENT adds up that combination's rows. Only rows whose location has items (In Use Locations of 1 or more) are shown. Sorted by wMSLocationId.</p>
+          </section>
+        </div>
+
+        <div class="wi-pair report-section" id="lu-sec-row2">
+          <section class="report-panel report-section" id="lu-sec-r2a" aria-labelledby="lu-sec-r2a-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="lu-sec-r2a-title">Zone ID Utilization</h2>
+                <p class="panel-sub">Locations in use and empty by aisle (AdditionalZone1) and location profile</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">InputBlockingCauseId: Active</span>
+              <span class="chip">ZoneId: Zone1–Zone6, Zone8, Zone9</span>
+            </div>
+            <div data-table="lu-zone"></div>
+            <p class="footnote">One row per AdditionalZone1 and LocProfileId, sorted A–Z, with a subtotal row after each AdditionalZone1 and a Total row at the bottom. Subtotals and the Total count each location once over the whole group, so they can be less than the sum of the rows above. Locations, Empty Locations, In Use Locations and Utilization are counted as in MOD Location Utilization.</p>
+          </section>
+          <section class="report-panel report-section" id="lu-sec-r2b" aria-labelledby="lu-sec-r2b-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="lu-sec-r2b-title">Zone ID Utilization by Aisle and Level</h2>
+                <p class="panel-sub">Locations in use and empty by aisle (AdditionalZone1), level (AdditionalZone2) and location profile</p>
+              </div>
+            </div>
+            <div class="applied-filters" aria-label="Filters always applied to this table">
+              <span class="af-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+                Always applied
+              </span>
+              <span class="chip">InputBlockingCauseId: Active</span>
+              <span class="chip">OutputBlockingCauseId: Active</span>
+              <span class="chip">ZoneId: Aisle10, Zone1–Zone8, Zone10</span>
+            </div>
+            <div data-table="lu-aisle"></div>
+            <p class="footnote">One row per AdditionalZone1, AdditionalZone2 and LocProfileId, sorted by AdditionalZone1, then AdditionalZone2 (L2 before L10), with a subtotal row after each AdditionalZone1 and a Total row at the bottom. Subtotals and the Total count each location once over the whole group. Utilization is green up to 50%, yellow up to 90% and red from 90%.</p>
+          </section>
+        </div>
+
+        <section class="report-panel report-section" id="lu-sec-r3" aria-labelledby="lu-sec-r3-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="lu-sec-r3-title">Location Information</h2>
+              <p class="panel-sub">Inventory, license plates, dates and status by location and item</p>
+            </div>
+          </div>
+          <div class="applied-filters" aria-label="Filters always applied to this table">
+            <span class="af-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>
+              Always applied
+            </span>
+            <span class="chip" title="Locations with a blank LocProfileId, Pallet Flow-4, or any profile not on the card's list are left out">LocProfileId: 39 location profiles (not Pallet Flow-4 or blank)</span>
+          </div>
+          <p class="footnote" id="lu-loc-missing" role="status" hidden></p>
+          <div data-table="lu-loc"></div>
+          <p class="footnote">The same table as Location Information on the Warehouse Inventory tab: one row per location, license plate and item, with Physical INV, Available INV and Reserved INV added up; Calculated shelf life is the days from AgingDate to Expiration Date, and Shelf Life Comparison is that minus Shelf Life Days. Sorted by wMSLocationId. wMSLocationId and LocProfileId stay in view while you scroll sideways. This tab's filters apply; the Warehouse Inventory tab's don't.</p>
+        </section>
+      </div>
+
+      <div class="report-tabpanel" role="tabpanel" id="wi-panel-qa" aria-labelledby="wi-tab-qa" data-tab-panel="qa" hidden>
+        <h2 class="sr-only" id="wi-sec-qa-title">QA Verify</h2>
+
+        <div class="wi-pair report-section" id="qa-sec-row1">
+          <section class="report-panel report-section" id="qa-sec-r1a" aria-labelledby="qa-sec-r1a-title">
+            <div class="panel-head"><h2 class="panel-title" id="qa-sec-r1a-title">Code 1 Items on Upcoming POs</h2></div>
+            <div class="wip-panel"><span class="card-status">In progress</span><p>Columns and filters for this table haven't been added yet.</p></div>
+          </section>
+          <section class="report-panel report-section" id="qa-sec-r1b" aria-labelledby="qa-sec-r1b-title">
+            <div class="panel-head"><h2 class="panel-title" id="qa-sec-r1b-title">Item Owners</h2></div>
+            <div class="wip-panel"><span class="card-status">In progress</span><p>Columns and filters for this table haven't been added yet.</p></div>
+          </section>
+        </div>
+
+        <div class="wi-pair report-section" id="qa-sec-row2">
+          <section class="report-panel report-section" id="qa-sec-r2a" aria-labelledby="qa-sec-r2a-title">
+            <div class="panel-head"><h2 class="panel-title" id="qa-sec-r2a-title">Item Information</h2></div>
+            <div class="wip-panel"><span class="card-status">In progress</span><p>Columns and filters for this table haven't been added yet.</p></div>
+          </section>
+          <section class="report-panel report-section" id="qa-sec-r2b" aria-labelledby="qa-sec-r2b-title">
+            <div class="panel-head"><h2 class="panel-title" id="qa-sec-r2b-title">Location Information</h2></div>
+            <div class="wip-panel"><span class="card-status">In progress</span><p>Columns and filters for this table haven't been added yet.</p></div>
+          </section>
+        </div>
+
+        <section class="report-panel report-section" id="qa-sec-r3" aria-labelledby="qa-sec-r3-title">
+          <div class="panel-head"><h2 class="panel-title" id="qa-sec-r3-title">Item DIMs</h2></div>
+          <div class="wip-panel"><span class="card-status">In progress</span><p>Columns and filters for this table haven't been added yet.</p></div>
+        </section>
+
+        <div class="wi-pair report-section" id="qa-sec-row4">
+          <section class="report-panel report-section" id="qa-sec-r4a" aria-labelledby="qa-sec-r4a-title">
+            <div class="panel-head"><h2 class="panel-title" id="qa-sec-r4a-title">Item Pallet Conversions</h2></div>
+            <div class="wip-panel"><span class="card-status">In progress</span><p>Columns and filters for this table haven't been added yet.</p></div>
+          </section>
+          <section class="report-panel report-section" id="qa-sec-r4b" aria-labelledby="qa-sec-r4b-title">
+            <div class="panel-head"><h2 class="panel-title" id="qa-sec-r4b-title">Item Pack Qty</h2></div>
+            <div class="wip-panel"><span class="card-status">In progress</span><p>Columns and filters for this table haven't been added yet.</p></div>
+          </section>
+        </div>
+
+        <div class="wi-pair report-section" id="qa-sec-row5">
+          <section class="report-panel report-section" id="qa-sec-r5a" aria-labelledby="qa-sec-r5a-title">
+            <div class="panel-head"><h2 class="panel-title" id="qa-sec-r5a-title">Item Barcodes</h2></div>
+            <div class="wip-panel"><span class="card-status">In progress</span><p>Columns and filters for this table haven't been added yet.</p></div>
+          </section>
+          <section class="report-panel report-section" id="qa-sec-r5b" aria-labelledby="qa-sec-r5b-title">
+            <div class="panel-head"><h2 class="panel-title" id="qa-sec-r5b-title">Item Codes</h2></div>
+            <div class="wip-panel"><span class="card-status">In progress</span><p>Columns and filters for this table haven't been added yet.</p></div>
+          </section>
+        </div>
+
+        <div class="wi-pair qa-row6 report-section" id="qa-sec-row6">
+          <div class="report-panel qa-stack">
+            <section class="qa-stack-part" id="qa-sec-r6a" aria-labelledby="qa-sec-r6a-title">
+              <div class="panel-head"><h2 class="panel-title" id="qa-sec-r6a-title">Items Flagged for QA Verify</h2></div>
+              <div class="wip-panel"><span class="card-status">In progress</span><p>The value and filters for this KPI haven't been added yet.</p></div>
+            </section>
+            <section class="qa-stack-part" id="qa-sec-r6b" aria-labelledby="qa-sec-r6b-title">
+              <div class="panel-head"><h2 class="panel-title" id="qa-sec-r6b-title">QA Verify Items Reviewed by Month</h2></div>
+              <div class="wip-panel"><span class="card-status">In progress</span><p>The chart type, values and filters haven't been added yet.</p></div>
+            </section>
+          </div>
+          <section class="report-panel report-section" id="qa-sec-r6c" aria-labelledby="qa-sec-r6c-title">
+            <div class="panel-head"><h2 class="panel-title" id="qa-sec-r6c-title">QA Verify Work by Created Date</h2></div>
+            <div class="wip-panel"><span class="card-status">In progress</span><p>Columns and filters for this table haven't been added yet.</p></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <main id="user-guide" class="guide" aria-labelledby="ug-title" hidden>
+      <section class="ug-hero">
+        <div class="ug-hero-text">
+          <p class="ug-kicker">User Guide</p>
+          <h1 id="ug-title">Find, filter and download your warehouse reports</h1>
+          <p class="ug-lede">A short tour of the app. Each part takes about a minute to read.</p>
+        </div>
+        <nav class="ug-toc" aria-label="Guide sections">
+          <a href="#ug-start" data-ug-jump><span>1</span>Getting started</a>
+          <a href="#ug-read" data-ug-jump><span>2</span>Reading a report</a>
+          <a href="#ug-filter" data-ug-jump><span>3</span>Filtering</a>
+          <a href="#ug-reset" data-ug-jump><span>4</span>Reset filters</a>
+          <a href="#ug-export" data-ug-jump><span>5</span>Export</a>
+          <a href="#ug-reports" data-ug-jump><span>6</span>The reports</a>
+          <a href="#ug-help" data-ug-jump><span>7</span>Troubleshooting</a>
+        </nav>
+      </section>
+
+      <section class="ug-section ug-reveal" id="ug-start" aria-labelledby="ug-start-title">
+        <div class="ug-num" aria-hidden="true">1</div>
+        <div class="ug-body">
+          <h2 id="ug-start-title">Getting started</h2>
+          <p>Open the app on a laptop or desktop for the best view. Everything starts from <strong>Reports</strong> at the top of the page.</p>
+          <ol class="ug-steps">
+            <li><strong>Pick a report.</strong> Each report has a tile. Click <em>View report</em> to open it.</li>
+            <li><strong>Check how fresh the data is.</strong> The <span class="ug-pill">Updated</span> bubble on each tile shows when its dataset last refreshed.</li>
+            <li><strong>Go back any time.</strong> Use <em>All reports</em> at the top left of a report, or click <strong>Reports</strong> in the header.</li>
+          </ol>
+        </div>
+        <div class="ug-demo ug-demo-tiles" aria-hidden="true">
+          <div class="ugd-tile"><span class="ugd-icon navy"></span><span class="ugd-lines"><i></i><i class="short"></i></span><span class="ugd-pill">Updated 9:15 AM</span></div>
+          <div class="ugd-tile is-picked"><span class="ugd-icon red"></span><span class="ugd-lines"><i></i><i class="short"></i></span><span class="ugd-pill">Updated 9:15 AM</span></div>
+          <div class="ugd-tile"><span class="ugd-icon navy"></span><span class="ugd-lines"><i></i><i class="short"></i></span><span class="ugd-pill">Updated 9:15 AM</span></div>
+          <span class="ugd-cursor"></span>
+        </div>
+      </section>
+
+      <section class="ug-section ug-reveal" id="ug-read" aria-labelledby="ug-read-title">
+        <div class="ug-num" aria-hidden="true">2</div>
+        <div class="ug-body">
+          <h2 id="ug-read-title">Reading a report</h2>
+          <div class="ug-cards">
+            <div class="ug-card"><h3>Tabs and Jump to</h3><p>Some reports have more than one view. Switch with the dark blue tab bar right under the report title; the red tab is the one showing. Long reports have a <em>Jump to</em> bar that scrolls to each section.</p></div>
+            <div class="ug-card"><h3>Always applied</h3><p>The grey chips under a table's title are filters built into that table. You can't change them.</p></div>
+            <div class="ug-card"><h3>Row count</h3><p>The line above each table shows how many rows match and the totals for those rows.</p></div>
+            <div class="ug-card"><h3>Sort</h3><p>Click a column heading to sort by it. Click again to reverse the order.</p></div>
+            <div class="ug-card"><h3>Pages</h3><p>Long tables are split into pages. Use the buttons under the table, or show more rows per page.</p></div>
+            <div class="ug-card"><h3>Charts</h3><p>Hover over a bar or point to see its exact numbers. Click <em>Show data table</em> under a chart to see the numbers in a table. Notes under each chart explain how it is calculated.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ug-section ug-reveal" id="ug-filter" aria-labelledby="ug-filter-title">
+        <div class="ug-num" aria-hidden="true">3</div>
+        <div class="ug-body">
+          <h2 id="ug-filter-title">Filtering</h2>
+          <p>Filters sit in the <strong>white bar</strong> under the report title. On Warehouse Orders Overview, each chart or table has its own filters in a grey <em>Filters</em> box above it. Filters change only what you see; they never change the data in Domo.</p>
+          <h3 class="ug-sub">Dropdown filters</h3>
+          <ol class="ug-steps">
+            <li><strong>Open</strong> a dropdown. Every value starts ticked, which means <em>All</em>.</li>
+            <li><strong>Tick or untick</strong> values. Long lists have a search box at the top.</li>
+            <li>Use <strong>Select all</strong>, <strong>None</strong> or <strong>Reset</strong> to change many at once.</li>
+            <li>Click <strong>Apply</strong>. Nothing changes until you do; <strong>Cancel</strong> keeps the old choice.</li>
+          </ol>
+          <p class="ug-note">A dropdown with a <span class="ug-redline">red edge</span> is filtering the report. Enter applies and Esc cancels, if you prefer the keyboard.</p>
+          <h3 class="ug-sub">Dates and units</h3>
+          <ul class="ug-list">
+            <li><strong>Date range:</strong> type dates in <em>From</em> and <em>To</em>, or click a quick choice such as <em>Today</em>, <em>Last 7 days</em> or <em>This month</em>.</li>
+            <li><strong>On or after:</strong> some reports have a single date box instead. Only rows on or after that date are shown. <em>Clear</em> removes the date.</li>
+            <li><strong>Unit of Measure:</strong> switch between Cases, Eaches and Pallets. Totals and charts update right away.</li>
+          </ul>
+        </div>
+        <div class="ug-demo ug-demo-dd" aria-hidden="true">
+          <div class="ugd-label">Supplier Name</div>
+          <div class="ugd-button"><span class="ugd-val ugd-val-a">All</span><span class="ugd-val ugd-val-b">2 selected</span><span class="ugd-chev"></span></div>
+          <div class="ugd-menu">
+            <div class="ugd-actions"><span>Select all</span><span>None</span><span>Reset</span></div>
+            <div class="ugd-opt o1"><span class="ugd-box"></span>Acme Tack</div>
+            <div class="ugd-opt o2"><span class="ugd-box"></span>Bluebonnet Feeds</div>
+            <div class="ugd-opt o3"><span class="ugd-box"></span>Cactus Ropes</div>
+            <div class="ugd-opt o4"><span class="ugd-box"></span>Durango Boots</div>
+            <div class="ugd-foot"><span>Cancel</span><span class="ugd-apply">Apply</span></div>
+          </div>
+          <span class="ugd-cursor"></span>
+        </div>
+      </section>
+
+      <section class="ug-section ug-reveal" id="ug-reset" aria-labelledby="ug-reset-title">
+        <div class="ug-num" aria-hidden="true">4</div>
+        <div class="ug-body">
+          <h2 id="ug-reset-title">Reset filters</h2>
+          <p><strong>Reset filters</strong> is at the top right of every report. A <span class="ug-dot"></span> red dot means something is changed from its default.</p>
+          <p>Click it to put every filter, date range and unit on the report back to the start. A short message confirms it.</p>
+          <p class="ug-note">Each dropdown also has its own <strong>Reset</strong> button, for when you only want to clear one filter.</p>
+        </div>
+        <div class="ug-demo ug-demo-reset" aria-hidden="true">
+          <div class="ugd-reset"><span class="ugd-reset-icon"></span>Reset filters<span class="ugd-reddot"></span></div>
+          <div class="ugd-chips"><span>Supplier: Acme Tack</span><span>Last 7 days</span></div>
+          <div class="ugd-toast">Filters reset to their defaults</div>
+          <span class="ugd-cursor"></span>
+        </div>
+      </section>
+
+      <section class="ug-section ug-reveal" id="ug-export" aria-labelledby="ug-export-title">
+        <div class="ug-num" aria-hidden="true">5</div>
+        <div class="ug-body">
+          <h2 id="ug-export-title">Export</h2>
+          <p>Click <strong>Export</strong> at the top right of a report. A window walks you through three choices:</p>
+          <ol class="ug-steps">
+            <li><strong>What to export.</strong> Pick the table or chart, if the report has more than one. The one on screen is marked.</li>
+            <li><strong>Which columns.</strong> Untick any you don't need.</li>
+            <li><strong>Which file type.</strong> <em>Excel</em> keeps numbers, dates and dollars formatted; <em>CSV</em> opens anywhere. The app remembers your choice.</li>
+          </ol>
+          <p class="ug-note">The file holds every row that matches your filters, across all pages, in the order you sorted. Its name includes the report, the table and today's date. Numbers are rounded to whole numbers, as on screen, and dollars show a $ sign in Excel.</p>
+        </div>
+        <div class="ug-demo ug-demo-export" aria-hidden="true">
+          <div class="ugd-dialog">
+            <div class="ugd-step s1"><b>1</b><span class="ugd-card">Table</span><span class="ugd-card">Chart</span></div>
+            <div class="ugd-step s2"><b>2</b><span class="ugd-col"></span><span class="ugd-col"></span><span class="ugd-col off"></span><span class="ugd-col"></span></div>
+            <div class="ugd-step s3"><b>3</b><span class="ugd-card xl">Excel</span><span class="ugd-card">CSV</span></div>
+            <div class="ugd-dl">Download Excel</div>
+          </div>
+          <span class="ugd-file">.xlsx</span>
+        </div>
+      </section>
+
+      <section class="ug-section ug-reveal ug-wide" id="ug-reports" aria-labelledby="ug-reports-title">
+        <div class="ug-num" aria-hidden="true">6</div>
+        <div class="ug-body">
+          <h2 id="ug-reports-title">The reports</h2>
+          <p>Click a report to see what it shows and which filters it has.</p>
+          <div class="ug-accordion">
+            <details>
+              <summary><span class="ug-acc-icon red"></span>Warehouse Orders Overview</summary>
+              <div class="ug-acc-body">
+                <p>Warehouse picking and receiving work in six sections. Use <em>Jump to</em> to move between them. Each chart or table has its own filters.</p>
+                <ul class="ug-list">
+                  <li><strong>Pick Work Qty:</strong> share of Work Quantity by Work Template Break, by month (last 13 months) and for the last 6 months. Filter on the 6-month table: Work Line Created Date.</li>
+                  <li><strong>REC Work Lines &amp; Pick Work by Item:</strong> share of receiving work lines by month, and Work Quantity by item for the last 12 months. Filters on the item table: ABC Item ID and Work Template Break.</li>
+                  <li><strong>Weekly Picking Volume:</strong> Weekly Cases Picked (one line per year), Weekly Picks vs Lines (filter: Unit ID) and the Unit ID Picking Volume table (filters: Line Close Date Time, Line Close Date Formatted and Unit ID).</li>
+                  <li><strong>Picks Year over Year:</strong> Outbound and Inbound Picks YoY, the same charts as on Pick Results, with their own Unit of Measure switch.</li>
+                  <li><strong>Warehouse Picking Volume:</strong> total picks by week, with each unit's share (PL, Case, IP, EA) as stacked bars. Filter: Unit ID.</li>
+                  <li><strong>SO MOD and EQC Picking:</strong> SO MOD Picks per License Plate by month (date range on Work Line Closed Date), and Unit ID Picking Volume by EQC 2026 YTD with a grand total (filters: Line Close Date Time, starting 01/01/2026, EQC Grouping and Unit ID).</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ug-acc-icon navy"></span>Pick Results</summary>
+              <div class="ug-acc-body">
+                <p>Employee pick results and pick trends, in five tabs:</p>
+                <ul class="ug-list">
+                  <li><strong>Employee Pick Results:</strong> weekly and monthly charts. Choose a chart with the cards above it.</li>
+                  <li><strong>Monthly Employee Pick Results by Day:</strong> daily bars. Filter: Month.</li>
+                  <li><strong>Employee Pick Results Data:</strong> pick lines by item, user and work class. Filters: ABC Item ID, User ID, Work Class ID, Line Close Date Time, plus a date range.</li>
+                  <li><strong>Employee Pick Results Export:</strong> totals by item, user and day. Filters: ABC Item ID, User ID, Work Class ID, plus a date range.</li>
+                  <li><strong>Pick Trends:</strong> inbound and outbound picks compared year over year. Use <em>Jump to</em> to move between charts.</li>
+                </ul>
+                <p>Unit of Measure (Cases, Eaches, Pallets) applies to every tab that shows quantities.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ug-acc-icon red"></span>Order Tracking</summary>
+              <div class="ug-acc-body">
+                <p>Open orders by member and requested ship date, in two tabs:</p>
+                <ul class="ug-list">
+                  <li><strong>Late Order Tracking:</strong> past-due sales dollars by member and requested ship date. Filters: Order Class, Overdue (Ship Date), Supplier Name, Replenishment Status, Load and Load Status.</li>
+                  <li><strong>On Time Order Tracking:</strong> sales dollars and line count for orders with a ship date of today or later. Filters: Header Requested Ship Date, Replenishment Status, Load Filter and Document Status.</li>
+                </ul>
+                <p>The report remembers the last tab you opened until you close the browser tab.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ug-acc-icon navy"></span>Domestic Inbound Estimated Schedule</summary>
+              <div class="ug-acc-body">
+                <p>Open domestic purchase orders by supplier and PO, grouped by requested delivery week.</p>
+                <p>Click a week card (Late, This Week, Next Week, Two Weeks, Other) to show or hide its columns. Use the arrow next to a supplier, or <em>Collapse all suppliers</em>, to hide PO rows.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ug-acc-icon red"></span>Inventory Adjustments</summary>
+              <div class="ug-acc-body">
+                <p>Changes to on-hand inventory (last 30 days to start), and warehouse exception locations.</p>
+                <p>Filters: ABC Item ID, Inventory Status, Supplier Name, Warehouse Location ID, License Plate ID, Adjustment Date, Journal ID, Employee Name and Counting Reason Code. Each filter applies to the tables that have that column.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ug-acc-icon navy"></span>Upcoming WH Receipts</summary>
+              <div class="ug-acc-body">
+                <p>Open warehouse purchase order lines, by requested delivery date and by line status.</p>
+                <p>Filters: Requested Delivery Date, Line Status, ABC PO Number, Supplier Name and ABC Item ID.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="ug-acc-icon red"></span>Employee Receiving Results</summary>
+              <div class="ug-acc-body">
+                <p>Receiving results in four tabs, each with its own date range and filters:</p>
+                <ul class="ug-list">
+                  <li><strong>Cases Received by Supplier:</strong> Supplier Name.</li>
+                  <li><strong>Employee Summary:</strong> User ID.</li>
+                  <li><strong>Program/Item Summary:</strong> Supplier Name, and ABC Item ID with Item Description.</li>
+                  <li><strong>Employee Receiving Results Export:</strong> ABC Order Number, Supplier Name, and ABC Item ID with Item Description.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="ug-section ug-reveal ug-wide" id="ug-help" aria-labelledby="ug-help-title">
+        <div class="ug-num" aria-hidden="true">7</div>
+        <div class="ug-body">
+          <h2 id="ug-help-title">Troubleshooting</h2>
+          <div class="ug-cards">
+            <div class="ug-card"><h3>"No rows match"</h3><p>Your filters leave nothing to show. Widen the date range or click <strong>Reset filters</strong>.</p></div>
+            <div class="ug-card"><h3>"Could not be loaded"</h3><p>Click <strong>Try again</strong>. If it keeps happening, tell your reporting administrator what the message says.</p></div>
+            <div class="ug-card"><h3>Numbers look different</h3><p>Check the date range, the Unit of Measure and the <em>Always applied</em> chips. They change what each table counts.</p></div>
+            <div class="ug-card"><h3>Data looks old</h3><p>The <span class="ug-pill">Updated</span> bubble on the report's tile shows the last refresh. Reports show the data as of that time.</p></div>
+          </div>
+          <p class="ug-contact">Still stuck? Contact your reporting administrator.</p>
+          <p><a href="#reports" class="btn-primary ug-cta">Go to Reports</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="help" class="site-footer">
+      <span>&copy; <span id="year"></span> Warehouse Reports &amp; Analytics App</span>
+      <span id="resources">Use of this app is recorded (pages opened, time spent, filters, exports, searches and screenshot keys). Need help? Contact your reporting administrator.</span>
+    </footer>
+
+    <script src="https://unpkg.com/ryuu.js"></script>
+    <script src="demo/sql-wasm.js"></script>
+    <script src="demo/demo-schema.js"></script>
+    <script src="demo/domo-demo.js"></script>
+    <script src="activity.js" data-home></script>
+    <script src="app.js"></script>
+    <script src="report-common.js"></script>
+    <script src="top-scroll.js"></script>
+    <script src="report-tools.js"></script>
+    <script src="late-orders.js"></script>
+    <script src="pick-results.js"></script>
+    <script src="pick-data.js"></script>
+    <script src="pick-yoy.js"></script>
+    <script src="inbound-schedule.js"></script>
+    <script src="table-source.js"></script>
+    <script src="inventory-adjustments.js"></script>
+    <script src="wh-receipts.js"></script>
+    <script src="employee-receiving.js"></script>
+    <script src="warehouse-orders.js"></script>    <script src="on-time-orders.js"></script>    <script src="warehouse-inventory.js"></script>
+    <script src="user-guide.js"></script>
+    <script>WR.startRouter();</script>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      (function () {
+        var toggle = document.querySelector('.nav-toggle');
+        var nav = document.getElementById('site-nav');
+        toggle.addEventListener('click', function () {
+          var open = nav.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open);
+        });
+        nav.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            nav.querySelectorAll('a').forEach(function (x) { x.classList.remove('active'); });
+            if (!a.classList.contains('nav-user')) a.classList.add('active');
+            nav.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
